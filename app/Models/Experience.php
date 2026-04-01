@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,19 +12,39 @@ class Experience extends Model
 
     protected $fillable = [
         'title',
+        'slug',
+        'short_description',
         'description',
-        'sort_order',
-        'cover_image',
+        'featured_image',
         'gallery_images',
-        'is_active',
+        'is_published',
+        'sort_order',
+        'meta_title',
+        'meta_description',
+        'og_image',
     ];
 
     protected function casts(): array
     {
         return [
+            'title' => 'array',
+            'short_description' => 'array',
+            'description' => 'array',
             'gallery_images' => 'array',
+            'is_published' => 'boolean',
             'sort_order' => 'integer',
-            'is_active' => 'boolean',
+            'meta_title' => 'array',
+            'meta_description' => 'array',
         ];
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
+    }
+
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderByDesc('id');
     }
 }
