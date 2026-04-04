@@ -10,18 +10,28 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/about/story', [AboutController::class, 'story'])->name('about.story');
-Route::get('/about/host-story', [AboutController::class, 'hostStory'])->name('about.host-story');
+Route::prefix('about')->name('about.')->controller(AboutController::class)->group(function () {
+    Route::get('/story', 'story')->name('story');
+    Route::get('/host-story', 'hostStory')->name('host-story');
+});
 
-Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
-Route::get('/rooms/{slug}', [RoomController::class, 'show'])->name('rooms.show');
+Route::prefix('rooms')->name('rooms.')->controller(RoomController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{slug}', 'show')->name('show');
+});
 
-Route::get('/experience', [ExperienceController::class, 'index'])->name('experience.index');
+Route::prefix('experience')->name('experience.')->controller(ExperienceController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+});
 
-Route::get('/reservation', [ReservationController::class, 'index'])->name('reservation.index');
-Route::get('/reservation/airbnb', [ReservationController::class, 'airbnb'])->name('reservation.airbnb');
-Route::get('/reservation/booking', [ReservationController::class, 'booking'])->name('reservation.booking');
-Route::get('/reservation/whatsapp', [ReservationController::class, 'whatsapp'])->name('reservation.whatsapp');
+Route::prefix('reservation')->name('reservation.')->controller(ReservationController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/airbnb', 'airbnb')->name('airbnb');
+    Route::get('/booking', 'booking')->name('booking');
+    Route::get('/whatsapp', 'whatsapp')->name('whatsapp');
+});
 
-Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::prefix('contact')->name('contact.')->controller(ContactController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::post('/', 'store')->name('store');
+});
