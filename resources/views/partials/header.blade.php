@@ -16,6 +16,7 @@
             'language' => 'EN',
             'menu' => 'Menu',
             'close' => 'Close',
+            'theme' => 'Theme',
         ]
         : [
             'home' => 'Accueil',
@@ -29,6 +30,7 @@
             'language' => 'FR',
             'menu' => 'Menu',
             'close' => 'Fermer',
+            'theme' => 'Thème',
         ];
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
@@ -77,6 +79,21 @@
         </nav>
 
         <div class="rb-header__meta">
+            <button
+                type="button"
+                class="rb-theme-toggle"
+                data-rb-theme-toggle
+                aria-label="{{ $labels['theme'] }}"
+                title="{{ $labels['theme'] }}"
+            >
+                <span class="rb-theme-toggle__icon rb-theme-toggle__icon--sun" aria-hidden="true">
+                    <i class="fa fa-sun-o"></i>
+                </span>
+                <span class="rb-theme-toggle__icon rb-theme-toggle__icon--moon" aria-hidden="true">
+                    <i class="fa fa-moon-o"></i>
+                </span>
+            </button>
+
             <div class="rb-header__socials">
                 @if(!empty($settings?->facebook_url))
                     <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -129,6 +146,21 @@
         </ul>
 
         <div class="rb-header__mobile-foot">
+            <button
+                type="button"
+                class="rb-theme-toggle rb-theme-toggle--mobile"
+                data-rb-theme-toggle
+                aria-label="{{ $labels['theme'] }}"
+                title="{{ $labels['theme'] }}"
+            >
+                <span class="rb-theme-toggle__icon rb-theme-toggle__icon--sun" aria-hidden="true">
+                    <i class="fa fa-sun-o"></i>
+                </span>
+                <span class="rb-theme-toggle__icon rb-theme-toggle__icon--moon" aria-hidden="true">
+                    <i class="fa fa-moon-o"></i>
+                </span>
+            </button>
+
             <div class="rb-header__mobile-socials">
                 @if(!empty($settings?->facebook_url))
                     <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa fa-facebook"></i></a>

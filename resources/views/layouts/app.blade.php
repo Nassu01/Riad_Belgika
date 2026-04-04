@@ -36,6 +36,23 @@
     <link rel="stylesheet" href="{{ asset('template/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('template/css/riad-belgika-custom.css') }}">
 
+    <script>
+        (function () {
+            var storedTheme = null;
+
+            try {
+                storedTheme = localStorage.getItem('rb-theme');
+            } catch (error) {
+                storedTheme = null;
+            }
+
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = storedTheme || (prefersDark ? 'dark' : 'light');
+
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     @stack('styles')
 </head>
 <body class="{{ $bodyClass }}">

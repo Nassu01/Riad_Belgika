@@ -3,6 +3,8 @@
 @php
     $isEnglish = app()->getLocale() === 'en';
 
+    $useExperienceCarousel = $experiences->count() > 3;
+
     $labels = $isEnglish
         ? [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Home',
@@ -76,28 +78,28 @@
         </div>
     </div>
 
-    <div class="offers_area">
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-12">
-                    <div class="section_title text-center mb-100">
-                        <span>{{ $labels['experiences_eyebrow'] }}</span>
-                        <h3>{{ $labels['experiences_heading'] }}</h3>
-                    </div>
-                </div>
+    <section class="rb-exp-section">
+        <div class="rb-exp-section__container">
+            <div class="rb-exp-section__heading rb-reveal">
+                <span class="rb-exp-section__eyebrow">{{ $labels['experiences_eyebrow'] }}</span>
+                <h2 class="rb-exp-section__title">{{ $labels['experiences_heading'] }}</h2>
+                <div class="rb-exp-section__divider"></div>
+                <p class="rb-exp-section__intro">
+                    {{ $isEnglish
+                        ? 'Intimate experiences shaped by Marrakech, crafted with the same sense of calm, hospitality, and refinement as the riad itself.'
+                        : 'Des expériences intimes inspirées par Marrakech, pensées avec le même sens du calme, de l’hospitalité et du raffinement que le riad lui-même.' }}
+                </p>
             </div>
 
-            <div class="row">
-                @forelse($experiences as $experience)
-                    <x-experience-card :experience="$experience" />
-                @empty
-                    <div class="col-12">
-                        <p class="text-center">{{ $labels['experiences_empty'] }}</p>
-                    </div>
-                @endforelse
+            <div class="{{ $useExperienceCarousel ? 'rb-exp-section__carousel owl-carousel' : 'rb-exp-section__grid' }}">
+                    @forelse($experiences as $experience)
+                        <x-experience-card :experience="$experience" :layout="$useExperienceCarousel ? 'carousel' : 'grid'" />
+                    @empty
+                        <p class="rb-exp-section__empty">{{ $labels['experiences_empty'] }}</p>
+                    @endforelse
             </div>
         </div>
-    </div>
+    </section>
 
     <div class="forQuery">
         <div class="container">

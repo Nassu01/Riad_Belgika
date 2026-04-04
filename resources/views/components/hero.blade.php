@@ -54,8 +54,5 @@
             </div>
         </div>
 
-        <div class="rb-hero__scroll">
-            <span class="rb-hero__scroll-mouse"></span>
-        </div>
     </div>
 </section>
