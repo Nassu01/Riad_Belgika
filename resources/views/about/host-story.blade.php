@@ -8,6 +8,7 @@
 @section('content')
     @include('partials.about-story-section', [
         'page' => $page,
-        'image' => asset('images/host-story.jpg'),
+        'image' => asset('template/img/about/2.png'),
+        'variant' => 'host',
     ])
 @endsection

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @php
     $isEnglish = app()->getLocale() === 'en';
@@ -60,14 +60,7 @@
             @if(!empty($settings?->google_maps_url))
                 <div class="d-none d-sm-block mb-5 pb-4">
                     <div class="map-placeholder text-center p-5" style="background: #f5f5f5;">
-                        <a
-                            href="{{ $settings->google_maps_url }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="boxed-btn3"
-                        >
-                            {{ $labels['maps'] }}
-                        </a>
+                        <a href="{{ $settings->google_maps_url }}" target="_blank" rel="noopener noreferrer" class="boxed-btn3">{{ $labels['maps'] }}</a>
                     </div>
                 </div>
             @endif
@@ -79,31 +72,16 @@
 
                 <div class="col-lg-8">
                     @if(session('success'))
-                        <div class="alert alert-success mb-4">
-                            {{ session('success') ?: $labels['success'] }}
-                        </div>
+                        <div class="alert alert-success mb-4">{{ session('success') ?: $labels['success'] }}</div>
                     @endif
 
-                    <form
-                        class="form-contact contact_form"
-                        action="{{ route('contact.store') }}"
-                        method="POST"
-                        id="contactForm"
-                    >
+                    <form class="form-contact contact_form" action="{{ route('contact.store') }}" method="POST" id="contactForm">
                         @csrf
 
                         <div class="row">
                             <div class="col-12">
                                 <div class="form-group">
-                                    <textarea
-                                        class="form-control w-100"
-                                        name="message"
-                                        id="message"
-                                        cols="30"
-                                        rows="9"
-                                        placeholder="{{ $labels['message_placeholder'] }}"
-                                        required
-                                    >{{ old('message') }}</textarea>
+                                    <textarea class="form-control w-100" name="message" id="message" cols="30" rows="9" placeholder="{{ $labels['message_placeholder'] }}" required>{{ old('message') }}</textarea>
                                     @error('message')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -112,15 +90,7 @@
 
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <input
-                                        class="form-control"
-                                        name="name"
-                                        id="name"
-                                        type="text"
-                                        value="{{ old('name') }}"
-                                        placeholder="{{ $labels['name'] }}"
-                                        required
-                                    >
+                                    <input class="form-control" name="name" id="name" type="text" value="{{ old('name') }}" placeholder="{{ $labels['name'] }}" required>
                                     @error('name')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -129,15 +99,7 @@
 
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <input
-                                        class="form-control"
-                                        name="email"
-                                        id="email"
-                                        type="email"
-                                        value="{{ old('email') }}"
-                                        placeholder="{{ $labels['email_placeholder'] }}"
-                                        required
-                                    >
+                                    <input class="form-control" name="email" id="email" type="email" value="{{ old('email') }}" placeholder="{{ $labels['email_placeholder'] }}" required>
                                     @error('email')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -146,14 +108,7 @@
 
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <input
-                                        class="form-control"
-                                        name="phone"
-                                        id="phone"
-                                        type="text"
-                                        value="{{ old('phone') }}"
-                                        placeholder="{{ $labels['phone'] }}"
-                                    >
+                                    <input class="form-control" name="phone" id="phone" type="text" value="{{ old('phone') }}" placeholder="{{ $labels['phone'] }}">
                                     @error('phone')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -162,14 +117,7 @@
 
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <input
-                                        class="form-control"
-                                        name="subject"
-                                        id="subject"
-                                        type="text"
-                                        value="{{ old('subject') }}"
-                                        placeholder="{{ $labels['subject_placeholder'] }}"
-                                    >
+                                    <input class="form-control" name="subject" id="subject" type="text" value="{{ old('subject') }}" placeholder="{{ $labels['subject_placeholder'] }}">
                                     @error('subject')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -178,9 +126,7 @@
                         </div>
 
                         <div class="form-group mt-3">
-                            <button type="submit" class="button button-contactForm boxed-btn">
-                                {{ $labels['submit'] }}
-                            </button>
+                            <button type="submit" class="button button-contactForm boxed-btn">{{ $labels['submit'] }}</button>
                         </div>
                     </form>
                 </div>
@@ -188,17 +134,11 @@
                 <div class="col-lg-3 offset-lg-1">
                     @if(!empty($settings?->contact_address))
                         <div class="media contact-info">
-                            <span class="contact-info__icon">
-                                <i class="ti-home"></i>
-                            </span>
+                            <span class="contact-info__icon"><i class="ti-home"></i></span>
                             <div class="media-body">
                                 <h3>{{ $settings->contact_address }}</h3>
                                 @if(!empty($settings?->google_maps_url))
-                                    <p>
-                                        <a href="{{ $settings->google_maps_url }}" target="_blank" rel="noopener noreferrer">
-                                            {{ $labels['maps'] }}
-                                        </a>
-                                    </p>
+                                    <p><a href="{{ $settings->google_maps_url }}" target="_blank" rel="noopener noreferrer">{{ $labels['maps'] }}</a></p>
                                 @endif
                             </div>
                         </div>
@@ -206,15 +146,9 @@
 
                     @if(!empty($settings?->contact_phone))
                         <div class="media contact-info">
-                            <span class="contact-info__icon">
-                                <i class="ti-tablet"></i>
-                            </span>
+                            <span class="contact-info__icon"><i class="ti-tablet"></i></span>
                             <div class="media-body">
-                                <h3>
-                                    <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">
-                                        {{ $settings->contact_phone }}
-                                    </a>
-                                </h3>
+                                <h3><a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">{{ $settings->contact_phone }}</a></h3>
                                 <p>{{ $labels['phone_help'] }}</p>
                             </div>
                         </div>
@@ -222,15 +156,9 @@
 
                     @if(!empty($settings?->contact_email))
                         <div class="media contact-info">
-                            <span class="contact-info__icon">
-                                <i class="ti-email"></i>
-                            </span>
+                            <span class="contact-info__icon"><i class="ti-email"></i></span>
                             <div class="media-body">
-                                <h3>
-                                    <a href="mailto:{{ $settings->contact_email }}">
-                                        {{ $settings->contact_email }}
-                                    </a>
-                                </h3>
+                                <h3><a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a></h3>
                                 <p>{{ $labels['email_help'] }}</p>
                             </div>
                         </div>

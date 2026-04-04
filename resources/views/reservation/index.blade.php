@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @php
     $isEnglish = app()->getLocale() === 'en';
@@ -56,19 +56,9 @@
                             <div class="col-xl-6 col-md-6">
                                 <div class="phone_num text-md-right">
                                     @if(!empty($settings?->contact_phone))
-                                        <a
-                                            href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}"
-                                            class="mobile_no"
-                                        >
-                                            {{ $settings->contact_phone }}
-                                        </a>
+                                        <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}" class="mobile_no">{{ $settings->contact_phone }}</a>
                                     @elseif(!empty($settings?->contact_email))
-                                        <a
-                                            href="mailto:{{ $settings->contact_email }}"
-                                            class="mobile_no"
-                                        >
-                                            {{ $settings->contact_email }}
-                                        </a>
+                                        <a href="mailto:{{ $settings->contact_email }}" class="mobile_no">{{ $settings->contact_email }}</a>
                                     @endif
                                 </div>
                             </div>
@@ -97,9 +87,7 @@
             <div class="row justify-content-center">
                 <div class="col-xl-10">
                     @if(session('success'))
-                        <div class="alert alert-success mb-4">
-                            {{ session('success') ?: $labels['success'] }}
-                        </div>
+                        <div class="alert alert-success mb-4">{{ session('success') ?: $labels['success'] }}</div>
                     @endif
 
                     <div class="hotel_booking_area position-relative">
@@ -114,17 +102,8 @@
                                         <div class="col-xl-6 col-md-6">
                                             <div class="book_tabel_item">
                                                 <div class="form-group">
-                                                    <label for="reservation_name" class="text-white mb-2">
-                                                        {{ $labels['name'] }}
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        id="reservation_name"
-                                                        name="name"
-                                                        value="{{ old('name') }}"
-                                                        class="form-control"
-                                                        required
-                                                    >
+                                                    <label for="reservation_name" class="text-white mb-2">{{ $labels['name'] }}</label>
+                                                    <input type="text" id="reservation_name" name="name" value="{{ old('name') }}" class="form-control" required>
                                                     @error('name')
                                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                                     @enderror
@@ -135,17 +114,8 @@
                                         <div class="col-xl-6 col-md-6">
                                             <div class="book_tabel_item">
                                                 <div class="form-group">
-                                                    <label for="reservation_email" class="text-white mb-2">
-                                                        {{ $labels['email'] }}
-                                                    </label>
-                                                    <input
-                                                        type="email"
-                                                        id="reservation_email"
-                                                        name="email"
-                                                        value="{{ old('email') }}"
-                                                        class="form-control"
-                                                        required
-                                                    >
+                                                    <label for="reservation_email" class="text-white mb-2">{{ $labels['email'] }}</label>
+                                                    <input type="email" id="reservation_email" name="email" value="{{ old('email') }}" class="form-control" required>
                                                     @error('email')
                                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                                     @enderror
@@ -156,16 +126,8 @@
                                         <div class="col-xl-6 col-md-6">
                                             <div class="book_tabel_item">
                                                 <div class="form-group">
-                                                    <label for="reservation_phone" class="text-white mb-2">
-                                                        {{ $labels['phone'] }}
-                                                    </label>
-                                                    <input
-                                                        type="text"
-                                                        id="reservation_phone"
-                                                        name="phone"
-                                                        value="{{ old('phone') }}"
-                                                        class="form-control"
-                                                    >
+                                                    <label for="reservation_phone" class="text-white mb-2">{{ $labels['phone'] }}</label>
+                                                    <input type="text" id="reservation_phone" name="phone" value="{{ old('phone') }}" class="form-control">
                                                     @error('phone')
                                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                                     @enderror
@@ -176,17 +138,8 @@
                                         <div class="col-xl-12">
                                             <div class="book_tabel_item">
                                                 <div class="form-group">
-                                                    <label for="reservation_message" class="text-white mb-2">
-                                                        {{ $labels['message'] }}
-                                                    </label>
-                                                    <textarea
-                                                        id="reservation_message"
-                                                        name="message"
-                                                        rows="6"
-                                                        class="form-control"
-                                                        placeholder="{{ $labels['message_placeholder'] }}"
-                                                        required
-                                                    >{{ old('message') }}</textarea>
+                                                    <label for="reservation_message" class="text-white mb-2">{{ $labels['message'] }}</label>
+                                                    <textarea id="reservation_message" name="message" rows="6" class="form-control" placeholder="{{ $labels['message_placeholder'] }}" required>{{ old('message') }}</textarea>
                                                     @error('message')
                                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                                     @enderror
@@ -196,9 +149,7 @@
 
                                         <div class="col-xl-12">
                                             <div class="book_tabel_item text-center mt-3">
-                                                <button type="submit" class="boxed-btn3">
-                                                    {{ $labels['submit'] }}
-                                                </button>
+                                                <button type="submit" class="boxed-btn3">{{ $labels['submit'] }}</button>
                                             </div>
                                         </div>
                                     </div>

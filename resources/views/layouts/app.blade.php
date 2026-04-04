@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="{{ asset('template/css/animate.css') }}">
     <link rel="stylesheet" href="{{ asset('template/css/slicknav.css') }}">
     <link rel="stylesheet" href="{{ asset('template/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/riad-belgika-custom.css') }}">
 
     @stack('styles')
 </head>
@@ -70,6 +71,7 @@
     <script src="{{ asset('template/js/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('template/js/mail-script.js') }}"></script>
     <script src="{{ asset('template/js/main.js') }}"></script>
+    <script src="{{ asset('template/js/riad-belgika-custom.js') }}"></script>
 
     <script>
         if ($('#datepicker').length) {

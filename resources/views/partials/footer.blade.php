@@ -1,4 +1,4 @@
-@php
+﻿@php
     $locale = app()->getLocale();
     $isEnglish = $locale === 'en';
 
@@ -48,47 +48,25 @@
             <div class="row">
                 <div class="col-xl-3 col-md-6 col-lg-3">
                     <div class="footer_widget">
-                        <h3 class="footer_title">
-                            {{ $labels['address'] }}
-                        </h3>
-
+                        <h3 class="footer_title">{{ $labels['address'] }}</h3>
                         @if(!empty($settings?->contact_address))
-                            <p class="footer_text">
-                                {!! nl2br(e($settings->contact_address)) !!}
-                            </p>
+                            <p class="footer_text">{!! nl2br(e($settings->contact_address)) !!}</p>
                         @endif
-
                         @if(!empty($settings?->google_maps_url))
-                            <a
-                                href="{{ $settings->google_maps_url }}"
-                                class="line-button"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                {{ $labels['get_direction'] }}
-                            </a>
+                            <a href="{{ $settings->google_maps_url }}" class="line-button" target="_blank" rel="noopener noreferrer">{{ $labels['get_direction'] }}</a>
                         @endif
                     </div>
                 </div>
 
                 <div class="col-xl-3 col-md-6 col-lg-3">
                     <div class="footer_widget">
-                        <h3 class="footer_title">
-                            {{ $labels['reservation'] }}
-                        </h3>
-
+                        <h3 class="footer_title">{{ $labels['reservation'] }}</h3>
                         <p class="footer_text">
                             @if(!empty($settings?->contact_phone))
-                                <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">
-                                    {{ $settings->contact_phone }}
-                                </a>
-                                <br>
+                                <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">{{ $settings->contact_phone }}</a><br>
                             @endif
-
                             @if(!empty($settings?->contact_email))
-                                <a href="mailto:{{ $settings->contact_email }}">
-                                    {{ $settings->contact_email }}
-                                </a>
+                                <a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a>
                             @endif
                         </p>
                     </div>
@@ -96,10 +74,7 @@
 
                 <div class="col-xl-2 col-md-6 col-lg-2">
                     <div class="footer_widget">
-                        <h3 class="footer_title">
-                            {{ $labels['navigation'] }}
-                        </h3>
-
+                        <h3 class="footer_title">{{ $labels['navigation'] }}</h3>
                         <ul>
                             <li><a href="{{ route('home') }}">{{ $labels['home'] }}</a></li>
                             <li><a href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
@@ -113,13 +88,8 @@
 
                 <div class="col-xl-4 col-md-6 col-lg-4">
                     <div class="footer_widget">
-                        <h3 class="footer_title">
-                            {{ $siteName }}
-                        </h3>
-
-                        <p class="newsletter_text">
-                            {{ $resolveText($settings?->site_tagline) }}
-                        </p>
+                        <h3 class="footer_title">{{ $siteName }}</h3>
+                        <p class="newsletter_text">{{ $resolveText($settings?->site_tagline) }}</p>
                     </div>
                 </div>
             </div>
@@ -129,31 +99,18 @@
     <div class="copy-right_text">
         <div class="container">
             <div class="footer_border"></div>
-
             <div class="row">
                 <div class="col-xl-8 col-md-7 col-lg-9">
-                    <p class="copy_right">
-                        {{ $footerText }}
-                    </p>
+                    <p class="copy_right">{{ $footerText }}</p>
                 </div>
-
                 <div class="col-xl-4 col-md-5 col-lg-3">
                     <div class="socail_links">
                         <ul>
                             @if(!empty($settings?->facebook_url))
-                                <li>
-                                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                                        <i class="fa fa-facebook-square"></i>
-                                    </a>
-                                </li>
+                                <li><a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa fa-facebook-square"></i></a></li>
                             @endif
-
                             @if(!empty($settings?->instagram_url))
-                                <li>
-                                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                        <i class="fa fa-instagram"></i>
-                                    </a>
-                                </li>
+                                <li><a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa fa-instagram"></i></a></li>
                             @endif
                         </ul>
                     </div>

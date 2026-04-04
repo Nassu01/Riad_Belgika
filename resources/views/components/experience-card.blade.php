@@ -1,4 +1,4 @@
-@props(['experience'])
+﻿@props(['experience'])
 
 @php
     $locale = app()->getLocale();

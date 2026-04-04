@@ -1,103 +1,128 @@
+﻿@extends('layouts.app')
+
 @php
-    $settings = $settings ?? null;
-    $pageTitle = trim($__env->yieldContent('title', $settings?->site_name ?? 'Riad Belgika'));
-    $metaDescription = trim($__env->yieldContent('meta_description', 'Riad Belgika'));
-    $bodyClass = trim($__env->yieldContent('body_class', ''));
+    $isEnglish = app()->getLocale() === 'en';
+
+    $labels = $isEnglish
+        ? [
+            'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Home',
+            'description' => 'Discover rooms, experiences, and authentic hospitality at Riad Belgika.',
+            'rooms_eyebrow' => 'Our Rooms',
+            'rooms_heading' => 'Stay With Us',
+            'rooms_empty' => 'No rooms are available at the moment.',
+            'experiences_eyebrow' => 'Curated Moments',
+            'experiences_heading' => 'Experiences',
+            'experiences_empty' => 'No experiences are available right now.',
+            'reservation_heading' => 'Book Your Stay',
+            'reservation_text' => 'Plan your Marrakech escape with direct reservation options and personalized assistance.',
+        ]
+        : [
+            'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Accueil',
+            'description' => 'Découvrez les chambres, les expériences et l’hospitalité authentique du Riad Belgika.',
+            'rooms_eyebrow' => 'Nos chambres',
+            'rooms_heading' => 'Séjournez chez nous',
+            'rooms_empty' => 'Aucune chambre n’est disponible pour le moment.',
+            'experiences_eyebrow' => 'Moments choisis',
+            'experiences_heading' => 'Expériences',
+            'experiences_empty' => 'Aucune expérience n’est disponible pour le moment.',
+            'reservation_heading' => 'Réservez votre séjour',
+            'reservation_text' => 'Préparez votre escapade à Marrakech grâce à nos options de réservation directe et à notre accompagnement personnalisé.',
+        ];
 @endphp
 
-<!doctype html>
-<html class="no-js" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta http-equiv="content-type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+@section('title', $labels['title'])
+@section('meta_description', $labels['description'])
+@section('body_class', 'page-home')
 
-    <title>{{ $pageTitle }}</title>
-    <meta name="description" content="{{ $metaDescription }}">
+@section('content')
+    <x-hero :settings="$settings" />
 
-    <link
-        rel="shortcut icon"
-        type="image/x-icon"
-        href="{{ !empty($settings?->favicon) ? asset($settings->favicon) : asset('template/img/favicon.png') }}"
-    >
-
-    {{-- Template CSS --}}
-    <link rel="stylesheet" href="{{ asset('template/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/magnific-popup.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/font-awesome.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/themify-icons.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/nice-select.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/flaticon.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/gijgo.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/animate.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/slicknav.css') }}">
-    <link rel="stylesheet" href="{{ asset('template/css/style.css') }}">
-
-    @stack('styles')
-</head>
-<body class="{{ $bodyClass }}">
-    @include('partials.header')
-
-    <main>
-        @yield('content')
-    </main>
-
-    @include('partials.footer')
-
-    {{-- Popup global optionnel du template --}}
-    @hasSection('availability_popup')
-        @yield('availability_popup')
+    @if($storyPage)
+        @include('partials.about-story-section', [
+            'page' => $storyPage,
+            'image' => asset('template/img/about/about_1.png'),
+            'variant' => 'riad',
+        ])
     @endif
 
-    {{-- Template JS --}}
-    <script src="{{ asset('template/js/vendor/modernizr-3.5.0.min.js') }}"></script>
-    <script src="{{ asset('template/js/vendor/jquery-1.12.4.min.js') }}"></script>
-    <script src="{{ asset('template/js/popper.min.js') }}"></script>
-    <script src="{{ asset('template/js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('template/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('template/js/isotope.pkgd.min.js') }}"></script>
-    <script src="{{ asset('template/js/ajax-form.js') }}"></script>
-    <script src="{{ asset('template/js/waypoints.min.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.counterup.min.js') }}"></script>
-    <script src="{{ asset('template/js/imagesloaded.pkgd.min.js') }}"></script>
-    <script src="{{ asset('template/js/scrollIt.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.scrollUp.min.js') }}"></script>
-    <script src="{{ asset('template/js/wow.min.js') }}"></script>
-    <script src="{{ asset('template/js/nice-select.min.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.slicknav.min.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.magnific-popup.min.js') }}"></script>
-    <script src="{{ asset('template/js/plugins.js') }}"></script>
-    <script src="{{ asset('template/js/gijgo.min.js') }}"></script>
-    <script src="{{ asset('template/js/contact.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.ajaxchimp.min.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.form.js') }}"></script>
-    <script src="{{ asset('template/js/jquery.validate.min.js') }}"></script>
-    <script src="{{ asset('template/js/mail-script.js') }}"></script>
-    <script src="{{ asset('template/js/main.js') }}"></script>
+    @if($hostStoryPage)
+        @include('partials.about-story-section', [
+            'page' => $hostStoryPage,
+            'image' => asset('template/img/about/2.png'),
+            'variant' => 'host',
+        ])
+    @endif
 
-    <script>
-        if ($('#datepicker').length) {
-            $('#datepicker').datepicker({
-                iconsLibrary: 'fontawesome',
-                icons: {
-                    rightIcon: '<span class="fa fa-caret-down"></span>'
-                }
-            });
-        }
+    <div class="offers_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-100">
+                        <span>{{ $labels['rooms_eyebrow'] }}</span>
+                        <h3>{{ $labels['rooms_heading'] }}</h3>
+                    </div>
+                </div>
+            </div>
 
-        if ($('#datepicker2').length) {
-            $('#datepicker2').datepicker({
-                iconsLibrary: 'fontawesome',
-                icons: {
-                    rightIcon: '<span class="fa fa-caret-down"></span>'
-                }
-            });
-        }
-    </script>
+            <div class="row">
+                @forelse($rooms as $room)
+                    <x-room-card :room="$room" />
+                @empty
+                    <div class="col-12">
+                        <p class="text-center">{{ $labels['rooms_empty'] }}</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </div>
 
-    @stack('scripts')
-</body>
-</html>
+    <div class="offers_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-100">
+                        <span>{{ $labels['experiences_eyebrow'] }}</span>
+                        <h3>{{ $labels['experiences_heading'] }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                @forelse($experiences as $experience)
+                    <x-experience-card :experience="$experience" />
+                @empty
+                    <div class="col-12">
+                        <p class="text-center">{{ $labels['experiences_empty'] }}</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </div>
+
+    <div class="forQuery">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-10 offset-xl-1 col-md-12">
+                    <div class="Query_border">
+                        <div class="row align-items-center">
+                            <div class="col-xl-8 col-md-8">
+                                <div class="Query_text">
+                                    <h3>{{ $labels['reservation_heading'] }}</h3>
+                                    <p>{{ $labels['reservation_text'] }}</p>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-4 col-md-4">
+                                <div class="phone_num text-md-right">
+                                    <a href="{{ route('reservation.index') }}" class="boxed-btn3">
+                                        {{ $labels['reservation_heading'] }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

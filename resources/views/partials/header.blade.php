@@ -1,170 +1,144 @@
-@php
+﻿@php
     $locale = app()->getLocale();
     $isEnglish = $locale === 'en';
+    $isHome = request()->routeIs('home');
 
     $labels = $isEnglish
         ? [
             'home' => 'Home',
             'about' => 'About',
             'story' => 'Our Story',
-            'host_story' => "Host Story",
+            'host_story' => 'Host Story',
             'rooms' => 'Rooms',
             'experiences' => 'Experiences',
-            'reservation' => 'Reservation',
+            'reservation' => 'Reserve',
             'contact' => 'Contact',
-            'book_now' => 'Book a Room',
+            'language' => 'EN',
             'menu' => 'Menu',
+            'close' => 'Close',
         ]
         : [
             'home' => 'Accueil',
             'about' => 'À propos',
             'story' => 'Notre histoire',
-            'host_story' => "Histoire de l’hôte",
+            'host_story' => 'Histoire de l’hôte',
             'rooms' => 'Chambres',
             'experiences' => 'Expériences',
-            'reservation' => 'Réservation',
+            'reservation' => 'Réserver',
             'contact' => 'Contact',
-            'book_now' => 'Réserver',
+            'language' => 'FR',
             'menu' => 'Menu',
+            'close' => 'Fermer',
         ];
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $logo = $settings?->logo ?? null;
-
     $currentRoute = request()->route()?->getName();
 @endphp
 
-<header>
-    <div class="header-area">
-        <div id="sticky-header" class="main-header-area">
-            <div class="container-fluid p-0">
-                <div class="row align-items-center no-gutters">
-                    <div class="col-xl-5 col-lg-6">
-                        <div class="main-menu d-none d-lg-block">
-                            <nav>
-                                <ul id="navigation">
-                                    <li>
-                                        <a
-                                            class="{{ $currentRoute === 'home' ? 'active' : '' }}"
-                                            href="{{ route('home') }}"
-                                        >
-                                            {{ $labels['home'] }}
-                                        </a>
-                                    </li>
+<header class="rb-header {{ $isHome ? 'rb-header--overlay' : 'rb-header--solid' }}">
+    <div class="rb-header__shell">
+        <a href="{{ route('home') }}" class="rb-header__brand" aria-label="{{ $siteName }}">
+            @if(!empty($logo))
+                <img src="{{ asset($logo) }}" alt="{{ $siteName }}" class="rb-header__logo">
+            @else
+                <span class="rb-header__logo-fallback">RB</span>
+            @endif
+        </a>
 
-                                    <li>
-                                        <a
-                                            class="{{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}"
-                                            href="{{ route('rooms.index') }}"
-                                        >
-                                            {{ $labels['rooms'] }}
-                                        </a>
-                                    </li>
+        <nav class="rb-header__nav">
+            <ul id="navigation">
+                <li>
+                    <a class="{{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ route('home') }}">{{ $labels['home'] }}</a>
+                </li>
+                <li>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'about.') ? 'active' : '' }}" href="#">
+                        {{ $labels['about'] }}
+                        <i class="ti-angle-down"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
+                        <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a>
+                </li>
+                <li>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a>
+                </li>
+                <li>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a>
+                </li>
+                <li>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a>
+                </li>
+            </ul>
+        </nav>
 
-                                    <li>
-                                        <a
-                                            class="{{ str_starts_with((string) $currentRoute, 'about.') ? 'active' : '' }}"
-                                            href="#"
-                                        >
-                                            {{ $labels['about'] }}
-                                            <i class="ti-angle-down"></i>
-                                        </a>
-                                        <ul class="submenu">
-                                            <li>
-                                                <a href="{{ route('about.story') }}">
-                                                    {{ $labels['story'] }}
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('about.host-story') }}">
-                                                    {{ $labels['host_story'] }}
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </li>
+        <div class="rb-header__meta">
+            <div class="rb-header__socials">
+                @if(!empty($settings?->facebook_url))
+                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="fa fa-facebook"></i>
+                    </a>
+                @endif
 
-                                    <li>
-                                        <a
-                                            class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}"
-                                            href="{{ route('experience.index') }}"
-                                        >
-                                            {{ $labels['experiences'] }}
-                                        </a>
-                                    </li>
-
-                                    <li>
-                                        <a
-                                            class="{{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}"
-                                            href="{{ route('reservation.index') }}"
-                                        >
-                                            {{ $labels['reservation'] }}
-                                        </a>
-                                    </li>
-
-                                    <li>
-                                        <a
-                                            class="{{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}"
-                                            href="{{ route('contact.index') }}"
-                                        >
-                                            {{ $labels['contact'] }}
-                                        </a>
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
-
-                    <div class="col-xl-2 col-lg-2">
-                        <div class="logo-img text-center">
-                            <a href="{{ route('home') }}" aria-label="{{ $siteName }}">
-                                @if(!empty($logo))
-                                    <img src="{{ asset($logo) }}" alt="{{ $siteName }}">
-                                @else
-                                    <span
-                                        style="color: #fff; font-size: 28px; font-weight: 700; letter-spacing: 2px;"
-                                    >
-                                        RB
-                                    </span>
-                                @endif
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="col-xl-5 col-lg-4 d-none d-lg-block">
-                        <div class="book_room">
-                            <div class="socail_links">
-                                <ul>
-                                    @if(!empty($settings?->facebook_url))
-                                        <li>
-                                            <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                                                <i class="fa fa-facebook-square"></i>
-                                            </a>
-                                        </li>
-                                    @endif
-
-                                    @if(!empty($settings?->instagram_url))
-                                        <li>
-                                            <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                                <i class="fa fa-instagram"></i>
-                                            </a>
-                                        </li>
-                                    @endif
-                                </ul>
-                            </div>
-
-                            <div class="book_btn d-none d-lg-block">
-                                <a href="{{ route('reservation.index') }}">
-                                    {{ $labels['book_now'] }}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12">
-                        <div class="mobile_menu d-block d-lg-none"></div>
-                    </div>
-                </div>
+                @if(!empty($settings?->instagram_url))
+                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <i class="fa fa-instagram"></i>
+                    </a>
+                @endif
             </div>
+
+            <span class="rb-header__locale" aria-label="Current language">
+                <i class="fa fa-globe"></i>
+                {{ $labels['language'] }}
+            </span>
+
+            <button type="button" class="rb-header__mobile-toggle" data-rb-mobile-open aria-label="{{ $labels['menu'] }}">
+                <i class="fa fa-bars"></i>
+                {{ $labels['menu'] }}
+            </button>
         </div>
     </div>
 </header>
+
+<div class="rb-header__mobile-panel" data-rb-mobile-panel>
+    <div class="rb-header__mobile-dialog" role="dialog" aria-modal="true" aria-label="{{ $labels['menu'] }}">
+        <div class="rb-header__mobile-top">
+            <a href="{{ route('home') }}" class="rb-header__mobile-brand">{{ $siteName }}</a>
+            <button type="button" class="rb-header__mobile-close" data-rb-mobile-close aria-label="{{ $labels['close'] }}">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+
+        <ul class="rb-header__mobile-list">
+            <li><a class="rb-header__mobile-link {{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ route('home') }}">{{ $labels['home'] }}</a></li>
+            <li>
+                <div class="rb-header__mobile-parent">{{ $labels['about'] }} <i class="ti-angle-down"></i></div>
+                <ul class="rb-header__mobile-submenu">
+                    <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
+                    <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
+                </ul>
+            </li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a></li>
+        </ul>
+
+        <div class="rb-header__mobile-foot">
+            <div class="rb-header__mobile-socials">
+                @if(!empty($settings?->facebook_url))
+                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                @endif
+                @if(!empty($settings?->instagram_url))
+                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                @endif
+            </div>
+
+            <span class="rb-header__locale"><i class="fa fa-globe"></i> {{ $labels['language'] }}</span>
+        </div>
+    </div>
+</div>
