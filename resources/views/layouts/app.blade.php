@@ -5,36 +5,91 @@
     $bodyClass = trim($__env->yieldContent('body_class', ''));
 @endphp
 
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<!doctype html>
+<html class="no-js" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
 
-    @if(!empty($settings?->favicon))
-        <link rel="icon" href="{{ asset($settings->favicon) }}">
-    @endif
+    <link
+        rel="shortcut icon"
+        type="image/x-icon"
+        href="{{ !empty($settings?->favicon) ? asset($settings->favicon) : asset('template/img/favicon.png') }}"
+    >
 
-    @vite([
-        'resources/css/riad-belgika.css',
-        'resources/css/riad-belgika-responsive.css',
-        'resources/js/riad-belgika.js'
-    ])
+    <link rel="stylesheet" href="{{ asset('template/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/magnific-popup.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/font-awesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/themify-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/nice-select.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/flaticon.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/gijgo.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/animate.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/slicknav.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/css/style.css') }}">
 
     @stack('styles')
 </head>
 <body class="{{ $bodyClass }}">
-    @include('partials.navbar')
+    @include('partials.header')
 
-    <main class="site-main">
+    <main>
         @yield('content')
     </main>
 
-    @includeIf('partials.footer')
+    @include('partials.footer')
+
+    <script src="{{ asset('template/js/vendor/modernizr-3.5.0.min.js') }}"></script>
+    <script src="{{ asset('template/js/vendor/jquery-1.12.4.min.js') }}"></script>
+    <script src="{{ asset('template/js/popper.min.js') }}"></script>
+    <script src="{{ asset('template/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('template/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('template/js/isotope.pkgd.min.js') }}"></script>
+    <script src="{{ asset('template/js/ajax-form.js') }}"></script>
+    <script src="{{ asset('template/js/waypoints.min.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.counterup.min.js') }}"></script>
+    <script src="{{ asset('template/js/imagesloaded.pkgd.min.js') }}"></script>
+    <script src="{{ asset('template/js/scrollIt.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.scrollUp.min.js') }}"></script>
+    <script src="{{ asset('template/js/wow.min.js') }}"></script>
+    <script src="{{ asset('template/js/nice-select.min.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.slicknav.min.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('template/js/plugins.js') }}"></script>
+    <script src="{{ asset('template/js/gijgo.min.js') }}"></script>
+    <script src="{{ asset('template/js/contact.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.ajaxchimp.min.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.form.js') }}"></script>
+    <script src="{{ asset('template/js/jquery.validate.min.js') }}"></script>
+    <script src="{{ asset('template/js/mail-script.js') }}"></script>
+    <script src="{{ asset('template/js/main.js') }}"></script>
+
+    <script>
+        if ($('#datepicker').length) {
+            $('#datepicker').datepicker({
+                iconsLibrary: 'fontawesome',
+                icons: {
+                    rightIcon: '<span class="fa fa-caret-down"></span>'
+                }
+            });
+        }
+
+        if ($('#datepicker2').length) {
+            $('#datepicker2').datepicker({
+                iconsLibrary: 'fontawesome',
+                icons: {
+                    rightIcon: '<span class="fa fa-caret-down"></span>'
+                }
+            });
+        }
+    </script>
 
     @stack('scripts')
 </body>

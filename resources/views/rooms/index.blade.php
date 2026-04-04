@@ -6,19 +6,17 @@
     $labels = $isEnglish
         ? [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Rooms',
-            'description' => 'Discover the rooms and suites of Riad Belgika.',
-            'eyebrow' => 'Rooms',
-            'heading' => 'Our Rooms',
-            'intro' => 'Discover our rooms and suites for a refined stay in Marrakech.',
+            'description' => 'Discover our rooms and suites at Riad Belgika.',
+            'eyebrow' => 'Our Rooms',
+            'heading' => 'Choose Your Room',
             'empty' => 'No rooms are available at the moment.',
         ]
         : [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Chambres',
-            'description' => 'Découvrez les chambres et suites du Riad Belgika.',
-            'eyebrow' => 'Chambres',
-            'heading' => 'Nos chambres',
-            'intro' => 'Découvrez nos chambres et suites pour un séjour raffiné à Marrakech.',
-            'empty' => 'Aucune chambre disponible pour le moment.',
+            'description' => 'Découvrez nos chambres et suites à Riad Belgika.',
+            'eyebrow' => 'Nos chambres',
+            'heading' => 'Choisissez votre chambre',
+            'empty' => 'Aucune chambre n’est disponible pour le moment.',
         ];
 @endphp
 
@@ -27,32 +25,26 @@
 @section('body_class', 'page-rooms')
 
 @section('content')
-    <section class="page-section page-section--light rooms-page">
+    <div class="offers_area">
         <div class="container">
-            <div class="rooms-page__heading js-reveal">
-                <x-section-title
-                    :eyebrow="$labels['eyebrow']"
-                    :title="$labels['heading']"
-                    align="center"
-                />
-
-                <p class="rooms-page__intro">
-                    {{ $labels['intro'] }}
-                </p>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-100">
+                        <span>{{ $labels['eyebrow'] }}</span>
+                        <h3>{{ $labels['heading'] }}</h3>
+                    </div>
+                </div>
             </div>
 
-            <div class="rooms-grid">
+            <div class="row">
                 @forelse($rooms as $room)
-                    <x-room-card
-                        :room="$room"
-                        class="js-reveal {{ $loop->iteration > 1 ? 'js-reveal--delay-' . min($loop->iteration - 1, 4) : '' }}"
-                    />
+                    <x-room-card :room="$room" />
                 @empty
-                    <p class="rooms-empty js-reveal">
-                        {{ $labels['empty'] }}
-                    </p>
+                    <div class="col-12">
+                        <p class="text-center">{{ $labels['empty'] }}</p>
+                    </div>
                 @endforelse
             </div>
         </div>
-    </section>
+    </div>
 @endsection

@@ -1,77 +1,42 @@
 @php
-    $isEnglish = app()->getLocale() === 'en';
-
-    $labels = $isEnglish
-        ? [
-            'home' => 'Home',
-            'about' => 'About',
-            'story' => 'Story',
-            'host_story' => "Host's Story",
-            'rooms' => 'Rooms',
-            'experiences' => 'Experiences',
-            'reservation' => 'Reservation',
-            'contact' => 'Contact',
-            'lang' => 'EN',
-        ]
-        : [
-            'home' => 'Accueil',
-            'about' => 'À propos',
-            'story' => 'Notre histoire',
-            'host_story' => "Histoire de l’hôte",
-            'rooms' => 'Chambres',
-            'experiences' => 'Expériences',
-            'reservation' => 'Réservation',
-            'contact' => 'Contact',
-            'lang' => 'FR',
-        ];
+    $locale = app()->getLocale();
+    $isEnglish = $locale === 'en';
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
+
+    $tagline = is_array($settings?->site_tagline)
+        ? ($settings->site_tagline[$locale] ?? $settings->site_tagline['fr'] ?? $settings->site_tagline['en'] ?? reset($settings->site_tagline))
+        : ($settings?->site_tagline ?? null);
+
+    $slides = [
+        [
+            'class' => 'slider_bg_1',
+            'title' => $siteName,
+            'text' => $tagline ?: ($isEnglish ? 'An authentic stay in the heart of Marrakech' : 'Un séjour authentique au cœur de Marrakech'),
+        ],
+        [
+            'class' => 'slider_bg_2',
+            'title' => $isEnglish ? 'Life is Beautiful' : 'La vie est belle',
+            'text' => $isEnglish ? 'Discover elegance, calm, and Moroccan hospitality' : 'Découvrez l’élégance, le calme et l’hospitalité marocaine',
+        ],
+    ];
 @endphp
 
-<nav class="navbar" id="site-navbar">
-    <div class="container navbar-inner">
-        <a href="{{ url('/') }}" class="navbar-brand" aria-label="{{ $siteName }}">
-            <span class="navbar-monogram">RB</span>
-        </a>
-
-        <button
-            class="navbar-toggle"
-            id="navbar-toggle"
-            type="button"
-            aria-label="Ouvrir le menu"
-            aria-controls="navbar-menu"
-            aria-expanded="false"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <div class="navbar-menu" id="navbar-menu">
-            <ul class="navbar-links">
-                <li><a href="{{ url('/') }}">{{ $labels['home'] }}</a></li>
-
-                <li class="has-dropdown">
-                    <button class="dropdown-toggle" type="button" aria-expanded="false">
-                        {{ $labels['about'] }}
-                        <span class="dropdown-caret"></span>
-                    </button>
-
-                    <div class="dropdown-menu">
-                        <a href="{{ url('/about/story') }}">{{ $labels['story'] }}</a>
-                        <a href="{{ url('/about/host-story') }}">{{ $labels['host_story'] }}</a>
+<div class="slider_area">
+    <div class="slider_active owl-carousel">
+        @foreach($slides as $slide)
+            <div class="single_slider d-flex align-items-center justify-content-center {{ $slide['class'] }}">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="slider_text text-center">
+                                <h3>{{ $slide['title'] }}</h3>
+                                <p>{{ $slide['text'] }}</p>
+                            </div>
+                        </div>
                     </div>
-                </li>
-
-                <li><a href="{{ url('/rooms') }}">{{ $labels['rooms'] }}</a></li>
-                <li><a href="{{ url('/experience') }}">{{ $labels['experiences'] }}</a></li>
-                <li><a href="{{ url('/reservation') }}">{{ $labels['reservation'] }}</a></li>
-                <li><a href="{{ url('/contact') }}">{{ $labels['contact'] }}</a></li>
-            </ul>
-
-            <div class="navbar-side">
-                <span class="navbar-lang">{{ $labels['lang'] }}</span>
+                </div>
             </div>
-        </div>
+        @endforeach
     </div>
-</nav>
+</div>

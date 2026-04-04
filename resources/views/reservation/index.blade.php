@@ -6,27 +6,25 @@
     $labels = $isEnglish
         ? [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Reservation',
-            'description' => 'Reserve your stay via WhatsApp, Booking.com, Airbnb, or send a reservation request form.',
-            'eyebrow' => 'Reserve your escape',
-            'heading' => 'Reserve Your Stay',
-            'intro' => 'Book directly or contact us instantly via WhatsApp for a personalized experience.',
-            'or' => 'OR',
+            'description' => 'Reserve your stay via WhatsApp, Booking.com, Airbnb, or send a reservation request.',
+            'heading' => 'Reservation',
+            'intro' => 'Book directly through our partners or send us your reservation request using the form below.',
+            'query' => 'For reservation or query?',
             'subject' => 'Reservation request',
             'name' => 'Full Name',
             'email' => 'Email Address',
             'phone' => 'Phone Number',
             'message' => 'Message',
-            'message_placeholder' => 'Tell us your dates, number of guests, room preference, and any special request.',
+            'message_placeholder' => 'Tell us your dates, number of guests, preferred room, and any special request.',
             'submit' => 'Send Reservation Request',
             'success' => 'Your message has been sent successfully.',
         ]
         : [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Réservation',
             'description' => 'Réservez votre séjour via WhatsApp, Booking.com, Airbnb, ou envoyez une demande de réservation.',
-            'eyebrow' => 'Réservez votre escapade',
-            'heading' => 'Réservez Votre Séjour',
-            'intro' => 'Réservez directement ou contactez-nous instantanément via WhatsApp pour une expérience personnalisée.',
-            'or' => 'OU',
+            'heading' => 'Réservation',
+            'intro' => 'Réservez directement via nos partenaires ou envoyez-nous votre demande de réservation avec le formulaire ci-dessous.',
+            'query' => 'Pour une réservation ou une demande ?',
             'subject' => 'Demande de réservation',
             'name' => 'Nom complet',
             'email' => 'Adresse email',
@@ -43,100 +41,173 @@
 @section('body_class', 'page-reservation')
 
 @section('content')
-    <section class="reservation-page">
-        <div class="reservation-page__container">
-            <div class="reservation-page__heading js-reveal">
-                <x-section-title
-                    :eyebrow="$labels['eyebrow']"
-                    :title="$labels['heading']"
-                    align="center"
-                />
+    <div class="forQuery">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-10 offset-xl-1 col-md-12">
+                    <div class="Query_border">
+                        <div class="row align-items-center justify-content-center">
+                            <div class="col-xl-6 col-md-6">
+                                <div class="Query_text">
+                                    <p>{{ $labels['query'] }}</p>
+                                </div>
+                            </div>
 
-                <p class="reservation-page__intro">
-                    {{ $labels['intro'] }}
-                </p>
-            </div>
-
-            <div class="reservation-page__card js-reveal js-reveal--delay-1">
-                <x-reservation-buttons />
-
-                <div class="reservation-divider">
-                    <span>{{ $labels['or'] }}</span>
+                            <div class="col-xl-6 col-md-6">
+                                <div class="phone_num text-md-right">
+                                    @if(!empty($settings?->contact_phone))
+                                        <a
+                                            href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}"
+                                            class="mobile_no"
+                                        >
+                                            {{ $settings->contact_phone }}
+                                        </a>
+                                    @elseif(!empty($settings?->contact_email))
+                                        <a
+                                            href="mailto:{{ $settings->contact_email }}"
+                                            class="mobile_no"
+                                        >
+                                            {{ $settings->contact_email }}
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                @if(session('success'))
-                    <div class="form-alert form-alert--success">
-                        {{ session('success') ?: $labels['success'] }}
-                    </div>
-                @endif
-
-                <form action="{{ route('contact.store') }}" method="POST" class="reservation-form">
-                    @csrf
-
-                    <input type="hidden" name="subject" value="{{ $labels['subject'] }}">
-
-                    <div class="reservation-form__grid">
-                        <div class="form-group">
-                            <label for="reservation_name">{{ $labels['name'] }}</label>
-                            <input
-                                type="text"
-                                id="reservation_name"
-                                name="name"
-                                value="{{ old('name') }}"
-                                required
-                            >
-                            @error('name')
-                                <p class="form-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <label for="reservation_email">{{ $labels['email'] }}</label>
-                            <input
-                                type="email"
-                                id="reservation_email"
-                                name="email"
-                                value="{{ old('email') }}"
-                                required
-                            >
-                            @error('email')
-                                <p class="form-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <label for="reservation_phone">{{ $labels['phone'] }}</label>
-                            <input
-                                type="text"
-                                id="reservation_phone"
-                                name="phone"
-                                value="{{ old('phone') }}"
-                            >
-                            @error('phone')
-                                <p class="form-error">{{ $message }}</p>
-                            @enderror
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="reservation_message">{{ $labels['message'] }}</label>
-                        <textarea
-                            id="reservation_message"
-                            name="message"
-                            rows="6"
-                            required
-                            placeholder="{{ $labels['message_placeholder'] }}"
-                        >{{ old('message') }}</textarea>
-                        @error('message')
-                            <p class="form-error">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <button type="submit" class="reservation-submit-btn">
-                        {{ $labels['submit'] }}
-                    </button>
-                </form>
             </div>
         </div>
-    </section>
+
+        <div class="container" style="padding-top: 80px; padding-bottom: 80px;">
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-10">
+                    <div class="section_title text-center mb-60">
+                        <h3>{{ $labels['heading'] }}</h3>
+                        <p>{{ $labels['intro'] }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-xl-10">
+                    <x-reservation-buttons />
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    @if(session('success'))
+                        <div class="alert alert-success mb-4">
+                            {{ session('success') ?: $labels['success'] }}
+                        </div>
+                    @endif
+
+                    <div class="hotel_booking_area position-relative">
+                        <div class="container">
+                            <div class="hotel_booking_table">
+                                <form action="{{ route('contact.store') }}" method="POST">
+                                    @csrf
+
+                                    <input type="hidden" name="subject" value="{{ $labels['subject'] }}">
+
+                                    <div class="row align-items-end">
+                                        <div class="col-xl-6 col-md-6">
+                                            <div class="book_tabel_item">
+                                                <div class="form-group">
+                                                    <label for="reservation_name" class="text-white mb-2">
+                                                        {{ $labels['name'] }}
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        id="reservation_name"
+                                                        name="name"
+                                                        value="{{ old('name') }}"
+                                                        class="form-control"
+                                                        required
+                                                    >
+                                                    @error('name')
+                                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-6 col-md-6">
+                                            <div class="book_tabel_item">
+                                                <div class="form-group">
+                                                    <label for="reservation_email" class="text-white mb-2">
+                                                        {{ $labels['email'] }}
+                                                    </label>
+                                                    <input
+                                                        type="email"
+                                                        id="reservation_email"
+                                                        name="email"
+                                                        value="{{ old('email') }}"
+                                                        class="form-control"
+                                                        required
+                                                    >
+                                                    @error('email')
+                                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-6 col-md-6">
+                                            <div class="book_tabel_item">
+                                                <div class="form-group">
+                                                    <label for="reservation_phone" class="text-white mb-2">
+                                                        {{ $labels['phone'] }}
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        id="reservation_phone"
+                                                        name="phone"
+                                                        value="{{ old('phone') }}"
+                                                        class="form-control"
+                                                    >
+                                                    @error('phone')
+                                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="book_tabel_item">
+                                                <div class="form-group">
+                                                    <label for="reservation_message" class="text-white mb-2">
+                                                        {{ $labels['message'] }}
+                                                    </label>
+                                                    <textarea
+                                                        id="reservation_message"
+                                                        name="message"
+                                                        rows="6"
+                                                        class="form-control"
+                                                        placeholder="{{ $labels['message_placeholder'] }}"
+                                                        required
+                                                    >{{ old('message') }}</textarea>
+                                                    @error('message')
+                                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="book_tabel_item text-center mt-3">
+                                                <button type="submit" class="boxed-btn3">
+                                                    {{ $labels['submit'] }}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection

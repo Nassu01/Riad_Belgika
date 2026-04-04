@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @php
@@ -19,8 +18,6 @@
             'heading' => 'Expériences',
             'empty' => 'Aucune expérience n’est disponible pour le moment.',
         ];
-
-    $icons = ['mountain', 'sparkles', 'cup', 'users'];
 @endphp
 
 @section('title', $labels['title'])
@@ -28,29 +25,26 @@
 @section('body_class', 'page-experience')
 
 @section('content')
-    <section class="experiences-section">
-        <div class="experiences-section__container">
-            <div class="js-reveal">
-                <x-section-title
-                    :eyebrow="$labels['eyebrow']"
-                    :title="$labels['heading']"
-                    align="center"
-                />
+    <div class="offers_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-100">
+                        <span>{{ $labels['eyebrow'] }}</span>
+                        <h3>{{ $labels['heading'] }}</h3>
+                    </div>
+                </div>
             </div>
 
-            <div class="experiences-grid">
+            <div class="row">
                 @forelse($experiences as $experience)
-                    <x-experience-card
-                        :experience="$experience"
-                        :icon="$icons[$loop->index % count($icons)]"
-                        class="js-reveal {{ $loop->iteration > 1 ? 'js-reveal--delay-' . min($loop->iteration - 1, 4) : '' }}"
-                    />
+                    <x-experience-card :experience="$experience" />
                 @empty
-                    <p class="experiences-empty js-reveal">
-                        {{ $labels['empty'] }}
-                    </p>
+                    <div class="col-12">
+                        <p class="text-center">{{ $labels['empty'] }}</p>
+                    </div>
                 @endforelse
             </div>
         </div>
-    </section>
+    </div>
 @endsection

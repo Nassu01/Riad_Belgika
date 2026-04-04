@@ -15,39 +15,65 @@
     $buttonText = trim((string) ($t($page->hero_button_text) ?? ''));
     $buttonLink = $page->hero_button_link ?? null;
 
-    $sectionImage = $image
-        ?? $page->hero_image
-        ?? asset('images/about-story-placeholder.jpg');
+    $sectionImage = $image ?? null;
+
+    $defaultImageOne = asset('template/img/about/about_1.png');
+    $defaultImageTwo = asset('template/img/about/about_2.png');
+
+    $galleryImages = is_array($page->gallery_images ?? null) ? $page->gallery_images : [];
+
+    $imageOne = $sectionImage
+        ?: (!empty($galleryImages[0]) ? asset($galleryImages[0]) : (!empty($page->hero_image) ? asset($page->hero_image) : $defaultImageOne));
+
+    $imageTwo = !empty($galleryImages[1])
+        ? asset($galleryImages[1])
+        : $defaultImageTwo;
 @endphp
 
-<section class="about-story-section">
-    <div class="about-story-section__container">
-        <div class="about-story-section__media js-reveal">
-            <img
-                src="{{ $sectionImage }}"
-                alt="{{ $title !== '' ? $title : 'About story' }}"
-                loading="lazy"
-            >
-        </div>
+<div class="about_area">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-5 col-lg-5">
+                <div class="about_info">
+                    <div class="section_title mb-20px">
+                        @if($eyebrow !== '')
+                            <span>{{ $eyebrow }}</span>
+                        @endif
 
-        <div class="about-story-section__content js-reveal js-reveal--delay-1">
-            <x-section-title
-                :eyebrow="$eyebrow"
-                :title="$title"
-                align="left"
-            />
+                        <h3>
+                            {{ $title !== '' ? $title : 'About Us' }}
+                        </h3>
+                    </div>
 
-            @if($content !== '')
-                <div class="about-story-section__text">
-                    {!! nl2br(e($content)) !!}
+                    @if($content !== '')
+                        <p>{!! nl2br(e($content)) !!}</p>
+                    @endif
+
+                    @if($buttonText !== '' && !empty($buttonLink))
+                        <a href="{{ url($buttonLink) }}" class="line-button">
+                            {{ $buttonText }}
+                        </a>
+                    @endif
                 </div>
-            @endif
+            </div>
 
-            @if($buttonText !== '' && !empty($buttonLink))
-                <a href="{{ url($buttonLink) }}" class="story-link-btn">
-                    {{ $buttonText }}
-                </a>
-            @endif
+            <div class="col-xl-7 col-lg-7">
+                <div class="about_thumb d-flex">
+                    <div class="img_1">
+                        <img
+                            src="{{ $imageOne }}"
+                            alt="{{ $title !== '' ? $title : 'About image 1' }}"
+                        >
+                    </div>
+
+                    <div class="img_2">
+                        <img
+                            src="{{ $imageTwo }}"
+                            alt="{{ $title !== '' ? $title : 'About image 2' }}"
+                        >
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</section>
+</div>

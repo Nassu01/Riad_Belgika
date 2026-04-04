@@ -27,32 +27,27 @@
 @section('body_class', 'page-rooms')
 
 @section('content')
-    <section class="page-section page-section--light rooms-page">
+    <div class="offers_area">
         <div class="container">
-            <div class="rooms-page__heading js-reveal">
-                <x-section-title
-                    :eyebrow="$labels['eyebrow']"
-                    :title="$labels['heading']"
-                    align="center"
-                />
-
-                <p class="rooms-page__intro">
-                    {{ $labels['intro'] }}
-                </p>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-100">
+                        <span>{{ $labels['eyebrow'] }}</span>
+                        <h3>{{ $labels['heading'] }}</h3>
+                        <p>{{ $labels['intro'] }}</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="rooms-grid">
+            <div class="row">
                 @forelse($rooms as $room)
-                    <x-room-card
-                        :room="$room"
-                        class="js-reveal {{ $loop->iteration > 1 ? 'js-reveal--delay-' . min($loop->iteration - 1, 4) : '' }}"
-                    />
+                    <x-room-card :room="$room" />
                 @empty
-                    <p class="rooms-empty js-reveal">
-                        {{ $labels['empty'] }}
-                    </p>
+                    <div class="col-12">
+                        <p class="text-center">{{ $labels['empty'] }}</p>
+                    </div>
                 @endforelse
             </div>
         </div>
-    </section>
+    </div>
 @endsection

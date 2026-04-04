@@ -1,23 +1,34 @@
-
 @php
     $locale = app()->getLocale();
     $isEnglish = $locale === 'en';
 
     $labels = $isEnglish
         ? [
+            'address' => 'Address',
+            'reservation' => 'Reservation',
             'navigation' => 'Navigation',
+            'get_direction' => 'Get Direction',
+            'home' => 'Home',
+            'rooms' => 'Rooms',
+            'about' => 'About',
+            'experiences' => 'Experiences',
             'contact' => 'Contact',
-            'follow_us' => 'Follow Us',
-            'fallback_link' => 'Link',
+            'reservation_page' => 'Reservation',
+            'all_rights' => 'All rights reserved',
         ]
         : [
+            'address' => 'Adresse',
+            'reservation' => 'Réservation',
             'navigation' => 'Navigation',
+            'get_direction' => 'Itinéraire',
+            'home' => 'Accueil',
+            'rooms' => 'Chambres',
+            'about' => 'À propos',
+            'experiences' => 'Expériences',
             'contact' => 'Contact',
-            'follow_us' => 'Suivez-nous',
-            'fallback_link' => 'Lien',
+            'reservation_page' => 'Réservation',
+            'all_rights' => 'Tous droits réservés',
         ];
-
-    $footerLinks = $settings?->footer_links ?? [];
 
     $resolveText = function ($value) use ($locale) {
         if (is_array($value)) {
@@ -28,89 +39,125 @@
     };
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
-    $siteTagline = $resolveText($settings?->site_tagline) ?? '';
-    $footerText = $resolveText($settings?->footer_text) ?? '';
+    $footerText = $resolveText($settings?->footer_text) ?: ('© ' . date('Y') . ' ' . $siteName . ' - ' . $labels['all_rights']);
 @endphp
 
-<footer class="site-footer">
-    <div class="site-footer__container">
-        <div class="site-footer__top">
-            <div class="site-footer__brand">
-                <a href="{{ url('/') }}" class="site-footer__logo" aria-label="{{ $siteName }}">
-                    <span class="site-footer__logo-text">RB</span>
-                </a>
+<footer class="footer">
+    <div class="footer_top">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3 col-md-6 col-lg-3">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                            {{ $labels['address'] }}
+                        </h3>
 
-                @if(!empty($siteTagline))
-                    <p class="site-footer__description">
-                        {{ $siteTagline }}
-                    </p>
-                @endif
-            </div>
+                        @if(!empty($settings?->contact_address))
+                            <p class="footer_text">
+                                {!! nl2br(e($settings->contact_address)) !!}
+                            </p>
+                        @endif
 
-            <div class="site-footer__nav">
-                <h3 class="site-footer__title">{{ $labels['navigation'] }}</h3>
-
-                <ul class="site-footer__links">
-                    @foreach ($footerLinks as $link)
-                        <li>
-                            <a href="{{ $link['url'] ?? '#' }}">
-                                {{ $link['label'] ?? $labels['fallback_link'] }}
+                        @if(!empty($settings?->google_maps_url))
+                            <a
+                                href="{{ $settings->google_maps_url }}"
+                                class="line-button"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {{ $labels['get_direction'] }}
                             </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+                        @endif
+                    </div>
+                </div>
 
-            <div class="site-footer__info">
-                <h3 class="site-footer__title">{{ $labels['contact'] }}</h3>
+                <div class="col-xl-3 col-md-6 col-lg-3">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                            {{ $labels['reservation'] }}
+                        </h3>
 
-                <ul class="site-footer__contact">
-                    @if(!empty($settings?->contact_email))
-                        <li>
-                            <a href="mailto:{{ $settings->contact_email }}">
-                                {{ $settings->contact_email }}
-                            </a>
-                        </li>
-                    @endif
+                        <p class="footer_text">
+                            @if(!empty($settings?->contact_phone))
+                                <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">
+                                    {{ $settings->contact_phone }}
+                                </a>
+                                <br>
+                            @endif
 
-                    @if(!empty($settings?->contact_phone))
-                        <li>
-                            <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">
-                                {{ $settings->contact_phone }}
-                            </a>
-                        </li>
-                    @endif
+                            @if(!empty($settings?->contact_email))
+                                <a href="mailto:{{ $settings->contact_email }}">
+                                    {{ $settings->contact_email }}
+                                </a>
+                            @endif
+                        </p>
+                    </div>
+                </div>
 
-                    @if(!empty($settings?->contact_address))
-                        <li>{{ $settings->contact_address }}</li>
-                    @endif
-                </ul>
+                <div class="col-xl-2 col-md-6 col-lg-2">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                            {{ $labels['navigation'] }}
+                        </h3>
+
+                        <ul>
+                            <li><a href="{{ route('home') }}">{{ $labels['home'] }}</a></li>
+                            <li><a href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
+                            <li><a href="{{ route('about.story') }}">{{ $labels['about'] }}</a></li>
+                            <li><a href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a></li>
+                            <li><a href="{{ route('reservation.index') }}">{{ $labels['reservation_page'] }}</a></li>
+                            <li><a href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                            {{ $siteName }}
+                        </h3>
+
+                        <p class="newsletter_text">
+                            {{ $resolveText($settings?->site_tagline) }}
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
+    </div>
 
-        <div class="site-footer__bottom">
-            <div>
-                {{ $footerText }}
-            </div>
+    <div class="copy-right_text">
+        <div class="container">
+            <div class="footer_border"></div>
 
-            <div class="site-footer__socials" aria-label="{{ $labels['follow_us'] }}">
-                @if(!empty($settings?->instagram_url))
-                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M17.5 6.5h.01"></path>
-                        </svg>
-                    </a>
-                @endif
+            <div class="row">
+                <div class="col-xl-8 col-md-7 col-lg-9">
+                    <p class="copy_right">
+                        {{ $footerText }}
+                    </p>
+                </div>
 
-                @if(!empty($settings?->facebook_url))
-                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 8h-2a2 2 0 0 0-2 2v3H9v3h2v5h3v-5h2.2l.8-3H14v-2a1 1 0 0 1 1-1h2V8Z"></path>
-                        </svg>
-                    </a>
-                @endif
+                <div class="col-xl-4 col-md-5 col-lg-3">
+                    <div class="socail_links">
+                        <ul>
+                            @if(!empty($settings?->facebook_url))
+                                <li>
+                                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                        <i class="fa fa-facebook-square"></i>
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if(!empty($settings?->instagram_url))
+                                <li>
+                                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                        <i class="fa fa-instagram"></i>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
