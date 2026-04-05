@@ -36,6 +36,7 @@
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $logo = $settings?->logo ?? null;
     $currentRoute = request()->route()?->getName();
+    $homeAnchor = fn ($anchor) => route('home') . '#' . $anchor;
 @endphp
 
 <header class="rb-header {{ $isHome ? 'rb-header--overlay' : 'rb-header--solid' }}">
@@ -51,10 +52,10 @@
         <nav class="rb-header__nav">
             <ul id="navigation">
                 <li>
-                    <a class="{{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ route('home') }}">{{ $labels['home'] }}</a>
+                    <a class="{{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ $homeAnchor('home') }}">{{ $labels['home'] }}</a>
                 </li>
                 <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'about.') ? 'active' : '' }}" href="#">
+                    <a class="{{ str_starts_with((string) $currentRoute, 'about.') ? 'active' : '' }}" href="{{ $homeAnchor('about') }}">
                         {{ $labels['about'] }}
                         <i class="ti-angle-down"></i>
                     </a>
@@ -67,13 +68,13 @@
                     <a class="{{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a>
                 </li>
                 <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('services') }}">{{ $labels['experiences'] }}</a>
                 </li>
                 <li>
                     <a class="{{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a>
                 </li>
                 <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a>
                 </li>
             </ul>
         </nav>
@@ -131,18 +132,19 @@
         </div>
 
         <ul class="rb-header__mobile-list">
-            <li><a class="rb-header__mobile-link {{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ route('home') }}">{{ $labels['home'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ $homeAnchor('home') }}">{{ $labels['home'] }}</a></li>
             <li>
                 <div class="rb-header__mobile-parent">{{ $labels['about'] }} <i class="ti-angle-down"></i></div>
                 <ul class="rb-header__mobile-submenu">
+                    <li><a href="{{ $homeAnchor('about') }}">{{ $labels['about'] }}</a></li>
                     <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
                     <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
                 </ul>
             </li>
             <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('services') }}">{{ $labels['experiences'] }}</a></li>
             <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a></li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a></li>
         </ul>
 
         <div class="rb-header__mobile-foot">

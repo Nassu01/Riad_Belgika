@@ -24,6 +24,7 @@
 @endphp
 
 <section
+    id="home"
     class="rb-hero"
     style="background-image: linear-gradient(rgba(8, 14, 24, 0.45), rgba(8, 14, 24, 0.45)), url('{{ $backgroundImage }}');"
 >

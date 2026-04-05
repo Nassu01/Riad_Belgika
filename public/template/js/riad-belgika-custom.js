@@ -56,6 +56,43 @@ document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('scroll', revealOnScroll, { passive: true });
     }
 
+    var roomGalleryCards = document.querySelectorAll('.rb-room-gallery-card');
+
+    if (roomGalleryCards.length && 'IntersectionObserver' in window) {
+        var roomObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        roomGalleryCards.forEach(function (card) {
+            roomObserver.observe(card);
+        });
+    } else if (roomGalleryCards.length) {
+        roomGalleryCards.forEach(function (card) {
+            card.classList.add('is-visible');
+        });
+    }
+
+    var reservationForm = document.querySelector('.rb-reservation__form');
+
+    if (reservationForm) {
+        var reservationFields = reservationForm.querySelectorAll('input, textarea');
+
+        reservationFields.forEach(function (field) {
+            field.addEventListener('input', function () {
+                field.classList.remove('is-invalid');
+            });
+        });
+    }
+
     if (window.jQuery && jQuery.fn.owlCarousel) {
         jQuery('.rb-exp-section__carousel').each(function () {
             var $carousel = jQuery(this);

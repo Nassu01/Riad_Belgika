@@ -1,10 +1,10 @@
 :root {
     color-scheme: light;
-    --rb-page-bg: #f8f4ee;
+    --rb-page-bg: #ffffff;
     --rb-page-text: #1f1912;
     --rb-page-muted: #5f564b;
     --rb-surface: #ffffff;
-    --rb-surface-soft: #f5efe5;
+    --rb-surface-soft: #ffffff;
     --rb-border-theme: rgba(196, 159, 90, 0.18);
     --rb-accent-theme: #c49f5a;
     --rb-accent-theme-strong: #b08843;
@@ -12,6 +12,10 @@
     --rb-header-scrolled-theme: rgba(6, 12, 22, 0.88);
     --rb-header-link-theme: #ffffff;
     --rb-header-link-hover-theme: #f5e0b4;
+    --rb-title-display: clamp(44px, 6vw, 84px);
+    --rb-title-section: clamp(34px, 4vw, 52px);
+    --rb-title-card: clamp(24px, 2.2vw, 30px);
+    --rb-title-subsection: clamp(22px, 2vw, 32px);
 }
 
 :root[data-theme='dark'] {
@@ -32,9 +36,23 @@
 
 html,
 body {
+    margin: 0;
+    padding: 0;
     background: var(--rb-page-bg);
     color: var(--rb-page-text);
     transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 108px;
+}
+
+#home,
+#about,
+#services,
+#contact {
+    scroll-margin-top: 108px;
 }
 
 .rb-header {
@@ -47,15 +65,20 @@ body {
     transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
 }
 
+.rb-header--overlay {
+    background: transparent !important;
+    box-shadow: none;
+}
+
 .rb-header--solid {
     position: sticky;
-    background: rgba(6, 12, 22, 0.94);
+    background: var(--rb-header-solid-theme) !important;
     backdrop-filter: blur(14px);
     box-shadow: 0 12px 36px rgba(5, 10, 18, 0.18);
 }
 
 .rb-header.is-scrolled {
-    background: rgba(6, 12, 22, 0.88);
+    background: var(--rb-header-scrolled-theme) !important;
     backdrop-filter: blur(16px);
     box-shadow: 0 16px 42px rgba(5, 10, 18, 0.24);
 }
@@ -438,6 +461,15 @@ body {
     justify-content: center;
 }
 
+.page-home main {
+    margin-top: -106px;
+}
+
+.page-home .rb-hero {
+    margin-top: 0;
+    padding-top: 106px;
+}
+
 .rb-hero__overlay {
     position: absolute;
     inset: 0;
@@ -633,6 +665,10 @@ body {
         display: inline-flex;
     }
 
+    .page-home main {
+        margin-top: -90px;
+    }
+
     .rb-hero__content {
         padding-top: 120px;
     }
@@ -641,9 +677,31 @@ body {
         min-width: 230px;
         padding: 16px 24px;
     }
+
+    .rb-rooms-gallery {
+        padding: 42px 0 48px;
+    }
+
+    .rb-rooms-gallery__container {
+        width: min(1080px, calc(100% - 40px));
+    }
+
+    .rb-rooms-gallery__grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .rb-room-gallery-card__media {
+        width: 100%;
+        min-height: 395px;
+    }
 }
 
 @media (max-width: 576px) {
+    .page-home main {
+        margin-top: -82px;
+    }
+
     .rb-hero__content {
         padding: 110px 18px 50px;
     }
@@ -678,6 +736,18 @@ body {
         width: 100%;
         max-width: 280px;
     }
+
+    .rb-rooms-gallery__container {
+        width: calc(100% - 24px);
+    }
+
+    .rb-room-gallery-card__media {
+        min-height: 295px;
+    }
+
+    .rb-room-gallery-card__title {
+        font-size: 18px;
+    }
 }
 
 .rb-story-block {
@@ -685,6 +755,132 @@ body {
     padding: 110px 0;
     background: #ffffff;
     overflow: hidden;
+}
+
+.rb-rooms-gallery {
+    background: #ffffff;
+    padding: 54px 0 64px;
+}
+
+.rb-rooms-gallery__container {
+    width: min(1180px, calc(100% - 56px));
+    margin: 0 auto;
+}
+
+.rb-rooms-gallery__heading {
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.rb-rooms-gallery__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: #b08b4f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.rb-rooms-gallery__title {
+    margin: 0;
+    color: #172132;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.1;
+    font-weight: 300;
+}
+
+.rb-rooms-gallery__divider {
+    width: 58px;
+    height: 2px;
+    margin: 18px auto 0;
+    background: #b08b4f;
+}
+
+.rb-rooms-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px;
+    align-items: stretch;
+}
+
+.rb-rooms-gallery__empty {
+    margin: 0;
+    text-align: center;
+    color: #5d6776;
+    font-size: 17px;
+}
+
+.rb-room-gallery-card {
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.rb-room-gallery-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.rb-room-gallery-card__link {
+    display: block;
+    text-decoration: none;
+}
+
+.rb-room-gallery-card__media {
+    position: relative;
+    overflow: hidden;
+    background: #ddd;
+    width: calc(100% + 10px);
+    min-height: 475px;
+}
+
+.rb-room-gallery-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease, filter 0.4s ease;
+}
+
+.rb-room-gallery-card__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 28px 20px;
+    background: linear-gradient(to top, rgba(11, 16, 23, 0.5), rgba(11, 16, 23, 0.05));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.rb-room-gallery-card__title {
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transform: translateY(10px);
+    transition: transform 0.35s ease;
+}
+
+.rb-room-gallery-card:hover .rb-room-gallery-card__image {
+    transform: scale(1.04);
+    filter: brightness(0.92);
+}
+
+.rb-room-gallery-card:hover .rb-room-gallery-card__overlay {
+    opacity: 1;
+}
+
+.rb-room-gallery-card:hover .rb-room-gallery-card__title {
+    transform: translateY(0);
 }
 
 .rb-story-block::before {
@@ -922,8 +1118,7 @@ body {
 }
 
 .rb-rooms-page {
-    background:
-        linear-gradient(180deg, #f7f2ea 0%, #ffffff 22%, #fbf8f3 100%);
+    background: #ffffff;
 }
 
 .rb-rooms-page__hero {
@@ -1167,7 +1362,7 @@ body {
     min-height: 34px;
     padding: 8px 12px;
     border-radius: 999px;
-    background: #f5efe5;
+    background: #ffffff;
     color: #7d6750;
     font-size: 11px;
     font-weight: 700;
@@ -1228,7 +1423,7 @@ body {
 }
 
 .rb-room-show {
-    background: linear-gradient(180deg, #f7f2ea 0%, #ffffff 28%, #fbf8f3 100%);
+    background: #ffffff;
 }
 
 .rb-room-show__hero {
@@ -2028,6 +2223,10 @@ body {
     background: linear-gradient(180deg, #0e1117 0%, #141922 100%);
 }
 
+:root[data-theme='dark'] .rb-rooms-gallery {
+    background: linear-gradient(180deg, #0e1117 0%, #141922 100%);
+}
+
 :root[data-theme='dark'] .rb-story-block__title,
 :root[data-theme='dark'] .rb-about-split__title,
 :root[data-theme='dark'] .rb-rooms-page__title,
@@ -2035,7 +2234,8 @@ body {
 :root[data-theme='dark'] .rb-room-show__fact-value,
 :root[data-theme='dark'] .rb-room-show__cta,
 :root[data-theme='dark'] .rb-room-card__link,
-:root[data-theme='dark'] .rb-story-block__link {
+:root[data-theme='dark'] .rb-story-block__link,
+:root[data-theme='dark'] .rb-rooms-gallery__title {
     color: var(--rb-page-text);
 }
 
@@ -2046,7 +2246,8 @@ body {
 :root[data-theme='dark'] .rb-room-show__description p,
 :root[data-theme='dark'] .rb-room-show__fact-label,
 :root[data-theme='dark'] .rb-room-show__panel,
-:root[data-theme='dark'] .rb-rooms-page__empty {
+:root[data-theme='dark'] .rb-rooms-page__empty,
+:root[data-theme='dark'] .rb-rooms-gallery__empty {
     color: var(--rb-page-muted);
 }
 
@@ -2078,4 +2279,438 @@ body {
 
 :root[data-theme='dark'] .rb-exp-section {
     background: #090b10;
+}
+
+.footer,
+.footer .footer_top,
+.footer .copy-right_text {
+    background: #141110;
+}
+
+:root[data-theme='dark'] .footer,
+:root[data-theme='dark'] .footer .footer_top,
+:root[data-theme='dark'] .footer .copy-right_text {
+    background: #090b10;
+}
+
+.rb-hero__title {
+    font-size: var(--rb-title-display);
+    letter-spacing: clamp(3px, 0.35vw, 7px);
+}
+
+.rb-hero__subtitle {
+    font-size: clamp(22px, 2.6vw, 38px);
+}
+
+.rb-story-block__title,
+.rb-about-split__title,
+.rb-rooms-page__title,
+.rb-room-show__title,
+.rb-exp-section__title {
+    font-size: var(--rb-title-section);
+    line-height: 1.08;
+}
+
+.rb-room-card__title,
+.rb-exp-card__title {
+    font-size: var(--rb-title-card);
+    line-height: 1.22;
+}
+
+.Query_text h3,
+.section_title h3 {
+    font-size: var(--rb-title-subsection);
+    line-height: 1.2;
+}
+
+.page-reservation {
+    background: #ffffff;
+}
+
+.rb-reservation {
+    background: #ffffff;
+    padding: 168px 0 110px;
+}
+
+.rb-reservation--embedded {
+    padding-top: 92px;
+}
+
+.rb-reservation__container {
+    width: min(1180px, calc(100% - 64px));
+    margin: 0 auto;
+}
+
+.rb-reservation__heading {
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto 42px;
+}
+
+.rb-reservation__title {
+    margin: 0;
+    font-size: clamp(44px, 5vw, 76px);
+    line-height: 1.08;
+    font-weight: 300;
+    color: #172132;
+}
+
+.rb-reservation__divider {
+    width: 58px;
+    height: 2px;
+    background: #b08b4f;
+    margin: 20px auto 28px;
+}
+
+.rb-reservation__intro {
+    margin: 0 auto;
+    max-width: 760px;
+    font-size: clamp(18px, 1.5vw, 24px);
+    line-height: 1.65;
+    color: #5d6776;
+}
+
+.rb-reservation__card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 28px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 30px;
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.rb-reservation__contact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 4px 24px;
+}
+
+.rb-reservation__contact-label {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8a94a3;
+}
+
+.rb-reservation__contact-link {
+    color: #172132;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.rb-reservation__contact-link:hover {
+    color: #b08b4f;
+}
+
+.rb-reservation__actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 34px;
+}
+
+.rb-reservation__action {
+    min-height: 68px;
+    padding: 18px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 0;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.rb-reservation__action:hover {
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 28px rgba(15, 23, 42, 0.14);
+    opacity: 0.97;
+}
+
+.rb-reservation__action--whatsapp {
+    background: linear-gradient(135deg, #1f9b4c, #14833d);
+}
+
+.rb-reservation__action--booking {
+    background: linear-gradient(135deg, #2c62d2, #224eb8);
+}
+
+.rb-reservation__action--airbnb {
+    background: linear-gradient(135deg, #ff6b70, #f44d55);
+}
+
+.rb-reservation__action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rb-reservation__action-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.rb-reservation__separator {
+    position: relative;
+    text-align: center;
+    margin: 8px 0 34px;
+}
+
+.rb-reservation__separator::before,
+.rb-reservation__separator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 34px);
+    height: 1px;
+    background: #d9dde3;
+}
+
+.rb-reservation__separator::before {
+    left: 0;
+}
+
+.rb-reservation__separator::after {
+    right: 0;
+}
+
+.rb-reservation__separator span {
+    position: relative;
+    z-index: 1;
+    padding: 0 14px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #8a94a3;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.rb-reservation__alert {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    font-size: 15px;
+    border-radius: 16px;
+}
+
+.rb-reservation__alert--success {
+    background: #e9f8ee;
+    color: #12733a;
+    border: 1px solid #bde5c8;
+}
+
+.rb-reservation__form {
+    margin-top: 8px;
+}
+
+.rb-reservation__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+}
+
+.rb-reservation__field {
+    display: flex;
+    flex-direction: column;
+}
+
+.rb-reservation__field--full {
+    grid-column: 1 / -1;
+}
+
+.rb-reservation__field label {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #243041;
+}
+
+.rb-reservation__field input,
+.rb-reservation__field textarea {
+    width: 100%;
+    border: 1px solid #d8dde5;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1b2433;
+    font-size: 16px;
+    padding: 15px 16px;
+    border-radius: 18px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.rb-reservation__field input {
+    min-height: 56px;
+}
+
+.rb-reservation__field textarea {
+    resize: vertical;
+    min-height: 170px;
+}
+
+.rb-reservation__field input:focus,
+.rb-reservation__field textarea:focus {
+    border-color: #b08b4f;
+    box-shadow: 0 0 0 4px rgba(176, 139, 79, 0.12);
+}
+
+.rb-reservation__field .is-invalid {
+    border-color: #cc3d3d;
+    box-shadow: 0 0 0 4px rgba(204, 61, 61, 0.08);
+}
+
+.rb-reservation__error {
+    margin: 8px 0 0;
+    color: #cc3d3d;
+    font-size: 14px;
+}
+
+.rb-reservation__submit-wrap {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.rb-reservation__submit {
+    min-width: 280px;
+    border: 1px solid #b08b4f;
+    background: transparent;
+    color: #172132;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.rb-reservation__submit:hover,
+.rb-reservation__submit:focus {
+    background: #b08b4f;
+    color: #ffffff;
+}
+
+@media (max-width: 991px) {
+    .rb-reservation {
+        padding: 138px 0 84px;
+    }
+
+    .rb-reservation--embedded {
+        padding-top: 78px;
+    }
+
+    .rb-reservation__container {
+        width: min(980px, calc(100% - 40px));
+    }
+
+    .rb-reservation__card {
+        padding: 24px;
+    }
+
+    .rb-reservation__contact-bar,
+    .rb-reservation__actions,
+    .rb-reservation__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-reservation__contact-bar {
+        display: grid;
+        justify-content: stretch;
+    }
+
+    .rb-reservation__field--full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .rb-reservation {
+        padding: 126px 0 72px;
+    }
+
+    .rb-reservation--embedded {
+        padding-top: 64px;
+    }
+
+    .rb-reservation__container {
+        width: calc(100% - 24px);
+    }
+
+    .rb-reservation__card {
+        padding: 20px 18px 24px;
+        border-radius: 24px;
+    }
+
+    .rb-reservation__title {
+        font-size: 38px;
+    }
+
+    .rb-reservation__intro {
+        font-size: 17px;
+    }
+
+    .rb-reservation__action {
+        font-size: 16px;
+        padding: 16px;
+    }
+
+    .rb-reservation__submit {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+:root[data-theme='dark'] .page-reservation {
+    background: #090b10;
+}
+
+:root[data-theme='dark'] .rb-reservation__title,
+:root[data-theme='dark'] .rb-reservation__contact-link,
+:root[data-theme='dark'] .rb-reservation__submit {
+    color: var(--rb-page-text);
+}
+
+:root[data-theme='dark'] .rb-reservation__intro,
+:root[data-theme='dark'] .rb-reservation__contact-label,
+:root[data-theme='dark'] .rb-reservation__separator span {
+    color: var(--rb-page-muted);
+}
+
+:root[data-theme='dark'] .rb-reservation__card {
+    background: rgba(20, 25, 34, 0.92);
+    border-color: var(--rb-border-theme);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme='dark'] .rb-reservation__separator::before,
+:root[data-theme='dark'] .rb-reservation__separator::after {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='dark'] .rb-reservation__separator span,
+:root[data-theme='dark'] .rb-reservation__field input,
+:root[data-theme='dark'] .rb-reservation__field textarea {
+    background: rgba(10, 14, 21, 0.82);
+}
+
+:root[data-theme='dark'] .rb-reservation__field label {
+    color: #d5dbe5;
+}
+
+:root[data-theme='dark'] .rb-reservation__field input,
+:root[data-theme='dark'] .rb-reservation__field textarea {
+    border-color: rgba(255, 255, 255, 0.08);
+    color: var(--rb-page-text);
+}
+
+:root[data-theme='dark'] .rb-reservation__submit:hover,
+:root[data-theme='dark'] .rb-reservation__submit:focus {
+    color: #090b10;
 }

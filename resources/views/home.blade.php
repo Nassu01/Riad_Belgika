@@ -15,8 +15,6 @@
             'experiences_eyebrow' => 'Curated Moments',
             'experiences_heading' => 'Experiences',
             'experiences_empty' => 'No experiences are available right now.',
-            'reservation_heading' => 'Book Your Stay',
-            'reservation_text' => 'Plan your Marrakech escape with direct reservation options and personalized assistance.',
         ]
         : [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Accueil',
@@ -27,8 +25,6 @@
             'experiences_eyebrow' => 'Moments choisis',
             'experiences_heading' => 'Expériences',
             'experiences_empty' => 'Aucune expérience n’est disponible pour le moment.',
-            'reservation_heading' => 'Réservez votre séjour',
-            'reservation_text' => 'Préparez votre escapade à Marrakech grâce à nos options de réservation directe et à notre accompagnement personnalisé.',
         ];
 @endphp
 
@@ -40,11 +36,13 @@
     <x-hero :settings="$settings" />
 
     @if($storyPage)
-        @include('partials.about-story-section', [
-            'page' => $storyPage,
-            'image' => asset('template/img/about/about_1.png'),
-            'variant' => 'riad',
-        ])
+        <div id="about">
+            @include('partials.about-story-section', [
+                'page' => $storyPage,
+                'image' => asset('template/img/about/about_1.png'),
+                'variant' => 'riad',
+            ])
+        </div>
     @endif
 
     @if($hostStoryPage)
@@ -55,30 +53,14 @@
         ])
     @endif
 
-    <div class="offers_area">
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-12">
-                    <div class="section_title text-center mb-100">
-                        <span>{{ $labels['rooms_eyebrow'] }}</span>
-                        <h3>{{ $labels['rooms_heading'] }}</h3>
-                    </div>
-                </div>
-            </div>
+    <x-rooms-showcase
+        :rooms="$rooms"
+        :heading="$labels['rooms_heading']"
+        :eyebrow="$labels['rooms_eyebrow']"
+        :empty="$labels['rooms_empty']"
+    />
 
-            <div class="row">
-                @forelse($rooms as $room)
-                    <x-room-card :room="$room" />
-                @empty
-                    <div class="col-12">
-                        <p class="text-center">{{ $labels['rooms_empty'] }}</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </div>
-
-    <section class="rb-exp-section">
+    <section id="services" class="rb-exp-section">
         <div class="rb-exp-section__container">
             <div class="rb-exp-section__heading rb-reveal">
                 <span class="rb-exp-section__eyebrow">{{ $labels['experiences_eyebrow'] }}</span>
@@ -100,31 +82,6 @@
             </div>
         </div>
     </section>
-
-    <div class="forQuery">
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-10 offset-xl-1 col-md-12">
-                    <div class="Query_border">
-                        <div class="row align-items-center">
-                            <div class="col-xl-8 col-md-8">
-                                <div class="Query_text">
-                                    <h3>{{ $labels['reservation_heading'] }}</h3>
-                                    <p>{{ $labels['reservation_text'] }}</p>
-                                </div>
-                            </div>
-
-                            <div class="col-xl-4 col-md-4">
-                                <div class="phone_num text-md-right">
-                                    <a href="{{ route('reservation.index') }}" class="boxed-btn3">
-                                        {{ $labels['reservation_heading'] }}
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <x-reservation-section :settings="$settings" embedded />
+    <x-contact-section :settings="$settings" section-id="contact" />
 @endsection
