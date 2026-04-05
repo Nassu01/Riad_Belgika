@@ -68,7 +68,7 @@
                     <a class="{{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a>
                 </li>
                 <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('services') }}">{{ $labels['experiences'] }}</a>
+                    <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('experiences') }}">{{ $labels['experiences'] }}</a>
                 </li>
                 <li>
                     <a class="{{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a>
@@ -142,7 +142,7 @@
                 </ul>
             </li>
             <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('services') }}">{{ $labels['experiences'] }}</a></li>
+            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('experiences') }}">{{ $labels['experiences'] }}</a></li>
             <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a></li>
             <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a></li>
         </ul>

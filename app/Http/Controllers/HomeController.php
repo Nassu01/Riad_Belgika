@@ -21,7 +21,7 @@ class HomeController extends Controller
 
         $experiences = Experience::published()
             ->ordered()
-            ->take(3)
+            ->take(4)
             ->get();
 
         $storyPage = Page::published()

@@ -50,9 +50,223 @@ html {
 
 #home,
 #about,
-#services,
+#experiences,
 #contact {
     scroll-margin-top: 108px;
+}
+
+.rb-contact-section {
+    background: #ffffff;
+    padding: 100px 20px 80px;
+}
+
+.rb-contact-section__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.rb-contact-section__header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.rb-contact-section__title {
+    font-size: 56px;
+    font-weight: 300;
+    color: #1f2937;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.rb-contact-section__line {
+    width: 70px;
+    height: 2px;
+    background: #b08b57;
+    margin: 20px auto 25px;
+}
+
+.rb-contact-section__intro {
+    font-size: 18px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.rb-contact-section__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 70px;
+}
+
+.rb-contact-card {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.rb-contact-card__icon-box {
+    width: 68px;
+    height: 68px;
+    border: 1px solid #e6d5b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    color: #b08b57;
+    background: #fff;
+}
+
+.rb-contact-card__icon-box svg {
+    width: 28px;
+    height: 28px;
+}
+
+.rb-contact-card h3 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #b08b57;
+    margin: 0 0 14px;
+}
+
+.rb-contact-card__main-text {
+    font-size: 18px;
+    color: #1f2937;
+    margin: 0 0 10px;
+    line-height: 1.7;
+}
+
+.rb-contact-card__sub-text {
+    font-size: 16px;
+    color: #7b8794;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.rb-contact-card a {
+    color: #1f2937;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.rb-contact-card a:hover {
+    color: #b08b57;
+}
+
+.rb-contact-section__map-wrap {
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.rb-contact-section__map-wrap iframe {
+    display: block;
+    width: 100%;
+    min-height: 450px;
+}
+
+.rb-exp-showcase {
+    background: #17181c;
+    padding: 88px 20px 96px;
+}
+
+.rb-exp-showcase__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.rb-exp-showcase__header {
+    text-align: center;
+    margin-bottom: 68px;
+}
+
+.rb-exp-showcase__subtitle {
+    display: inline-block;
+    color: #b67d2a;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.rb-exp-showcase__title {
+    margin: 0;
+    color: #d7d9de;
+    font-size: clamp(44px, 4vw, 58px);
+    line-height: 1.15;
+    font-weight: 300;
+}
+
+.rb-exp-showcase__line {
+    width: 56px;
+    height: 2px;
+    background: #9f6b24;
+    margin: 18px auto 0;
+}
+
+.rb-exp-showcase__intro {
+    max-width: 760px;
+    margin: 22px auto 0;
+    color: #788291;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.rb-exp-showcase__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px;
+}
+
+.rb-exp-showcase__card {
+    text-align: center;
+    padding: 0 6px;
+}
+
+.rb-exp-showcase__icon {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(159, 107, 36, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    color: #a9762f;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.rb-exp-showcase__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.rb-exp-showcase__card:hover .rb-exp-showcase__icon {
+    transform: translateY(-3px);
+    border-color: rgba(184, 128, 46, 0.68);
+    background: rgba(184, 128, 46, 0.06);
+}
+
+.rb-exp-showcase__card-title {
+    margin: 0 0 12px;
+    color: #d7d9de;
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 400;
+}
+
+.rb-exp-showcase__text {
+    margin: 0;
+    color: #788291;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.rb-exp-showcase__empty {
+    margin: 0;
+    text-align: center;
+    color: #788291;
+    font-size: 16px;
 }
 
 .rb-header {
@@ -695,6 +909,24 @@ html {
         width: 100%;
         min-height: 395px;
     }
+
+    .rb-contact-section__title {
+        font-size: 42px;
+    }
+
+    .rb-contact-section__grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .rb-exp-showcase {
+        padding: 72px 20px 78px;
+    }
+
+    .rb-exp-showcase__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 24px;
+    }
 }
 
 @media (max-width: 576px) {
@@ -747,6 +979,52 @@ html {
 
     .rb-room-gallery-card__title {
         font-size: 18px;
+    }
+
+    .rb-contact-section {
+        padding: 80px 16px 60px;
+    }
+
+    .rb-contact-section__title {
+        font-size: 34px;
+    }
+
+    .rb-contact-section__intro {
+        font-size: 16px;
+    }
+
+    .rb-contact-card__main-text,
+    .rb-contact-card__sub-text {
+        font-size: 15px;
+    }
+
+    .rb-contact-section__map-wrap iframe {
+        min-height: 350px;
+    }
+
+    .rb-exp-showcase {
+        padding: 64px 16px 68px;
+    }
+
+    .rb-exp-showcase__title {
+        font-size: 34px;
+    }
+
+    .rb-exp-showcase__intro {
+        font-size: 15px;
+    }
+
+    .rb-exp-showcase__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .rb-exp-showcase__card-title {
+        font-size: 18px;
+    }
+
+    .rb-exp-showcase__text {
+        font-size: 14px;
     }
 }
 
