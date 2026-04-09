@@ -23,6 +23,11 @@
 
     $summary = $description !== '' ? \Illuminate\Support\Str::limit($description, 150) : '';
     $iconVariant = $experience->id ? (($experience->id - 1) % 4) : 0;
+    $reserveLabel = match ($locale) {
+        'en' => 'Reserve Experience',
+        'ar' => '???? ???????',
+        default => 'Réserver l’expérience',
+    };
 @endphp
 
 <div class="{{ $layout === 'carousel' ? 'rb-exp-section__slide' : 'rb-exp-section__item' }}">
@@ -61,7 +66,7 @@
             @endif
 
             <a href="{{ route('reservation.index') }}" class="rb-exp-card__link">
-                {{ $locale === 'en' ? 'Reserve Experience' : 'Réserver l’expérience' }}
+                {{ $reserveLabel }}
             </a>
         </div>
     </article>

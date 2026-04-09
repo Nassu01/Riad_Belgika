@@ -4,10 +4,10 @@
 ])
 
 @php
-    $isEnglish = app()->getLocale() === 'en';
+    $locale = app()->getLocale();
 
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'heading' => 'Contact Us',
             'intro' => 'We look forward to welcoming you',
             'location' => 'Location',
@@ -15,16 +15,26 @@
             'email' => 'Email',
             'location_main' => $settings?->contact_address ?: 'Ourika Valley, Marrakech Region',
             'location_sub' => '20 minutes from Marrakech city center',
-        ]
-        : [
+        ],
+        'ar' => [
+            'heading' => '???? ???',
+            'intro' => '????? ??? ??????? ???',
+            'location' => '??????',
+            'phone' => '??????',
+            'email' => '?????? ??????????',
+            'location_main' => $settings?->contact_address ?: '???? ??????? ??? ?????',
+            'location_sub' => '??? ??? 20 ????? ?? ??? ????? ?????',
+        ],
+        default => [
             'heading' => 'Contactez-nous',
-            'intro' => 'Nous avons hÃ¢te de vous accueillir',
+            'intro' => 'Nous avons hâte de vous accueillir',
             'location' => 'Localisation',
-            'phone' => 'TÃ©lÃ©phone',
+            'phone' => 'Téléphone',
             'email' => 'Email',
-            'location_main' => $settings?->contact_address ?: 'VallÃ©e de lâ€™Ourika, rÃ©gion de Marrakech',
-            'location_sub' => 'Ã€ 20 minutes du centre-ville de Marrakech',
-        ];
+            'location_main' => $settings?->contact_address ?: 'Vallée de l’Ourika, région de Marrakech',
+            'location_sub' => 'À 20 minutes du centre-ville de Marrakech',
+        ],
+    };
 
     $phone = $settings?->contact_phone ?: '+212 675 932 779';
     $email = $settings?->contact_email ?: 'contact@riadbelgika.com';

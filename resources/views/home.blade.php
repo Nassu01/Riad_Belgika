@@ -1,10 +1,10 @@
 ﻿@extends('layouts.app')
 
 @php
-    $isEnglish = app()->getLocale() === 'en';
+    $locale = app()->getLocale();
 
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Home',
             'description' => 'Discover rooms, experiences, and authentic hospitality at Riad Belgika.',
             'rooms_eyebrow' => 'Our Rooms',
@@ -13,8 +13,20 @@
             'experiences_eyebrow' => 'Curated Moments',
             'experiences_heading' => 'Experiences',
             'experiences_empty' => 'No experiences are available right now.',
-        ]
-        : [
+            'experiences_intro' => 'Intimate experiences shaped by Marrakech, crafted with the same sense of calm, hospitality, and refinement as the riad itself.',
+        ],
+        'ar' => [
+            'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | الرئيسية',
+            'description' => 'اكتشف الغرف والتجارب وكرم الضيافة الأصيل في رياض بلجيكا.',
+            'rooms_eyebrow' => 'غرفنا',
+            'rooms_heading' => 'أقم معنا',
+            'rooms_empty' => 'لا توجد غرف متاحة حالياً.',
+            'experiences_eyebrow' => 'لحظات مختارة',
+            'experiences_heading' => 'التجارب',
+            'experiences_empty' => 'لا توجد تجارب متاحة حالياً.',
+            'experiences_intro' => 'تجارب حميمة تستلهم روح مراكش، بصيغت بالهدوء والضيافة والرقي نفسه الذي يميز الرياض.',
+        ],
+        default => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Accueil',
             'description' => 'Découvrez les chambres, les expériences et l’hospitalité authentique du Riad Belgika.',
             'rooms_eyebrow' => 'Nos chambres',
@@ -23,7 +35,9 @@
             'experiences_eyebrow' => 'Moments choisis',
             'experiences_heading' => 'Expériences',
             'experiences_empty' => 'Aucune expérience n’est disponible pour le moment.',
-        ];
+            'experiences_intro' => 'Des expériences intimes inspirées par Marrakech, pensées avec le même sens du calme, de l’hospitalité et du raffinement que le riad lui-même.',
+        ],
+    };
 @endphp
 
 @section('title', $labels['title'])
@@ -63,9 +77,7 @@
         :heading="$labels['experiences_heading']"
         :eyebrow="$labels['experiences_eyebrow']"
         :empty="$labels['experiences_empty']"
-        :intro="$isEnglish
-            ? 'Intimate experiences shaped by Marrakech, crafted with the same sense of calm, hospitality, and refinement as the riad itself.'
-            : 'Des experiences intimes inspirees par Marrakech, pensees avec le meme sens du calme, de l hospitalite et du raffinement que le riad lui-meme.'"
+        :intro="$labels['experiences_intro']"
     />
     <x-reservation-section :settings="$settings" embedded />
     <x-contact-section :settings="$settings" section-id="contact" />

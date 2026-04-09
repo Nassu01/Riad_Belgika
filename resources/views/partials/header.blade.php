@@ -1,10 +1,11 @@
 ﻿@php
     $locale = app()->getLocale();
     $isEnglish = $locale === 'en';
+    $isArabic = $locale === 'ar';
     $isHome = request()->routeIs('home');
 
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'home' => 'Home',
             'about' => 'About',
             'story' => 'Our Story',
@@ -13,12 +14,26 @@
             'experiences' => 'Experiences',
             'reservation' => 'Reserve',
             'contact' => 'Contact',
-            'language' => 'EN',
+            'language' => 'Language',
             'menu' => 'Menu',
             'close' => 'Close',
             'theme' => 'Theme',
-        ]
-        : [
+        ],
+        'ar' => [
+            'home' => 'الرئيسية',
+            'about' => 'من نحن',
+            'story' => 'قصتنا',
+            'host_story' => 'قصة المضيف',
+            'rooms' => 'الغرف',
+            'experiences' => 'التجارب',
+            'reservation' => 'احجز',
+            'contact' => 'اتصل بنا',
+            'language' => 'اللغة',
+            'menu' => 'القائمة',
+            'close' => 'إغلاق',
+            'theme' => 'المظهر',
+        ],
+        default => [
             'home' => 'Accueil',
             'about' => 'À propos',
             'story' => 'Notre histoire',
@@ -27,11 +42,18 @@
             'experiences' => 'Expériences',
             'reservation' => 'Réserver',
             'contact' => 'Contact',
-            'language' => 'FR',
+            'language' => 'Langue',
             'menu' => 'Menu',
             'close' => 'Fermer',
             'theme' => 'Thème',
-        ];
+        ],
+    };
+
+    $switchLocales = [
+        'fr' => 'FR',
+        'en' => 'EN',
+        'ar' => 'AR',
+    ];
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $logo = $settings?->logo ?? null;
@@ -109,10 +131,17 @@
                 @endif
             </div>
 
-            <span class="rb-header__locale" aria-label="Current language">
+            <div class="rb-header__locale" aria-label="{{ $labels['language'] }}">
                 <i class="fa fa-globe"></i>
-                {{ $labels['language'] }}
-            </span>
+                @foreach($switchLocales as $switchLocale => $switchLabel)
+                    <a
+                        href="{{ route('locale.switch', $switchLocale) }}"
+                        class="{{ $locale === $switchLocale ? 'is-active' : '' }}"
+                    >
+                        {{ $switchLabel }}
+                    </a>
+                @endforeach
+            </div>
 
             <button type="button" class="rb-header__mobile-toggle" data-rb-mobile-open aria-label="{{ $labels['menu'] }}">
                 <i class="fa fa-bars"></i>
@@ -172,7 +201,17 @@
                 @endif
             </div>
 
-            <span class="rb-header__locale"><i class="fa fa-globe"></i> {{ $labels['language'] }}</span>
+            <div class="rb-header__locale">
+                <i class="fa fa-globe"></i>
+                @foreach($switchLocales as $switchLocale => $switchLabel)
+                    <a
+                        href="{{ route('locale.switch', $switchLocale) }}"
+                        class="{{ $locale === $switchLocale ? 'is-active' : '' }}"
+                    >
+                        {{ $switchLabel }}
+                    </a>
+                @endforeach
+            </div>
         </div>
     </div>
 </div>

@@ -1,7 +1,5 @@
 ﻿@php
     $locale = app()->getLocale();
-    $isEnglish = $locale === 'en';
-
     $siteName = $settings?->site_name ?? 'Riad Belgika';
 
     $tagline = is_array($settings?->site_tagline)
@@ -9,15 +7,31 @@
         : ($settings?->site_tagline ?? null);
 
     $heroTitle = strtoupper($siteName);
-    $heroSubtitle = $isEnglish
-        ? 'Where Heritage Meets Tranquility'
-        : 'Là où l’héritage rencontre la tranquillité';
-    $heroText = $tagline ?: ($isEnglish
-        ? 'An exclusive sanctuary near Marrakech shaped by calm, light, and refined Moroccan hospitality.'
-        : 'Un sanctuaire exclusif près de Marrakech, façonné par le calme, la lumière et l’hospitalité marocaine raffinée.');
-    $reserveLabel = $isEnglish ? 'Reserve Your Stay' : 'Réservez votre séjour';
-    $exploreLabel = $isEnglish ? 'Discover the Rooms' : 'Découvrir les chambres';
-    $eyebrow = $isEnglish ? 'Luxury Stay in Marrakech' : 'Séjour d’exception à Marrakech';
+    $heroSubtitle = match ($locale) {
+        'en' => 'Where Heritage Meets Tranquility',
+        'ar' => 'حيث يلتقي التراث بالسكينة',
+        default => 'Là où l’héritage rencontre la tranquillité',
+    };
+    $heroText = $tagline ?: match ($locale) {
+        'en' => 'An exclusive sanctuary near Marrakech shaped by calm, light, and refined Moroccan hospitality.',
+        'ar' => 'ملاذ حصري قرب مراكش، تصوغه السكينة والضوء وكرم الضيافة المغربية الراقية.',
+        default => 'Un sanctuaire exclusif près de Marrakech, façonné par le calme, la lumière et l’hospitalité marocaine raffinée.',
+    };
+    $reserveLabel = match ($locale) {
+        'en' => 'Reserve Your Stay',
+        'ar' => 'احجز إقامتك',
+        default => 'Réservez votre séjour',
+    };
+    $exploreLabel = match ($locale) {
+        'en' => 'Discover the Rooms',
+        'ar' => 'اكتشف الغرف',
+        default => 'Découvrir les chambres',
+    };
+    $eyebrow = match ($locale) {
+        'en' => 'Luxury Stay in Marrakech',
+        'ar' => 'إقامة فاخرة في مراكش',
+        default => 'Séjour d’exception à Marrakech',
+    };
     $backgroundImage = !empty($settings?->hero_image)
         ? asset($settings->hero_image)
         : asset('template/img/banner/banner2.png');

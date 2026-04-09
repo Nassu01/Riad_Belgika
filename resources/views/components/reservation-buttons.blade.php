@@ -1,17 +1,23 @@
 ﻿@php
-    $isEnglish = app()->getLocale() === 'en';
+    $locale = app()->getLocale();
 
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'whatsapp' => 'Book via WhatsApp',
             'booking' => 'Book on Booking.com',
             'airbnb' => 'Book on Airbnb',
-        ]
-        : [
+        ],
+        'ar' => [
+            'whatsapp' => 'احجز عبر واتساب',
+            'booking' => 'احجز عبر Booking.com',
+            'airbnb' => 'احجز عبر Airbnb',
+        ],
+        default => [
             'whatsapp' => 'Réserver via WhatsApp',
             'booking' => 'Réserver sur Booking.com',
             'airbnb' => 'Réserver sur Airbnb',
-        ];
+        ],
+    };
 @endphp
 
 <div class="rb-reservation__actions">

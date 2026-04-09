@@ -1,23 +1,31 @@
-ï»¿@extends('layouts.app')
+@extends('layouts.app')
 
 @php
-    $isEnglish = app()->getLocale() === 'en';
+    $locale = app()->getLocale();
 
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Experiences',
             'description' => 'Discover curated moments and authentic experiences at Riad Belgika.',
             'eyebrow' => 'Curated Moments',
             'heading' => 'Experiences',
             'empty' => 'No experiences available right now.',
-        ]
-        : [
-            'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | ExpÃ©riences',
-            'description' => 'DÃ©couvrez des moments soigneusement pensÃ©s et des expÃ©riences authentiques Ã  Riad Belgika.',
+        ],
+        'ar' => [
+            'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | ???????',
+            'description' => '????? ????? ?????? ?????? ????? ?? ???? ??????.',
+            'eyebrow' => '????? ??????',
+            'heading' => '???????',
+            'empty' => '?? ???? ????? ????? ??????.',
+        ],
+        default => [
+            'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Expériences',
+            'description' => 'Découvrez des moments soigneusement pensés et des expériences authentiques à Riad Belgika.',
             'eyebrow' => 'Moments choisis',
-            'heading' => 'ExpÃ©riences',
-            'empty' => 'Aucune expÃ©rience nâ€™est disponible pour le moment.',
-        ];
+            'heading' => 'Expériences',
+            'empty' => 'Aucune expérience n’est disponible pour le moment.',
+        ],
+    };
 @endphp
 
 @section('title', $labels['title'])

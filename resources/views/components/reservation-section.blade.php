@@ -6,10 +6,10 @@
 ])
 
 @php
-    $isEnglish = app()->getLocale() === 'en';
+    $locale = app()->getLocale();
 
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'heading' => 'Reserve Your Stay',
             'intro' => 'Book directly or contact us instantly via WhatsApp for a personalized experience.',
             'query' => 'For reservation or query?',
@@ -22,21 +22,36 @@
             'message_placeholder' => 'Tell us your dates, number of guests, preferred room, and any special request.',
             'submit' => 'Send Reservation Request',
             'success' => 'Your message has been sent successfully.',
-        ]
-        : [
-            'heading' => 'RÃ©servez Votre SÃ©jour',
-            'intro' => 'RÃ©servez directement ou contactez-nous instantanÃ©ment via WhatsApp pour une expÃ©rience personnalisÃ©e.',
-            'query' => 'Pour une rÃ©servation ou une demande ?',
+        ],
+        'ar' => [
+            'heading' => '???? ??????',
+            'intro' => '???? ?????? ?? ????? ???? ????? ??? ?????? ?????? ??? ????? ?????.',
+            'query' => '????? ?? ??????????',
+            'or' => '??',
+            'subject' => '??? ???',
+            'name' => '????? ??????',
+            'email' => '?????? ??????????',
+            'phone' => '??? ??????',
+            'message' => '???????',
+            'message_placeholder' => '?????? ???????? ???? ?????? ??????? ??????? ??? ??? ???.',
+            'submit' => '????? ??? ?????',
+            'success' => '?? ????? ?????? ?????.',
+        ],
+        default => [
+            'heading' => 'Réservez Votre Séjour',
+            'intro' => 'Réservez directement ou contactez-nous instantanément via WhatsApp pour une expérience personnalisée.',
+            'query' => 'Pour une réservation ou une demande ?',
             'or' => 'OU',
-            'subject' => 'Demande de rÃ©servation',
+            'subject' => 'Demande de réservation',
             'name' => 'Nom complet',
             'email' => 'Adresse email',
-            'phone' => 'TÃ©lÃ©phone',
+            'phone' => 'Téléphone',
             'message' => 'Message',
-            'message_placeholder' => 'Indiquez vos dates, le nombre de voyageurs, la chambre souhaitÃ©e et toute demande particuliÃ¨re.',
+            'message_placeholder' => 'Indiquez vos dates, le nombre de voyageurs, la chambre souhaitée et toute demande particulière.',
             'submit' => 'Envoyer la demande',
-            'success' => 'Votre message a Ã©tÃ© envoyÃ© avec succÃ¨s.',
-        ];
+            'success' => 'Votre message a été envoyé avec succès.',
+        ],
+    };
 
     $sectionClasses = 'rb-reservation';
 

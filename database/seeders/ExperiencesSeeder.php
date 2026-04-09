@@ -112,5 +112,38 @@ class ExperiencesSeeder extends Seeder
             ],
             'og_image' => null,
         ]);
+        Experience::create([
+            'title' => [
+                'fr' => 'Immersion culturelle',
+                'en' => 'Cultural immersion',
+                'ar' => 'Ø§Ù†ØºÙ…Ø§Ø³ Ø«Ù‚Ø§ÙÙŠ',
+            ],
+            'slug' => 'immersion-culturelle',
+            'short_description' => [
+                'fr' => 'Connectez-vous aux traditions berbÃ¨res et aux artisans locaux.',
+                'en' => 'Connect with Berber traditions and local artisans.',
+                'ar' => 'ØªØ¹Ø±Ù Ø¹Ù„Ù‰ Ø§Ù„ØªÙ‚Ø§Ù„ÙŠØ¯ Ø§Ù„Ø¨Ø±Ø¨Ø±ÙŠØ© ÙˆØ§Ù„Ø­Ø±ÙÙŠÙŠÙ† Ø§Ù„Ù…Ø­Ù„ÙŠÙŠÙ†.',
+            ],
+            'description' => [
+                'fr' => 'Vivez une rencontre authentique avec les traditions, l artisanat et les gestes du quotidien qui font l Ã¢me de la rÃ©gion.',
+                'en' => 'Enjoy an authentic encounter with traditions, craftsmanship and daily rituals that shape the soul of the region.',
+                'ar' => 'Ø¹Ø´ ØªØ¬Ø±Ø¨Ø© Ø£ØµÙŠÙ„Ø© Ù…Ø¹ Ø§Ù„ØªÙ‚Ø§Ù„ÙŠØ¯ ÙˆØ§Ù„Ø­Ø±Ù ÙˆØ§Ù„Ø­ÙŠØ§Ø© Ø§Ù„ÙŠÙˆÙ…ÙŠØ© Ø§Ù„ØªÙŠ ØªØ´ÙƒÙ„ Ø±ÙˆØ­ Ø§Ù„Ù…Ù†Ø·Ù‚Ø©.',
+            ],
+            'featured_image' => null,
+            'gallery_images' => [],
+            'is_published' => true,
+            'sort_order' => 4,
+            'meta_title' => [
+                'fr' => 'Immersion culturelle | Riad Belgika',
+                'en' => 'Cultural immersion | Riad Belgika',
+                'ar' => 'Ø§Ù†ØºÙ…Ø§Ø³ Ø«Ù‚Ø§ÙÙŠ | Ø±ÙŠØ§Ø¶ Ø¨Ù„Ø¬ÙŠÙƒØ§',
+            ],
+            'meta_description' => [
+                'fr' => 'DÃ©couvrez les traditions, l artisanat et la culture vivante de la rÃ©gion avec Riad Belgika.',
+                'en' => 'Discover local traditions, craftsmanship and living culture with Riad Belgika.',
+                'ar' => 'Ø§ÙƒØªØ´Ù Ø§Ù„ØªÙ‚Ø§Ù„ÙŠØ¯ ÙˆØ§Ù„Ø­Ø±Ù ÙˆØ§Ù„Ø«Ù‚Ø§ÙØ© Ø§Ù„Ù…Ø­Ù„ÙŠØ© Ù…Ø¹ Ø±ÙŠØ§Ø¶ Ø¨Ù„Ø¬ÙŠÙƒØ§.',
+            ],
+            'og_image' => null,
+        ]);
     }
 }

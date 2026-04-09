@@ -1,9 +1,7 @@
 ﻿@php
     $locale = app()->getLocale();
-    $isEnglish = $locale === 'en';
-
-    $labels = $isEnglish
-        ? [
+    $labels = match ($locale) {
+        'en' => [
             'address' => 'Address',
             'reservation' => 'Reservation',
             'navigation' => 'Navigation',
@@ -15,8 +13,21 @@
             'contact' => 'Contact',
             'reservation_page' => 'Reservation',
             'all_rights' => 'All rights reserved',
-        ]
-        : [
+        ],
+        'ar' => [
+            'address' => 'العنوان',
+            'reservation' => 'الحجز',
+            'navigation' => 'التصفح',
+            'get_direction' => 'الاتجاهات',
+            'home' => 'الرئيسية',
+            'rooms' => 'الغرف',
+            'about' => 'من نحن',
+            'experiences' => 'التجارب',
+            'contact' => 'اتصل بنا',
+            'reservation_page' => 'الحجز',
+            'all_rights' => 'جميع الحقوق محفوظة',
+        ],
+        default => [
             'address' => 'Adresse',
             'reservation' => 'Réservation',
             'navigation' => 'Navigation',
@@ -28,7 +39,8 @@
             'contact' => 'Contact',
             'reservation_page' => 'Réservation',
             'all_rights' => 'Tous droits réservés',
-        ];
+        ],
+    };
 
     $resolveText = function ($value) use ($locale) {
         if (is_array($value)) {

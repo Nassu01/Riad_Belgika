@@ -1,5 +1,9 @@
 :root {
     color-scheme: light;
+    --rb-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --rb-font-body: 'Raleway', sans-serif;
+    --rb-font-ui: 'Raleway', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --rb-font-arabic: 'Noto Naskh Arabic', 'Amiri', 'Segoe UI', Tahoma, Arial, sans-serif;
     --rb-page-bg: #ffffff;
     --rb-page-text: #1f1912;
     --rb-page-muted: #5f564b;
@@ -40,7 +44,88 @@ body {
     padding: 0;
     background: var(--rb-page-bg);
     color: var(--rb-page-text);
+    font-family: var(--rb-font-body);
     transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html[dir='rtl'] body {
+    direction: rtl;
+}
+
+html[dir='rtl'] .rb-hero__center,
+html[dir='rtl'] .rb-contact-section__header,
+html[dir='rtl'] .rb-reservation__heading {
+    text-align: center;
+}
+
+html[dir='rtl'] .rb-room-show__description,
+html[dir='rtl'] .rb-about-split__text,
+html[dir='rtl'] .rb-story-block__text,
+html[dir='rtl'] .rb-contact-card,
+html[dir='rtl'] .rb-reservation__field {
+    text-align: right;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.rb-header__brand,
+.rb-header__mobile-brand,
+.rb-hero__title,
+.rb-hero__subtitle,
+.rb-story-block__title,
+.rb-about-split__title,
+.rb-rooms-page__title,
+.rb-room-show__title,
+.rb-room-card__title,
+.rb-exp-card__title,
+.rb-exp-showcase__title,
+.rb-contact-section__title,
+.rb-reservation__title,
+.section_title h3,
+.Query_text h3 {
+    font-family: var(--rb-font-display);
+}
+
+.rb-header__nav a,
+.rb-header__mobile-link,
+.rb-header__mobile-parent,
+.rb-header__brand,
+.rb-header__mobile-brand,
+.rb-header__locale,
+.rb-hero__button,
+.rb-reservation__action,
+.rb-reservation__submit,
+button,
+input,
+select,
+textarea {
+    font-family: var(--rb-font-body);
+}
+
+.rb-header__nav a,
+.rb-header__mobile-link,
+.rb-header__mobile-parent,
+.rb-header__brand,
+.rb-header__mobile-brand,
+.rb-header__locale {
+    font-family: var(--rb-font-display);
+}
+
+.rb-header__locale,
+.rb-header__locale a {
+    font-family: var(--rb-font-ui);
+    font-variant-ligatures: normal;
+    text-rendering: optimizeLegibility;
+}
+
+html[dir='rtl'] .rb-header__locale,
+html[dir='rtl'] .rb-header__locale a {
+    font-family: var(--rb-font-arabic);
+    letter-spacing: normal;
 }
 
 html {
@@ -270,7 +355,7 @@ html {
 }
 
 .rb-header {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -285,10 +370,13 @@ html {
 }
 
 .rb-header--solid {
-    position: sticky;
     background: var(--rb-header-solid-theme) !important;
     backdrop-filter: blur(14px);
     box-shadow: 0 12px 36px rgba(5, 10, 18, 0.18);
+}
+
+body:not(.page-home) main {
+    padding-top: 106px;
 }
 
 .rb-header.is-scrolled {
@@ -542,6 +630,190 @@ html {
     color: rgba(255, 255, 255, 0.92);
 }
 
+.rb-header__locale a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.66;
+    transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.rb-header__locale a:hover,
+.rb-header__locale a.is-active {
+    opacity: 1;
+    color: #f5e0b4;
+}
+
+.rb-header__meta > .rb-header__locale {
+    position: relative;
+    min-width: 126px;
+    padding: 9px 38px 9px 13px;
+    overflow: visible;
+    gap: 9px;
+    justify-content: flex-start;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(9, 15, 24, 0.4);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.rb-header__meta > .rb-header__locale::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    opacity: 0.72;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.rb-header__meta > .rb-header__locale:hover,
+.rb-header__meta > .rb-header__locale:focus-within {
+    border-color: rgba(196, 159, 90, 0.42);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
+        rgba(9, 15, 24, 0.58);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 14px 34px rgba(3, 8, 15, 0.22);
+    transform: translateY(1px);
+}
+
+.rb-header__meta > .rb-header__locale:hover::after,
+.rb-header__meta > .rb-header__locale:focus-within::after {
+    transform: translateY(-35%) rotate(225deg);
+    opacity: 1;
+}
+
+.rb-header__meta > .rb-header__locale::before {
+    content: "";
+    position: absolute;
+    top: calc(100% + 2px);
+    left: -6px;
+    width: calc(100% + 12px);
+    height: 140px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    background:
+        linear-gradient(180deg, rgba(18, 27, 39, 0.98), rgba(8, 13, 22, 0.98));
+    box-shadow:
+        0 24px 48px rgba(2, 6, 12, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: auto;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.rb-header__meta > .rb-header__locale > i {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: #f5e0b4;
+    opacity: 0.9;
+}
+
+.rb-header__meta > .rb-header__locale a {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    display: block;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    z-index: 4;
+    text-align: left;
+    letter-spacing: 0.12em;
+}
+
+.rb-header__meta > .rb-header__locale a:nth-of-type(1) {
+    top: calc(100% + 8px);
+}
+
+.rb-header__meta > .rb-header__locale a:nth-of-type(2) {
+    top: calc(100% + 48px);
+}
+
+.rb-header__meta > .rb-header__locale a:nth-of-type(3) {
+    top: calc(100% + 88px);
+}
+
+.rb-header__meta > .rb-header__locale a.is-active {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    z-index: auto;
+    min-width: 24px;
+}
+
+.rb-header__meta > .rb-header__locale a.is-active::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.8;
+}
+
+.rb-header__meta > .rb-header__locale:hover::before,
+.rb-header__meta > .rb-header__locale:focus-within::before,
+.rb-header__meta > .rb-header__locale:hover a,
+.rb-header__meta > .rb-header__locale:focus-within a {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.rb-header__meta > .rb-header__locale:hover::before,
+.rb-header__meta > .rb-header__locale:focus-within::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.rb-header__meta > .rb-header__locale:hover a.is-active,
+.rb-header__meta > .rb-header__locale:focus-within a.is-active {
+    color: #f5e0b4;
+}
+
+.rb-header__meta > .rb-header__locale:hover a:not(.is-active),
+.rb-header__meta > .rb-header__locale:focus-within a:not(.is-active) {
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.rb-header__meta > .rb-header__locale a:not(.is-active):hover,
+.rb-header__meta > .rb-header__locale a:not(.is-active):focus-visible {
+    color: #f5e0b4;
+    border-color: rgba(196, 159, 90, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+}
+
 .rb-header__mobile-toggle {
     display: none;
     border-radius: 999px;
@@ -774,12 +1046,12 @@ html {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 280px;
-    padding: 18px 34px;
+    min-width: 270px;
+    padding: 16px 29px;
     border: 2px solid #b89654;
     color: #fff !important;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -864,6 +1136,10 @@ html {
         padding: 18px 0;
     }
 
+    body:not(.page-home) main {
+        padding-top: 90px;
+    }
+
     .rb-header__shell {
         width: min(100%, calc(100% - 20px));
         padding: 0 10px;
@@ -888,8 +1164,8 @@ html {
     }
 
     .rb-hero__button {
-        min-width: 230px;
-        padding: 16px 24px;
+        min-width: 220px;
+        padding: 14px 20px;
     }
 
     .rb-rooms-gallery {
@@ -930,6 +1206,10 @@ html {
 }
 
 @media (max-width: 576px) {
+    body:not(.page-home) main {
+        padding-top: 82px;
+    }
+
     .page-home main {
         margin-top: -82px;
     }

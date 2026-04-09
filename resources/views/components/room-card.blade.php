@@ -24,12 +24,20 @@
         : $fallbackImages[$fallbackIndex];
 
     $capacityLabel = $room->capacity
-        ? ($locale === 'en' ? $room->capacity . ' Guests' : $room->capacity . ' Voyageurs')
+        ? match ($locale) {
+            'en' => $room->capacity . ' Guests',
+            'ar' => $room->capacity . ' ????',
+            default => $room->capacity . ' Voyageurs',
+        }
         : null;
 
     $sizeLabel = !empty($room->size) ? trim((string) $room->size) : null;
     $priceLabel = !empty($room->price_note) ? trim((string) $room->price_note) : null;
-    $bookLabel = $locale === 'en' ? 'View Room' : 'Voir la chambre';
+    $bookLabel = match ($locale) {
+        'en' => 'View Room',
+        'ar' => '??? ??????',
+        default => 'Voir la chambre',
+    };
     $summary = $description !== '' ? \Illuminate\Support\Str::limit($description, 140) : '';
 @endphp
 
