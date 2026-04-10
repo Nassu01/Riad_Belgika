@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Models\Setting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -17,17 +18,51 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        $resolveAssetUrl = function (?string $path): ?string {
+            if (blank($path)) {
+                return null;
+            }
+
+            if (filter_var($path, FILTER_VALIDATE_URL)) {
+                return $path;
+            }
+
+            $normalizedPath = ltrim($path, '/');
+
+            if (Storage::disk('public')->exists($normalizedPath)) {
+                return Storage::disk('public')->url($normalizedPath);
+            }
+
+            return asset($normalizedPath);
+        };
+
+        $settings = (! app()->runningInConsole() && Schema::hasTable('settings'))
+            ? Setting::query()->first()
+            : null;
+
+        $brandName = $settings?->site_name ?: 'Riad Belgika';
+
+        $brandLogo = $resolveAssetUrl($settings?->logo);
+
+        $favicon = $resolveAssetUrl($settings?->favicon) ?: asset('template/img/favicon.png');
+
         return $panel
             ->default()
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName($brandName)
+            ->brandLogo($brandLogo)
+            ->brandLogoHeight('40px')
+            ->favicon($favicon)
             ->colors([
                 'primary' => Color::Amber,
             ])

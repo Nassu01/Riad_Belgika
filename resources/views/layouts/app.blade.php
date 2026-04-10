@@ -3,6 +3,23 @@
     $pageTitle = trim($__env->yieldContent('title', $settings?->site_name ?? 'Riad Belgika'));
     $metaDescription = trim($__env->yieldContent('meta_description', 'Riad Belgika'));
     $bodyClass = trim($__env->yieldContent('body_class', ''));
+    $resolveAssetUrl = function (?string $path): ?string {
+        if (blank($path)) {
+            return null;
+        }
+
+        if (filter_var($path, FILTER_VALIDATE_URL)) {
+            return $path;
+        }
+
+        $normalizedPath = ltrim($path, '/');
+
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($normalizedPath)) {
+            return \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPath);
+        }
+
+        return asset($normalizedPath);
+    };
 @endphp
 
 <!doctype html>
@@ -27,11 +44,15 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css"
+    >
 
     <link
         rel="shortcut icon"
         type="image/x-icon"
-        href="{{ !empty($settings?->favicon) ? asset($settings->favicon) : asset('template/img/favicon.png') }}"
+        href="{{ $resolveAssetUrl($settings?->favicon) ?? asset('template/img/favicon.png') }}"
     >
 
     <link rel="stylesheet" href="{{ asset('template/css/bootstrap.min.css') }}">

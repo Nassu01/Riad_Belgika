@@ -50,22 +50,54 @@
     };
 
     $switchLocales = [
-        'fr' => 'FR',
-        'en' => 'EN',
-        'ar' => 'AR',
+        'fr' => ['label' => 'Francais', 'flag' => 'fr'],
+        'en' => ['label' => 'English', 'flag' => 'gb'],
+        'ar' => ['label' => 'Arabic', 'flag' => 'ma'],
     ];
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $logo = $settings?->logo ?? null;
+    $navbarLinks = collect($settings?->navbar_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
     $currentRoute = request()->route()?->getName();
     $homeAnchor = fn ($anchor) => route('home') . '#' . $anchor;
+    $resolveAssetUrl = function (?string $path): ?string {
+        if (blank($path)) {
+            return null;
+        }
+
+        if (filter_var($path, FILTER_VALIDATE_URL)) {
+            return $path;
+        }
+
+        $normalizedPath = ltrim($path, '/');
+
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($normalizedPath)) {
+            return \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPath);
+        }
+
+        return asset($normalizedPath);
+    };
+    $logoUrl = $resolveAssetUrl($logo);
+    $isActiveLink = function (string $url) use ($currentRoute) {
+        if ($url === '/' || $url === route('home')) {
+            return $currentRoute === 'home';
+        }
+
+        if (str_starts_with($url, '#')) {
+            return false;
+        }
+
+        $normalizedUrl = trim(parse_url($url, PHP_URL_PATH) ?? $url, '/');
+
+        return $normalizedUrl !== '' && request()->is($normalizedUrl) ;
+    };
 @endphp
 
 <header class="rb-header {{ $isHome ? 'rb-header--overlay' : 'rb-header--solid' }}">
     <div class="rb-header__shell">
         <a href="{{ route('home') }}" class="rb-header__brand" aria-label="{{ $siteName }}">
-            @if(!empty($logo))
-                <img src="{{ asset($logo) }}" alt="{{ $siteName }}" class="rb-header__logo">
+            @if(!empty($logoUrl))
+                <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="rb-header__logo">
             @else
                 <span class="rb-header__logo-fallback">RB</span>
             @endif
@@ -73,31 +105,39 @@
 
         <nav class="rb-header__nav">
             <ul id="navigation">
-                <li>
-                    <a class="{{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ $homeAnchor('home') }}">{{ $labels['home'] }}</a>
-                </li>
-                <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'about.') ? 'active' : '' }}" href="{{ $homeAnchor('about') }}">
-                        {{ $labels['about'] }}
-                        <i class="ti-angle-down"></i>
-                    </a>
-                    <ul class="submenu">
-                        <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
-                        <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a>
-                </li>
-                <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('experiences') }}">{{ $labels['experiences'] }}</a>
-                </li>
-                <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a>
-                </li>
-                <li>
-                    <a class="{{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a>
-                </li>
+                @forelse($navbarLinks as $item)
+                    <li>
+                        <a class="{{ $isActiveLink($item['url']) ? 'active' : '' }}" href="{{ $item['url'] }}">
+                            {{ $item['label'] }}
+                        </a>
+                    </li>
+                @empty
+                    <li>
+                        <a class="{{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ $homeAnchor('home') }}">{{ $labels['home'] }}</a>
+                    </li>
+                    <li>
+                        <a class="{{ str_starts_with((string) $currentRoute, 'about.') ? 'active' : '' }}" href="{{ $homeAnchor('about') }}">
+                            {{ $labels['about'] }}
+                            <i class="ti-angle-down"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
+                            <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a class="{{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a>
+                    </li>
+                    <li>
+                        <a class="{{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('experiences') }}">{{ $labels['experiences'] }}</a>
+                    </li>
+                    <li>
+                        <a class="{{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a>
+                    </li>
+                    <li>
+                        <a class="{{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a>
+                    </li>
+                @endforelse
             </ul>
         </nav>
 
@@ -132,13 +172,14 @@
             </div>
 
             <div class="rb-header__locale" aria-label="{{ $labels['language'] }}">
-                <i class="fa fa-globe"></i>
-                @foreach($switchLocales as $switchLocale => $switchLabel)
+                @foreach($switchLocales as $switchLocale => $switchData)
                     <a
                         href="{{ route('locale.switch', $switchLocale) }}"
                         class="{{ $locale === $switchLocale ? 'is-active' : '' }}"
+                        aria-label="{{ $switchData['label'] }}"
+                        title="{{ $switchData['label'] }}"
                     >
-                        {{ $switchLabel }}
+                        <span class="fi fi-{{ $switchData['flag'] }}" aria-hidden="true"></span>
                     </a>
                 @endforeach
             </div>
@@ -161,19 +202,27 @@
         </div>
 
         <ul class="rb-header__mobile-list">
-            <li><a class="rb-header__mobile-link {{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ $homeAnchor('home') }}">{{ $labels['home'] }}</a></li>
-            <li>
-                <div class="rb-header__mobile-parent">{{ $labels['about'] }} <i class="ti-angle-down"></i></div>
-                <ul class="rb-header__mobile-submenu">
-                    <li><a href="{{ $homeAnchor('about') }}">{{ $labels['about'] }}</a></li>
-                    <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
-                    <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
-                </ul>
-            </li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('experiences') }}">{{ $labels['experiences'] }}</a></li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a></li>
-            <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a></li>
+            @forelse($navbarLinks as $item)
+                <li>
+                    <a class="rb-header__mobile-link {{ $isActiveLink($item['url']) ? 'active' : '' }}" href="{{ $item['url'] }}">
+                        {{ $item['label'] }}
+                    </a>
+                </li>
+            @empty
+                <li><a class="rb-header__mobile-link {{ $currentRoute === 'home' ? 'active' : '' }}" href="{{ $homeAnchor('home') }}">{{ $labels['home'] }}</a></li>
+                <li>
+                    <div class="rb-header__mobile-parent">{{ $labels['about'] }} <i class="ti-angle-down"></i></div>
+                    <ul class="rb-header__mobile-submenu">
+                        <li><a href="{{ $homeAnchor('about') }}">{{ $labels['about'] }}</a></li>
+                        <li><a href="{{ route('about.story') }}">{{ $labels['story'] }}</a></li>
+                        <li><a href="{{ route('about.host-story') }}">{{ $labels['host_story'] }}</a></li>
+                    </ul>
+                </li>
+                <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'rooms.') ? 'active' : '' }}" href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
+                <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'experience.') ? 'active' : '' }}" href="{{ $homeAnchor('experiences') }}">{{ $labels['experiences'] }}</a></li>
+                <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'reservation.') ? 'active' : '' }}" href="{{ route('reservation.index') }}">{{ $labels['reservation'] }}</a></li>
+                <li><a class="rb-header__mobile-link {{ str_starts_with((string) $currentRoute, 'contact.') ? 'active' : '' }}" href="{{ $homeAnchor('contact') }}">{{ $labels['contact'] }}</a></li>
+            @endforelse
         </ul>
 
         <div class="rb-header__mobile-foot">
@@ -202,13 +251,14 @@
             </div>
 
             <div class="rb-header__locale">
-                <i class="fa fa-globe"></i>
-                @foreach($switchLocales as $switchLocale => $switchLabel)
+                @foreach($switchLocales as $switchLocale => $switchData)
                     <a
                         href="{{ route('locale.switch', $switchLocale) }}"
                         class="{{ $locale === $switchLocale ? 'is-active' : '' }}"
+                        aria-label="{{ $switchData['label'] }}"
+                        title="{{ $switchData['label'] }}"
                     >
-                        {{ $switchLabel }}
+                        <span class="fi fi-{{ $switchData['flag'] }}" aria-hidden="true"></span>
                     </a>
                 @endforeach
             </div>

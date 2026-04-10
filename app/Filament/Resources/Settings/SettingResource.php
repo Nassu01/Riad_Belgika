@@ -12,6 +12,7 @@ use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class SettingResource extends Resource
@@ -22,13 +23,13 @@ class SettingResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'site_name';
 
-    protected static ?string $navigationLabel = 'Settings';
+    protected static ?string $navigationLabel = 'Site Settings';
 
-    protected static ?string $modelLabel = 'Setting';
+    protected static ?string $modelLabel = 'Site setting';
 
-    protected static ?string $pluralModelLabel = 'Settings';
+    protected static ?string $pluralModelLabel = 'Site settings';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Configuration';
+    protected static string | UnitEnum | null $navigationGroup = 'Website';
 
     protected static ?int $navigationSort = 1;
 
@@ -54,5 +55,15 @@ class SettingResource extends Resource
             'create' => CreateSetting::route('/create'),
             'edit' => EditSetting::route('/{record}/edit'),
         ];
+    }
+
+    public static function canCreate(): bool
+    {
+        return Setting::query()->count() === 0;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
     }
 }

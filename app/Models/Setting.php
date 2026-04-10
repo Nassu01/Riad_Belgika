@@ -10,6 +10,7 @@ class Setting extends Model
         'site_name',
         'site_tagline',
         'logo',
+        'footer_logo',
         'favicon',
         'navbar_links',
         'footer_links',

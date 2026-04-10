@@ -21,6 +21,7 @@ class SettingsSeeder extends Seeder
             ],
 
             'logo' => null,
+            'footer_logo' => null,
             'favicon' => null,
 
             'navbar_links' => [

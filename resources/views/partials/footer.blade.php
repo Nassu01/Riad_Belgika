@@ -52,6 +52,26 @@
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $footerText = $resolveText($settings?->footer_text) ?: ('© ' . date('Y') . ' ' . $siteName . ' - ' . $labels['all_rights']);
+    $footerLinks = collect($settings?->footer_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
+    $footerLogo = $settings?->footer_logo ?? null;
+    $resolveAssetUrl = function (?string $path): ?string {
+        if (blank($path)) {
+            return null;
+        }
+
+        if (filter_var($path, FILTER_VALIDATE_URL)) {
+            return $path;
+        }
+
+        $normalizedPath = ltrim($path, '/');
+
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($normalizedPath)) {
+            return \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPath);
+        }
+
+        return asset($normalizedPath);
+    };
+    $footerLogoUrl = $resolveAssetUrl($footerLogo);
 @endphp
 
 <footer class="footer">
@@ -88,18 +108,25 @@
                     <div class="footer_widget">
                         <h3 class="footer_title">{{ $labels['navigation'] }}</h3>
                         <ul>
-                            <li><a href="{{ route('home') }}">{{ $labels['home'] }}</a></li>
-                            <li><a href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
-                            <li><a href="{{ route('about.story') }}">{{ $labels['about'] }}</a></li>
-                            <li><a href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a></li>
-                            <li><a href="{{ route('reservation.index') }}">{{ $labels['reservation_page'] }}</a></li>
-                            <li><a href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a></li>
+                            @forelse($footerLinks as $item)
+                                <li><a href="{{ $item['url'] }}">{{ $item['label'] }}</a></li>
+                            @empty
+                                <li><a href="{{ route('home') }}">{{ $labels['home'] }}</a></li>
+                                <li><a href="{{ route('rooms.index') }}">{{ $labels['rooms'] }}</a></li>
+                                <li><a href="{{ route('about.story') }}">{{ $labels['about'] }}</a></li>
+                                <li><a href="{{ route('experience.index') }}">{{ $labels['experiences'] }}</a></li>
+                                <li><a href="{{ route('reservation.index') }}">{{ $labels['reservation_page'] }}</a></li>
+                                <li><a href="{{ route('contact.index') }}">{{ $labels['contact'] }}</a></li>
+                            @endforelse
                         </ul>
                     </div>
                 </div>
 
                 <div class="col-xl-4 col-md-6 col-lg-4">
                     <div class="footer_widget">
+                        @if(!empty($footerLogoUrl))
+                            <img src="{{ $footerLogoUrl }}" alt="{{ $siteName }}" style="max-width: 180px; margin-bottom: 18px;">
+                        @endif
                         <h3 class="footer_title">{{ $siteName }}</h3>
                         <p class="newsletter_text">{{ $resolveText($settings?->site_tagline) }}</p>
                     </div>
