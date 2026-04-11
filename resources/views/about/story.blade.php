@@ -8,7 +8,7 @@
 @section('content')
     @include('partials.about-story-section', [
         'page' => $page,
-        'image' => asset('img/atlas.jpg'),
+        'image' => !empty($page->hero_image) ? asset($page->hero_image) : asset('img/atlas.jpg'),
         'variant' => 'riad',
     ])
 @endsection

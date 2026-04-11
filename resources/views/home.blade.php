@@ -188,27 +188,68 @@
     ];
 
     $roomCollection = collect($rooms)->values();
-    $roomImageOrder = [1, 2, 3, 4, 5, 2, 7, 4];
-    $roomShowcaseItems = collect($roomImageOrder)->values()->map(function (int $imageNumber, int $index) use ($roomCollection, $t) {
-        $room = $roomCollection->get($index) ?? ($roomCollection->isNotEmpty() ? $roomCollection->get($index % $roomCollection->count()) : null);
-        $roomTitle = $room
-            ? trim((string) ($t($room->title) ?? ('Room ' . $imageNumber)))
-            : 'Room ' . $imageNumber;
+    $roomFallbackImageOrder = [1, 2, 3, 4, 5, 2, 7, 4];
+    $roomShowcaseItems = $roomCollection->map(function ($room, int $index) use ($t, $roomFallbackImageOrder) {
+        $fallbackImageNumber = $roomFallbackImageOrder[$index] ?? $roomFallbackImageOrder[$index % count($roomFallbackImageOrder)];
+        $title = trim((string) ($t($room->title) ?? ('Room ' . ($index + 1))));
 
         return [
-            'title' => $roomTitle,
-            'image' => asset("img/room{$imageNumber}.png"),
+            'title' => $title,
+            'image' => !empty($room->featured_image) ? asset($room->featured_image) : asset("img/room{$fallbackImageNumber}.png"),
         ];
     });
 
-    $experienceShowcaseItems = collect([
-        ['image' => asset('img/e1.png')] + $labels['experiences_items'][0],
-        ['image' => asset('img/e2.png')] + $labels['experiences_items'][1],
-        ['image' => asset('img/e3.jpg')] + $labels['experiences_items'][2],
-        ['image' => asset('img/e4.jpg')] + $labels['experiences_items'][3],
-        ['image' => asset('img/e5.jpg')] + $labels['experiences_items'][4],
-        ['image' => asset('img/e6.jpg')] + $labels['experiences_items'][5],
-    ]);
+    if ($roomShowcaseItems->count() < 8) {
+        $roomFallbackItems = collect($roomFallbackImageOrder)->values()->map(function (int $imageNumber) {
+            return [
+                'title' => 'Room ' . $imageNumber,
+                'image' => asset("img/room{$imageNumber}.png"),
+            ];
+        });
+
+        $roomShowcaseItems = $roomShowcaseItems
+            ->concat($roomFallbackItems->slice($roomShowcaseItems->count()))
+            ->take(8)
+            ->values();
+    }
+
+    $experienceCollection = collect($experiences)->values();
+    $experienceFallbackImages = [
+        asset('img/e1.png'),
+        asset('img/e2.png'),
+        asset('img/e3.jpg'),
+        asset('img/e4.jpg'),
+        asset('img/e5.jpg'),
+        asset('img/e6.jpg'),
+    ];
+    $experienceShowcaseItems = $experienceCollection->map(function ($experience, int $index) use ($t, $experienceFallbackImages) {
+        $fallbackImage = $experienceFallbackImages[$index] ?? $experienceFallbackImages[$index % count($experienceFallbackImages)];
+
+        return [
+            'title' => trim((string) ($t($experience->title) ?? '')),
+            'text' => trim((string) ($t($experience->short_description) ?? $t($experience->description) ?? '')),
+            'image' => !empty($experience->featured_image) ? asset($experience->featured_image) : $fallbackImage,
+        ];
+    });
+
+    if ($experienceShowcaseItems->count() < 6) {
+        $experienceFallbackItems = collect([
+            ['image' => asset('img/e1.png')] + $labels['experiences_items'][0],
+            ['image' => asset('img/e2.png')] + $labels['experiences_items'][1],
+            ['image' => asset('img/e3.jpg')] + $labels['experiences_items'][2],
+            ['image' => asset('img/e4.jpg')] + $labels['experiences_items'][3],
+            ['image' => asset('img/e5.jpg')] + $labels['experiences_items'][4],
+            ['image' => asset('img/e6.jpg')] + $labels['experiences_items'][5],
+        ]);
+
+        $experienceShowcaseItems = $experienceShowcaseItems
+            ->concat($experienceFallbackItems->slice($experienceShowcaseItems->count()))
+            ->take(6)
+            ->values();
+    }
+
+    $storyImage = !empty($storyPage?->hero_image) ? asset($storyPage->hero_image) : asset('img/atlas.jpg');
+    $hostImage = !empty($hostStoryPage?->hero_image) ? asset($hostStoryPage->hero_image) : asset('img/habiba.jpg');
 
     $phone = '+212 675 932 779';
     $email = 'Ourikabelgika@gmail.com';
@@ -241,13 +282,13 @@
                 </div>
 
                 <div class="rb-editorial-banner rb-reveal">
-                    <img src="{{ asset('img/atlas.jpg') }}" alt="{{ $storyTitle ?: $labels['about_title'] }}">
+                    <img src="{{ $storyImage }}" alt="{{ $storyTitle ?: $labels['about_title'] }}">
                 </div>
 
                 @if($hostStoryPage || $hostParagraphs->isNotEmpty())
                     <div id="about-host" class="rb-editorial-split rb-editorial-split--host rb-reveal">
                         <div class="rb-editorial-split__media">
-                            <img src="{{ asset('img/habiba.jpg') }}" alt="{{ $hostTitle }}">
+                            <img src="{{ $hostImage }}" alt="{{ $hostTitle }}">
                         </div>
                         <div class="rb-editorial-split__content rb-editorial-split__content--host">
                             <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>

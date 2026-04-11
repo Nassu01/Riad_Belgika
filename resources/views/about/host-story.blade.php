@@ -8,7 +8,7 @@
 @section('content')
     @include('partials.about-story-section', [
         'page' => $page,
-        'image' => asset('img/habiba.jpg'),
+        'image' => !empty($page->hero_image) ? asset($page->hero_image) : asset('img/habiba.jpg'),
         'variant' => 'host',
     ])
 @endsection

@@ -16,12 +16,12 @@ class HomeController extends Controller
 
         $rooms = Room::published()
             ->ordered()
-            ->take(3)
+            ->take(8)
             ->get();
 
         $experiences = Experience::published()
             ->ordered()
-            ->take(4)
+            ->take(6)
             ->get();
 
         $storyPage = Page::published()
