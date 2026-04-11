@@ -2385,11 +2385,11 @@ body:not(.page-home) main {
 .rb-reveal {
     opacity: 0;
     transform: translateY(28px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .rb-reveal--delay {
-    transition-delay: 0.14s;
+    transition-delay: 0.06s;
 }
 
 .rb-reveal.is-visible {
@@ -4272,13 +4272,25 @@ html[dir='rtl'] .rb-editorial-button {
 .page-home .rb-hero__title {
     margin: 0;
     color: #fffdfa;
-    font-family: "Cormorant Garamond", var(--rb-font-display);
-    font-size: clamp(74px, 6.9vw, 88px);
-    font-weight: 400;
+    font-family: var(--rb-font-display);
+    font-size: 36px;
+    font-weight: 300;
     letter-spacing: 0.02em;
-    line-height: 0.94;
+    line-height: 1.05;
     text-transform: uppercase;
     text-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+@media (min-width: 768px) {
+    .page-home .rb-hero__title {
+        font-size: 48px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .page-home .rb-hero__title {
+        font-size: 60px;
+    }
 }
 
 .page-home .rb-hero__divider {
@@ -4433,7 +4445,7 @@ html[dir='rtl'] .rb-editorial-button {
     }
 
     .page-home .rb-hero__title {
-        font-size: clamp(46px, 12vw, 64px);
+        font-size: 36px;
     }
 
     .page-home .rb-hero__text {
@@ -4485,7 +4497,8 @@ html[dir='rtl'] .rb-editorial-button {
     margin: 0 0 14px;
     color: #b89052;
     font-size: 12px;
-    font-weight: 600;
+    font-family: var(--rb-font-ui);
+    font-weight: 300;
     letter-spacing: 0.22em;
     text-transform: uppercase;
 }
@@ -4545,8 +4558,8 @@ html[dir='rtl'] .rb-editorial-button {
 .rb-editorial-copy--story {
     max-width: 860px;
     color: rgba(59, 70, 92, 0.82);
-    font-size: clamp(20px, 2.2vw, 26px);
-    line-height: 1.65;
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.85;
 }
 
 .rb-editorial-copy--light {
@@ -4587,8 +4600,10 @@ html[dir='rtl'] .rb-editorial-button {
 
 .rb-editorial-value p {
     margin: 0;
-    color: rgba(59, 70, 92, 0.85);
-    font-size: 13px;
+    color: rgba(59, 70, 92, 0.7);
+    font-family: var(--rb-font-ui);
+    font-size: 12px;
+    font-weight: 300;
     letter-spacing: 0.18em;
     text-transform: uppercase;
 }
@@ -4603,8 +4618,8 @@ html[dir='rtl'] .rb-editorial-button {
 }
 
 .rb-editorial-about .rb-editorial-title {
-    font-size: clamp(44px, 5vw, 66px);
-    line-height: 1.12;
+    font-size: clamp(30px, 3.2vw, 36px);
+    line-height: 1.18;
 }
 
 .rb-editorial-about .rb-editorial-separator {
@@ -4682,8 +4697,8 @@ html[dir='rtl'] .rb-editorial-button {
 }
 
 .rb-editorial-split--host .rb-editorial-subtitle {
-    font-size: clamp(42px, 4.4vw, 64px);
-    line-height: 1.1;
+    font-size: clamp(24px, 2.6vw, 30px);
+    line-height: 1.16;
 }
 
 .rb-editorial-split--host .rb-editorial-separator {
@@ -4696,8 +4711,8 @@ html[dir='rtl'] .rb-editorial-button {
     max-width: 560px;
     margin-top: 34px;
     color: rgba(59, 70, 92, 0.84);
-    font-size: clamp(18px, 2vw, 24px);
-    line-height: 1.75;
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.85;
 }
 
 .rb-editorial-room-grid,
@@ -4708,7 +4723,7 @@ html[dir='rtl'] .rb-editorial-button {
 
 .rb-editorial-room-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
+    gap: 18px;
 }
 
 .rb-editorial-room-card {
@@ -5251,7 +5266,7 @@ html[dir='rtl'] .rb-editorial-button {
     }
 
     .rb-editorial-room-grid {
-        gap: 20px;
+        gap: 14px;
     }
 
     .rb-editorial-room-card,

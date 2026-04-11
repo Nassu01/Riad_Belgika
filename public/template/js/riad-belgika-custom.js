@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
             revealItems.forEach(function (item) {
                 var rect = item.getBoundingClientRect();
 
-                if (rect.top < window.innerHeight - 80) {
+                if (rect.top < window.innerHeight - 24) {
                     item.classList.add('is-visible');
                 }
             });
