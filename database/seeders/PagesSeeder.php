@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace Database\Seeders;
 
@@ -14,142 +14,114 @@ class PagesSeeder extends Seeder
         Page::create([
             'key' => 'story',
             'slug' => 'about/story',
-
             'title' => [
-                'fr' => 'Notre Histoire',
+                'fr' => 'Un reve realise',
+                'en' => 'A Dream Realized',
+                'ar' => 'حلم تحقق',
+            ],
+            'subtitle' => [
+                'fr' => 'Notre histoire',
                 'en' => 'Our Story',
                 'ar' => 'قصتنا',
             ],
-
-            'subtitle' => [
-                'fr' => 'L’âme de Riad Belgika',
-                'en' => 'The soul of Riad Belgika',
-                'ar' => 'روح رياض بلجيكا',
-            ],
-
             'hero_title' => [
                 'fr' => 'Bienvenue dans notre histoire',
                 'en' => 'Welcome to our story',
-                'ar' => 'مرحبًا بكم في قصتنا',
+                'ar' => 'مرحبا بكم في قصتنا',
             ],
-
             'hero_subtitle' => [
-                'fr' => 'Tradition, élégance et hospitalité',
-                'en' => 'Tradition, elegance and hospitality',
-                'ar' => 'التقاليد والأناقة والضيافة',
+                'fr' => 'Vallee de l Ourika',
+                'en' => 'Ourika Valley',
+                'ar' => 'وادي اوريكا',
             ],
-
             'hero_description' => [
-                'fr' => 'Découvrez l’univers de Riad Belgika, un lieu pensé pour offrir une expérience chaleureuse et raffinée à Marrakech.',
-                'en' => 'Discover the world of Riad Belgika, a place designed to offer a warm and refined experience in Marrakech.',
-                'ar' => 'اكتشف عالم رياض بلجيكا، مكان صُمم ليمنح تجربة دافئة وراقية في مراكش.',
+                'fr' => 'L histoire de Riad Belgika.',
+                'en' => 'The story of Riad Belgika.',
+                'ar' => 'قصة رياض بلجيكا.',
             ],
-
             'hero_image' => null,
-
             'hero_button_text' => [
-                'fr' => 'Découvrir les chambres',
-                'en' => 'Discover the rooms',
-                'ar' => 'اكتشف الغرف',
+                'fr' => 'Decouvrir',
+                'en' => 'Discover',
+                'ar' => 'اكتشف',
             ],
-
-            'hero_button_link' => '/rooms',
-
+            'hero_button_link' => '/#about',
             'content' => [
-                'fr' => 'Riad Belgika est né d’une passion pour l’hospitalité marocaine, l’élégance intemporelle et les séjours authentiques au cœur de Marrakech.',
-                'en' => 'Riad Belgika was born from a passion for Moroccan hospitality, timeless elegance and authentic stays in the heart of Marrakech.',
-                'ar' => 'وُلد رياض بلجيكا من شغف بالضيافة المغربية والأناقة الخالدة والإقامات الأصيلة في قلب مراكش.',
+                'fr' => "Niche dans la vallee de l'Ourika, RIAD BELGIKA est la realisation du reve de Madame Habiba. Apres des annees en Belgique, elle est retournee au Maroc pour creer un sanctuaire de luxe intime, partageant son amour pour son pays avec les voyageurs du monde entier.",
+                'en' => "Nestled in the Ourika Valley, RIAD BELGIKA is the realization of Madame Habiba's dream. After years in Belgium, she returned to Morocco to create a sanctuary of intimate luxury, sharing her love for her country with travelers from around the world.",
+                'ar' => 'في قلب وادي اوريكا، يجسد RIAD BELGIKA حلم السيدة حبيبة. بعد سنوات في بلجيكا، عادت الى المغرب لتصنع ملاذا من الرفاهية الحميمة، وتشارك حبها لبلدها مع مسافرين من مختلف انحاء العالم.',
             ],
-
             'gallery_images' => [],
             'sections' => [],
-
             'is_published' => true,
             'sort_order' => 1,
-
             'meta_title' => [
-                'fr' => 'Notre Histoire | Riad Belgika',
+                'fr' => 'Notre histoire | Riad Belgika',
                 'en' => 'Our Story | Riad Belgika',
                 'ar' => 'قصتنا | رياض بلجيكا',
             ],
-
             'meta_description' => [
-                'fr' => 'Découvrez l’histoire de Riad Belgika et l’esprit qui anime ce riad à Marrakech.',
-                'en' => 'Discover the story of Riad Belgika and the spirit behind this riad in Marrakech.',
-                'ar' => 'اكتشف قصة رياض بلجيكا والروح التي تميز هذا الرياض في مراكش.',
+                'fr' => 'Decouvrez l histoire de Riad Belgika.',
+                'en' => 'Discover the story of Riad Belgika.',
+                'ar' => 'اكتشف قصة رياض بلجيكا.',
             ],
-
             'og_image' => null,
         ]);
 
         Page::create([
             'key' => 'host-story',
             'slug' => 'about/host-story',
-
             'title' => [
-                'fr' => 'L’Histoire de l’Hôte',
-                'en' => 'Host Story',
-                'ar' => 'قصة المضيف',
+                'fr' => 'Madame Habiba',
+                'en' => 'Madame Habiba',
+                'ar' => 'مدام حبيبة',
             ],
-
             'subtitle' => [
-                'fr' => 'Rencontrez l’âme du lieu',
-                'en' => 'Meet the soul behind the place',
-                'ar' => 'تعرف على روح المكان',
+                'fr' => 'Notre histoire',
+                'en' => 'Our Story',
+                'ar' => 'قصتنا',
             ],
-
             'hero_title' => [
-                'fr' => 'Une hospitalité sincère',
-                'en' => 'A sincere hospitality',
-                'ar' => 'ضيافة صادقة',
+                'fr' => 'Madame Habiba',
+                'en' => 'Madame Habiba',
+                'ar' => 'مدام حبيبة',
             ],
-
             'hero_subtitle' => [
-                'fr' => 'Une vision personnelle du séjour à Marrakech',
-                'en' => 'A personal vision of staying in Marrakech',
-                'ar' => 'رؤية شخصية للإقامة في مراكش',
+                'fr' => 'L ame du lieu',
+                'en' => 'The soul of the place',
+                'ar' => 'روح المكان',
             ],
-
             'hero_description' => [
-                'fr' => 'Découvrez le parcours, la vision et l’accueil qui donnent à Riad Belgika son caractère unique.',
-                'en' => 'Discover the journey, the vision and the hospitality that give Riad Belgika its unique character.',
-                'ar' => 'اكتشف المسار والرؤية والضيافة التي تمنح رياض بلجيكا شخصيته الفريدة.',
+                'fr' => 'Madame Habiba incarne l elegance, la passion et le raffinement.',
+                'en' => 'Madame Habiba embodies elegance, passion, and refinement.',
+                'ar' => 'تجسد مدام حبيبة الاناقة والشغف والرقي.',
             ],
-
             'hero_image' => null,
-
             'hero_button_text' => [
                 'fr' => 'Nous contacter',
                 'en' => 'Contact us',
                 'ar' => 'اتصل بنا',
             ],
-
-            'hero_button_link' => '/contact',
-
+            'hero_button_link' => '/#contact',
             'content' => [
-                'fr' => 'Derrière Riad Belgika se trouve une volonté simple : créer un lieu de séjour raffiné, humain et mémorable pour chaque voyageur.',
-                'en' => 'Behind Riad Belgika is a simple mission: to create a refined, human and memorable stay for every traveler.',
-                'ar' => 'وراء رياض بلجيكا توجد رغبة بسيطة: خلق إقامة راقية وإنسانية ولا تُنسى لكل مسافر.',
+                'fr' => 'Madame Habiba incarne l elegance, la passion et le raffinement. Son parcours international et son lien profond avec la culture marocaine se refletent dans chaque detail du riad, offrant aux visiteurs une experience vraiment unique et authentique.',
+                'en' => 'Madame Habiba embodies elegance, passion, and refinement. Her international journey and deep connection to Moroccan culture are reflected in every detail of the riad, offering visitors a truly unique and authentic experience.',
+                'ar' => 'تجسد مدام حبيبة الاناقة والشغف والرقي. رحلتها الدولية وارتباطها العميق بالثقافة المغربية ينعكسان في كل تفصيل من تفاصيل الرياض، ليمنحا الزوار تجربة فريدة واصيلة بحق.',
             ],
-
             'gallery_images' => [],
             'sections' => [],
-
             'is_published' => true,
             'sort_order' => 2,
-
             'meta_title' => [
-                'fr' => 'L’Histoire de l’Hôte | Riad Belgika',
-                'en' => 'Host Story | Riad Belgika',
-                'ar' => 'قصة المضيف | رياض بلجيكا',
+                'fr' => 'Madame Habiba | Riad Belgika',
+                'en' => 'Madame Habiba | Riad Belgika',
+                'ar' => 'مدام حبيبة | رياض بلجيكا',
             ],
-
             'meta_description' => [
-                'fr' => 'Découvrez l’histoire et la vision de l’hôte derrière Riad Belgika à Marrakech.',
-                'en' => 'Discover the story and vision of the host behind Riad Belgika in Marrakech.',
-                'ar' => 'اكتشف قصة ورؤية المضيف وراء رياض بلجيكا في مراكش.',
+                'fr' => 'Decouvrez Madame Habiba et l esprit du riad.',
+                'en' => 'Discover Madame Habiba and the spirit of the riad.',
+                'ar' => 'اكتشف مدام حبيبة وروح الرياض.',
             ],
-
             'og_image' => null,
         ]);
     }

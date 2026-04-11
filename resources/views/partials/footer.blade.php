@@ -52,6 +52,8 @@
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $defaultLogo = 'img/Logo.png';
+    $contactPhone = '+212 675 932 779';
+    $contactEmail = 'Ourikabelgika@gmail.com';
     $footerText = $resolveText($settings?->footer_text) ?: ('© ' . date('Y') . ' ' . $siteName . ' - ' . $labels['all_rights']);
     $footerLinks = collect($settings?->footer_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
     $footerLogo = $settings?->footer_logo ?? ($settings?->logo ?? $defaultLogo);
@@ -112,12 +114,8 @@
                     <div class="footer_widget">
                         <h3 class="footer_title">{{ $labels['reservation'] }}</h3>
                         <p class="footer_text">
-                            @if(!empty($settings?->contact_phone))
-                                <a href="tel:{{ preg_replace('/\s+/', '', $settings->contact_phone) }}">{{ $settings->contact_phone }}</a><br>
-                            @endif
-                            @if(!empty($settings?->contact_email))
-                                <a href="mailto:{{ $settings->contact_email }}">{{ $settings->contact_email }}</a>
-                            @endif
+                            <a href="tel:{{ preg_replace('/\s+/', '', $contactPhone) }}">{{ $contactPhone }}</a><br>
+                            <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
                         </p>
                     </div>
                 </div>

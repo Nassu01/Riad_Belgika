@@ -4758,25 +4758,25 @@ body:not(.page-home) main {
 
 .rb-editorial-masonry {
     columns: 3;
-    column-gap: 16px;
+    column-gap: 10px;
 }
 
 .rb-editorial-masonry__item {
     break-inside: avoid;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     overflow: hidden;
 }
 
 .rb-editorial-masonry__item img {
     width: 100%;
-    height: 290px;
+    height: 200px;
     object-fit: cover;
     display: block;
     transition: transform 0.7s ease;
 }
 
 .rb-editorial-masonry__item img.is-tall {
-    height: 530px;
+    height: 360px;
 }
 
 .rb-editorial-masonry__item:hover img {
@@ -5020,11 +5020,11 @@ body:not(.page-home) main {
     }
 
     .rb-editorial-masonry__item img {
-        height: 250px;
+        height: 180px;
     }
 
     .rb-editorial-masonry__item img.is-tall {
-        height: 380px;
+        height: 280px;
     }
 }
 
@@ -5125,7 +5125,7 @@ body:not(.page-home) main {
 
     .rb-editorial-masonry__item img,
     .rb-editorial-masonry__item img.is-tall {
-        height: 260px;
+        height: 190px;
     }
 
     .rb-editorial-contact-link strong {

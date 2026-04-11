@@ -25,7 +25,7 @@
         $paragraphs = collect([(string) $rawContent]);
     }
 
-    $sectionImage = $image ?: asset('template/img/about/about_1.png');
+    $sectionImage = $image ?: asset('img/atlas.jpg');
     $isHostVariant = ($variant ?? 'riad') === 'host';
 @endphp
 

@@ -1,30 +1,25 @@
 ﻿@php
     $locale = app()->getLocale();
-    $siteName = $settings?->site_name ?? 'Riad Belgika';
 
-    $tagline = is_array($settings?->site_tagline)
-        ? ($settings->site_tagline[$locale] ?? $settings->site_tagline['fr'] ?? $settings->site_tagline['en'] ?? reset($settings->site_tagline))
-        : ($settings?->site_tagline ?? null);
-
-    $heroTitle = strtoupper($siteName);
-    $heroText = $tagline ?: match ($locale) {
-        'en' => 'Welcome to RIAD BELGIKA — where time slows, luxury whispers, and serenity envelopes you in the heart of the Atlas Mountains.',
+    $heroTitle = 'RIAD BELGIKA';
+    $heroText = match ($locale) {
+        'en' => 'Welcome to RIAD BELGIKA : where time slows, luxury whispers, and serenity envelopes you in the heart of the Atlas Mountains.',
         'ar' => 'مرحبا بكم في رياض بلجيكا، حيث يبطؤ الزمن وتهمس الفخامة وتغلفكم السكينة في قلب جبال الأطلس.',
-        default => 'Bienvenue à RIAD BELGIKA — où le temps ralentit, le luxe murmure et la sérénité vous enveloppe au coeur des montagnes de l’Atlas.',
+        default => 'Bienvenue a RIAD BELGIKA : ou le temps ralentit, le luxe murmure et la serenite vous enveloppe au coeur des montagnes de l Atlas.',
     };
     $discoverLabel = match ($locale) {
         'en' => 'DISCOVER THE RIAD',
         'ar' => 'اكتشف الرياض',
-        default => 'DÉCOUVRIR LE RIAD',
+        default => 'DECOUVRIR LE RIAD',
     };
     $eyebrow = match ($locale) {
         'en' => 'OURIKA VALLEY · 20 MINUTES FROM MARRAKECH',
         'ar' => 'وادي أوريكا · 20 دقيقة من مراكش',
-        default => 'VALLÉE DE L’OURIKA · 20 MINUTES DE MARRAKECH',
+        default => 'VALLEE DE L OURIKA · 20 MINUTES DE MARRAKECH',
     };
     $backgroundImage = !empty($settings?->hero_image)
         ? asset($settings->hero_image)
-        : asset('template/img/banner/banner2.png');
+        : asset('img/hero.png');
 @endphp
 
 <section

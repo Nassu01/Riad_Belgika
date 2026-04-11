@@ -165,14 +165,27 @@
     ];
 
     $galleryImages = [
-        ['src' => !empty($settings?->hero_image) ? asset($settings->hero_image) : asset('template/img/banner/banner2.png'), 'alt' => 'Hero', 'tall' => true],
-        ['src' => asset('template/img/offers/1.png'), 'alt' => 'Room'],
-        ['src' => asset('template/img/video/video.png'), 'alt' => 'Experience'],
-        ['src' => asset('template/img/about/about_1.png'), 'alt' => 'Atlas', 'tall' => true],
-        ['src' => asset('template/img/offers/2.png'), 'alt' => 'Pool'],
-        ['src' => asset('template/img/offers/3.png'), 'alt' => 'Suite'],
-        ['src' => asset('template/img/about/2.png'), 'alt' => 'Host'],
-        ['src' => asset('template/img/banner/about_banner.png'), 'alt' => 'Terrace'],
+        ['src' => asset('img/g1.png'), 'alt' => 'Gallery 1', 'tall' => true],
+        ['src' => asset('img/g2.png'), 'alt' => 'Gallery 2', 'tall' => true],
+        ['src' => asset('img/g3.png'), 'alt' => 'Gallery 3', 'tall' => true],
+        ['src' => asset('img/g4.png'), 'alt' => 'Gallery 4', 'tall' => true],
+        ['src' => asset('img/g5.png'), 'alt' => 'Gallery 5', 'tall' => true],
+        ['src' => asset('img/g6.png'), 'alt' => 'Gallery 6', 'tall' => true],
+        ['src' => asset('img/g7.png'), 'alt' => 'Gallery 7', 'tall' => true],
+        ['src' => asset('img/g8.png'), 'alt' => 'Gallery 8', 'tall' => true],
+        ['src' => asset('img/g9.png'), 'alt' => 'Gallery 9', 'tall' => true],
+        ['src' => asset('img/g10.png'), 'alt' => 'Gallery 10'],
+        ['src' => asset('img/g11.png'), 'alt' => 'Gallery 11'],
+        ['src' => asset('img/g12.png'), 'alt' => 'Gallery 12'],
+        ['src' => asset('img/g13.png'), 'alt' => 'Gallery 13'],
+        ['src' => asset('img/g21.png'), 'alt' => 'Gallery 21', 'tall' => true],
+        ['src' => asset('img/g22.png'), 'alt' => 'Gallery 22', 'tall' => true],
+        ['src' => asset('img/g23.png'), 'alt' => 'Gallery 23', 'tall' => true],
+        ['src' => asset('img/g24.png'), 'alt' => 'Gallery 24', 'tall' => true],
+        ['src' => asset('img/g25.jpg'), 'alt' => 'Gallery 25', 'tall' => true],
+        ['src' => asset('img/g26.jpg'), 'alt' => 'Gallery 26', 'tall' => true],
+        ['src' => asset('img/g27.jpg'), 'alt' => 'Gallery 27', 'tall' => true],
+        ['src' => asset('img/g28.jpg'), 'alt' => 'Gallery 28', 'tall' => true],
     ];
 
     $roomCollection = collect($rooms)->values();
@@ -198,8 +211,8 @@
         ['image' => asset('img/e6.jpg')] + $labels['experiences_items'][5],
     ]);
 
-    $phone = $settings?->contact_phone ?: '+212 675 932 779';
-    $email = $settings?->contact_email ?: 'Ourikabelgika@gmail.com';
+    $phone = '+212 675 932 779';
+    $email = 'Ourikabelgika@gmail.com';
 @endphp
 
 @section('title', $labels['title'])
@@ -229,13 +242,13 @@
                 </div>
 
                 <div class="rb-editorial-banner rb-reveal">
-                    <img src="{{ asset('template/img/about/about_1.png') }}" alt="{{ $storyTitle ?: $labels['about_title'] }}">
+                    <img src="{{ asset('img/atlas.jpg') }}" alt="{{ $storyTitle ?: $labels['about_title'] }}">
                 </div>
 
                 @if($hostStoryPage || $hostParagraphs->isNotEmpty())
                     <div class="rb-editorial-split rb-editorial-split--host rb-reveal">
                         <div class="rb-editorial-split__media">
-                            <img src="{{ asset('template/img/about/2.png') }}" alt="{{ $hostTitle }}">
+                            <img src="{{ asset('img/habiba.jpg') }}" alt="{{ $hostTitle }}">
                         </div>
                         <div class="rb-editorial-split__content rb-editorial-split__content--host">
                             <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
