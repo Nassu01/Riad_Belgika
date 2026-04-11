@@ -3166,3 +3166,1655 @@ body:not(.page-home) main {
 :root[data-theme='dark'] .rb-reservation__submit:focus {
     color: #090b10;
 }
+
+.rb-ui-home {
+    background:
+        radial-gradient(circle at top, rgba(15, 23, 42, 0.04), transparent 32%),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.rb-ui-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 28px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.rb-ui-badge--outline {
+    border-color: #d4dbe6;
+    background: #ffffff;
+    color: #334155;
+}
+
+.rb-ui-showcase {
+    position: relative;
+    margin-top: -76px;
+    padding: 0 20px 28px;
+    z-index: 4;
+}
+
+.rb-ui-showcase__container,
+.rb-ui-faq__container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.rb-ui-showcase__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    gap: 28px;
+    padding: 28px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 22px 70px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(18px);
+}
+
+.rb-ui-showcase__title {
+    margin: 16px 0 12px;
+    color: #0f172a;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.08;
+    font-weight: 600;
+}
+
+.rb-ui-showcase__text,
+.rb-ui-faq__intro {
+    margin: 0;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.rb-ui-alert {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid #dbe4ee;
+    border-radius: 18px;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.rb-ui-alert strong {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rb-ui-faq {
+    padding: 28px 20px 10px;
+}
+
+.rb-ui-faq__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.rb-ui-accordion {
+    display: grid;
+    gap: 14px;
+}
+
+.rb-ui-accordion__item {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
+}
+
+.rb-ui-accordion__trigger {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rb-ui-accordion__trigger::-webkit-details-marker {
+    display: none;
+}
+
+.rb-ui-accordion__chevron {
+    flex: 0 0 auto;
+    color: #64748b;
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+.rb-ui-accordion__item[open] .rb-ui-accordion__chevron {
+    transform: rotate(180deg);
+}
+
+.rb-ui-accordion__content {
+    padding: 0 22px 20px;
+}
+
+.rb-ui-accordion__content p {
+    margin: 0;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.page-home .rb-about-split,
+.page-home .rb-rooms-gallery,
+.page-home .rb-reservation,
+.page-home .rb-contact-section {
+    background: transparent;
+}
+
+.page-home .rb-about-split,
+.page-home .rb-exp-showcase,
+.page-home .rb-rooms-gallery,
+.page-home .rb-contact-section,
+.page-home .rb-reservation {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.page-home .rb-about-split__container,
+.page-home .rb-rooms-gallery__container,
+.page-home .rb-exp-showcase__container,
+.page-home .rb-contact-section__container,
+.page-home .rb-reservation__container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.page-home .rb-about-split__content,
+.page-home .rb-contact-card,
+.page-home .rb-exp-showcase__card,
+.page-home .rb-reservation__card {
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+}
+
+.page-home .rb-about-split__content {
+    padding: 32px;
+}
+
+.page-home .rb-about-split__eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0 12px;
+    min-height: 28px;
+    align-items: center;
+    border: 1px solid #dbe4ee;
+    border-radius: 999px;
+    background: #fff;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-home .rb-about-split__title,
+.page-home .rb-rooms-gallery__title,
+.page-home .rb-contact-section__title,
+.page-home .rb-reservation__title {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.page-home .rb-about-split__text p,
+.page-home .rb-contact-section__intro,
+.page-home .rb-reservation__intro,
+.page-home .rb-rooms-gallery__empty {
+    color: #475569;
+}
+
+.page-home .rb-rooms-gallery__grid,
+.page-home .rb-exp-showcase__grid,
+.page-home .rb-contact-section__grid {
+    gap: 22px;
+}
+
+.rb-room-gallery-card__overlay--panel {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(10px);
+}
+
+.page-home .rb-room-gallery-card__title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.page-home .rb-exp-showcase {
+    background: transparent;
+    padding-top: 54px;
+    padding-bottom: 54px;
+}
+
+.page-home .rb-exp-showcase__header {
+    margin-bottom: 34px;
+}
+
+.page-home .rb-exp-showcase__title,
+.page-home .rb-exp-showcase__card-title {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.page-home .rb-exp-showcase__line,
+.page-home .rb-contact-section__line,
+.page-home .rb-reservation__divider,
+.page-home .rb-rooms-gallery__divider {
+    background: linear-gradient(90deg, #0f172a, #94a3b8);
+}
+
+.page-home .rb-exp-showcase__intro,
+.page-home .rb-exp-showcase__text,
+.page-home .rb-contact-card__sub-text {
+    color: #64748b;
+}
+
+.page-home .rb-exp-showcase__card {
+    height: 100%;
+    padding: 28px 24px;
+    text-align: left;
+}
+
+.page-home .rb-exp-showcase__icon {
+    margin-left: 0;
+    margin-right: 0;
+    border-color: #dbe4ee;
+    color: #0f172a;
+    background: #f8fafc;
+}
+
+.rb-exp-showcase__badge {
+    margin-bottom: 14px;
+}
+
+.page-home .rb-contact-card {
+    height: 100%;
+    padding: 28px 24px;
+    text-align: left;
+}
+
+.page-home .rb-contact-card__icon-box {
+    margin-left: 0;
+    margin-right: 0;
+    border-color: #dbe4ee;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.page-home .rb-contact-card h3,
+.page-home .rb-contact-card__main-text,
+.page-home .rb-contact-card a,
+.page-home .rb-reservation__contact-link,
+.page-home .rb-reservation__field label {
+    color: #0f172a;
+}
+
+.page-home .rb-contact-section__map-wrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+}
+
+.page-home .rb-reservation__card {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.page-home .rb-reservation__field input,
+.page-home .rb-reservation__field textarea {
+    border-color: #dbe4ee;
+    background: #fff;
+    border-radius: 16px;
+}
+
+.page-home .rb-reservation__submit {
+    border-radius: 12px;
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #0f172a;
+    letter-spacing: 0.08em;
+}
+
+.page-home .rb-reservation__submit:hover,
+.page-home .rb-reservation__submit:focus {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #fff;
+}
+
+:root[data-theme='dark'] .rb-ui-home {
+    background:
+        radial-gradient(circle at top, rgba(212, 161, 78, 0.06), transparent 28%),
+        linear-gradient(180deg, #020617 0%, #0f172a 100%);
+}
+
+:root[data-theme='dark'] .rb-ui-showcase__card,
+:root[data-theme='dark'] .rb-ui-accordion__item,
+:root[data-theme='dark'] .page-home .rb-about-split__content,
+:root[data-theme='dark'] .page-home .rb-contact-card,
+:root[data-theme='dark'] .page-home .rb-exp-showcase__card,
+:root[data-theme='dark'] .page-home .rb-reservation__card,
+:root[data-theme='dark'] .page-home .rb-contact-section__map-wrap {
+    border-color: rgba(148, 163, 184, 0.18);
+    background: rgba(15, 23, 42, 0.78);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .rb-ui-badge--outline,
+:root[data-theme='dark'] .page-home .rb-about-split__eyebrow,
+:root[data-theme='dark'] .page-home .rb-exp-showcase__icon,
+:root[data-theme='dark'] .page-home .rb-contact-card__icon-box,
+:root[data-theme='dark'] .rb-ui-alert,
+:root[data-theme='dark'] .page-home .rb-reservation__field input,
+:root[data-theme='dark'] .page-home .rb-reservation__field textarea {
+    border-color: rgba(148, 163, 184, 0.2);
+    background: rgba(15, 23, 42, 0.92);
+    color: #cbd5e1;
+}
+
+:root[data-theme='dark'] .rb-ui-showcase__title,
+:root[data-theme='dark'] .rb-ui-alert strong,
+:root[data-theme='dark'] .rb-ui-accordion__trigger,
+:root[data-theme='dark'] .page-home .rb-about-split__title,
+:root[data-theme='dark'] .page-home .rb-rooms-gallery__title,
+:root[data-theme='dark'] .page-home .rb-exp-showcase__title,
+:root[data-theme='dark'] .page-home .rb-exp-showcase__card-title,
+:root[data-theme='dark'] .page-home .rb-contact-section__title,
+:root[data-theme='dark'] .page-home .rb-contact-card h3,
+:root[data-theme='dark'] .page-home .rb-contact-card__main-text,
+:root[data-theme='dark'] .page-home .rb-contact-card a,
+:root[data-theme='dark'] .page-home .rb-reservation__title,
+:root[data-theme='dark'] .page-home .rb-reservation__contact-link,
+:root[data-theme='dark'] .page-home .rb-reservation__field label {
+    color: #f8fafc;
+}
+
+:root[data-theme='dark'] .rb-ui-showcase__text,
+:root[data-theme='dark'] .rb-ui-faq__intro,
+:root[data-theme='dark'] .rb-ui-alert,
+:root[data-theme='dark'] .rb-ui-accordion__content p,
+:root[data-theme='dark'] .page-home .rb-about-split__text p,
+:root[data-theme='dark'] .page-home .rb-exp-showcase__intro,
+:root[data-theme='dark'] .page-home .rb-exp-showcase__text,
+:root[data-theme='dark'] .page-home .rb-contact-section__intro,
+:root[data-theme='dark'] .page-home .rb-contact-card__sub-text,
+:root[data-theme='dark'] .page-home .rb-reservation__intro {
+    color: #94a3b8;
+}
+
+@media (max-width: 991px) {
+    .rb-ui-showcase {
+        margin-top: -48px;
+    }
+
+    .rb-ui-showcase__card {
+        grid-template-columns: 1fr;
+    }
+
+    .page-home .rb-contact-section__grid,
+    .page-home .rb-exp-showcase__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .rb-ui-showcase,
+    .rb-ui-faq,
+    .page-home .rb-about-split,
+    .page-home .rb-exp-showcase,
+    .page-home .rb-rooms-gallery,
+    .page-home .rb-contact-section,
+    .page-home .rb-reservation {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .rb-ui-showcase__container,
+    .rb-ui-faq__container,
+    .page-home .rb-about-split__container,
+    .page-home .rb-rooms-gallery__container,
+    .page-home .rb-exp-showcase__container,
+    .page-home .rb-contact-section__container,
+    .page-home .rb-reservation__container {
+        width: 100%;
+    }
+
+    .rb-ui-showcase__card,
+    .page-home .rb-about-split__content,
+    .page-home .rb-exp-showcase__card,
+    .page-home .rb-contact-card,
+    .page-home .rb-reservation__card {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .rb-ui-accordion__trigger,
+    .rb-ui-accordion__content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .page-home .rb-contact-section__grid,
+    .page-home .rb-exp-showcase__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rb-header__nav-link {
+    min-height: 40px;
+    padding: 0 14px !important;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 14px !important;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.rb-header__nav-link i {
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.rb-header__nav-item--has-submenu:hover .rb-header__nav-link i {
+    transform: rotate(180deg);
+}
+
+.rb-header__nav a::after {
+    display: none;
+}
+
+.rb-header__nav a:hover,
+.rb-header__nav a.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.rb-header__nav .submenu {
+    left: 0;
+    top: calc(100% + 12px);
+    min-width: 220px;
+    padding: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    transform: translateX(0) translateY(8px);
+}
+
+.rb-header__nav li:hover > .submenu {
+    transform: translateX(0) translateY(0);
+}
+
+.rb-header__submenu-label {
+    padding: 8px 10px 6px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.rb-header__nav .submenu a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rb-header__nav .submenu a:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.rb-header__mobile-dialog {
+    border-left: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: -20px 0 40px rgba(15, 23, 42, 0.22);
+}
+
+.rb-header__mobile-link,
+.rb-header__mobile-parent {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.rb-header__mobile-submenu {
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 0;
+}
+
+.rb-header__mobile-submenu a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.rb-header__mobile-submenu a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.rb-reservation__contact-bar {
+    align-items: center;
+    padding: 4px 4px 22px;
+}
+
+.rb-reservation__contact-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 12px;
+    border: 1px solid #dbe4ee;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.rb-reservation__actions {
+    gap: 14px;
+}
+
+.rb-reservation__action {
+    min-height: 58px;
+    justify-content: flex-start;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+}
+
+.rb-reservation__action:hover {
+    color: #0f172a;
+    background: #f8fafc;
+    box-shadow: 0 18px 30px rgba(15, 23, 42, 0.1);
+}
+
+.rb-reservation__action--whatsapp,
+.rb-reservation__action--booking,
+.rb-reservation__action--airbnb {
+    background: #ffffff;
+}
+
+.rb-reservation__action-icon {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #dbe4ee;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.rb-reservation__separator::before,
+.rb-reservation__separator::after {
+    background: #e2e8f0;
+}
+
+.rb-reservation__separator span {
+    padding: 0 12px;
+    border: 1px solid #dbe4ee;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.rb-reservation__field {
+    gap: 8px;
+}
+
+.rb-reservation__field label {
+    margin-bottom: 0;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.rb-reservation__field input,
+.rb-reservation__field textarea {
+    border: 1px solid #dbe4ee;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 15px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.rb-reservation__field input::placeholder,
+.rb-reservation__field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.rb-reservation__field input:focus,
+.rb-reservation__field textarea:focus {
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+}
+
+.rb-reservation__alert {
+    border-radius: 12px;
+}
+
+.rb-reservation__submit {
+    min-height: 46px;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.rb-reservation__submit:hover,
+.rb-reservation__submit:focus {
+    background: #1e293b;
+    color: #ffffff;
+    border-color: #1e293b;
+}
+
+:root[data-theme='dark'] .rb-header__nav a:hover,
+:root[data-theme='dark'] .rb-header__nav a.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme='dark'] .rb-header__nav .submenu {
+    background: rgba(15, 23, 42, 0.96);
+    border-color: rgba(148, 163, 184, 0.16);
+}
+
+:root[data-theme='dark'] .rb-header__submenu-label,
+:root[data-theme='dark'] .rb-reservation__separator span,
+:root[data-theme='dark'] .rb-reservation__contact-label {
+    color: #94a3b8;
+}
+
+:root[data-theme='dark'] .rb-header__nav .submenu a,
+:root[data-theme='dark'] .rb-reservation__field label,
+:root[data-theme='dark'] .rb-reservation__action,
+:root[data-theme='dark'] .rb-reservation__contact-link {
+    color: #f8fafc;
+}
+
+:root[data-theme='dark'] .rb-header__nav .submenu a:hover,
+:root[data-theme='dark'] .rb-reservation__action:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='dark'] .rb-reservation__contact-label,
+:root[data-theme='dark'] .rb-reservation__action,
+:root[data-theme='dark'] .rb-reservation__action-icon,
+:root[data-theme='dark'] .rb-reservation__separator span,
+:root[data-theme='dark'] .rb-reservation__field input,
+:root[data-theme='dark'] .rb-reservation__field textarea {
+    border-color: rgba(148, 163, 184, 0.18);
+    background: rgba(15, 23, 42, 0.88);
+}
+
+:root[data-theme='dark'] .rb-reservation__field input,
+:root[data-theme='dark'] .rb-reservation__field textarea {
+    color: #f8fafc;
+}
+
+.page-home .rb-header--overlay {
+    background: transparent !important;
+}
+
+.page-home .rb-header {
+    padding: 32px 0 0;
+}
+
+.page-home .rb-header__shell {
+    width: min(1520px, calc(100% - 86px));
+    padding: 0;
+    gap: 24px;
+}
+
+.page-home .rb-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #d1a23f;
+    font-family: "Cormorant Garamond", var(--rb-font-display);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.rb-header__brand-text {
+    display: none;
+}
+
+.page-home .rb-header__logo {
+    display: inline-block;
+    width: auto;
+    height: 48px;
+    object-fit: contain;
+    filter: none;
+}
+
+.page-home .rb-header__brand-text {
+    display: inline-block;
+    color: #d1a23f;
+    font-family: "Cormorant Garamond", var(--rb-font-display);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.page-home .rb-header__logo-fallback {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: transparent;
+    color: #d1a23f;
+    font-family: "Cormorant Garamond", var(--rb-font-display);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+}
+
+.page-home .rb-header__meta {
+    gap: 18px;
+}
+
+.page-home .rb-theme-toggle,
+.page-home .rb-header__socials {
+    display: none;
+}
+
+.page-home .rb-header__nav-link {
+    min-height: auto;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: "Montserrat", var(--rb-font-body);
+    font-size: 13px !important;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-home .rb-header__nav > ul {
+    gap: 42px;
+}
+
+.page-home .rb-header__nav a:hover,
+.page-home .rb-header__nav a.active {
+    color: #ffffff;
+    border: 0;
+    background: transparent !important;
+}
+
+.page-home .rb-header__meta > .rb-header__locale {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.page-home .rb-header__meta > .rb-header__locale a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: rgba(255, 255, 255, 0.58);
+    font-family: "Montserrat", var(--rb-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+.page-home .rb-header__meta > .rb-header__locale {
+    gap: 14px;
+}
+
+.page-home .rb-header__locale-label {
+    display: inline-block;
+}
+
+.page-home .rb-header__meta > .rb-header__locale a.is-active,
+.page-home .rb-header__meta > .rb-header__locale a:hover {
+    color: #d1a23f;
+    background: transparent;
+    transform: none;
+}
+
+.page-home .rb-header__meta > .rb-header__locale .fi {
+    display: none;
+}
+
+.rb-editorial-home {
+    background: #f3eee6;
+}
+
+.page-home main {
+    margin-top: -110px;
+}
+
+.page-home .rb-hero {
+    position: relative;
+    min-height: calc(100svh + 65px);
+    margin-top: 0;
+    padding-top: 106px;
+    width: 100%;
+    background-position: center center;
+    background-size: cover;
+}
+
+.page-home .rb-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(20, 11, 6, 0.48) 0%, rgba(18, 11, 7, 0.42) 25%, rgba(13, 9, 7, 0.58) 100%),
+        radial-gradient(circle at center, rgba(24, 16, 12, 0.08), rgba(11, 7, 5, 0.32));
+    z-index: 1;
+}
+
+.page-home .rb-hero__overlay {
+    background: rgba(22, 14, 9, 0.28);
+    z-index: 2;
+}
+
+.page-home .rb-hero__content {
+    position: relative;
+    z-index: 3;
+    min-height: calc(100svh - 41px);
+    padding: 118px 24px 124px;
+}
+
+.page-home .rb-hero__center {
+    width: min(1140px, 100%);
+    max-width: 1140px;
+}
+
+.page-home .rb-hero__eyebrow {
+    margin-bottom: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #cf9e36;
+    font-family: "Montserrat", var(--rb-font-body);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.page-home .rb-hero__title {
+    margin: 0;
+    color: #fffdfa;
+    font-family: "Cormorant Garamond", var(--rb-font-display);
+    font-size: clamp(74px, 6.9vw, 88px);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 0.94;
+    text-transform: uppercase;
+    text-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.page-home .rb-hero__divider {
+    width: 82px;
+    height: 2px;
+    margin: 26px auto 36px;
+    background: #cf9e36;
+}
+
+.page-home .rb-hero__subtitle {
+    display: none;
+}
+
+.page-home .rb-hero__text {
+    max-width: 760px;
+    margin: 0 auto;
+    color: rgba(245, 236, 224, 0.82);
+    font-family: "Cormorant Garamond", var(--rb-font-display);
+    font-size: clamp(22px, 2vw, 25px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.52;
+}
+
+.page-home .rb-hero__actions {
+    margin-top: 48px;
+}
+
+.page-home .rb-hero__button {
+    min-width: 308px;
+    min-height: 52px;
+    padding: 0 34px;
+    border-radius: 0;
+    background: transparent;
+    color: #cf9e36;
+    font-family: "Montserrat", var(--rb-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.page-home .rb-hero__button--outline,
+.page-home .rb-hero__button {
+    border: 1px solid rgba(207, 158, 54, 0.92);
+}
+
+.page-home .rb-hero__button:hover {
+    background: rgba(207, 158, 54, 0.1);
+    color: #f5e1ae;
+    transform: none;
+}
+
+.page-home .rb-hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+
+.page-home .rb-hero__scroll-line {
+    width: 1px;
+    height: 64px;
+    background: rgba(207, 158, 54, 0.55);
+}
+
+.page-home .rb-hero__scroll-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #cf9e36;
+    box-shadow: 0 0 0 6px rgba(207, 158, 54, 0.1);
+}
+
+@media (max-width: 1200px) {
+    .page-home .rb-header__brand,
+    .page-home .rb-header__brand-text,
+    .page-home .rb-header__logo-fallback {
+        font-size: 19px;
+        letter-spacing: 0.14em;
+    }
+
+    .page-home .rb-header__nav > ul {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 991px) {
+    .page-home .rb-header__nav,
+    .page-home .rb-header__meta > .rb-header__locale {
+        display: none;
+    }
+
+    .page-home .rb-header__mobile-toggle {
+        display: inline-flex;
+    }
+
+    .page-home .rb-hero {
+        min-height: calc(100vh + 65px);
+        min-height: calc(100svh + 65px);
+    }
+
+    .page-home .rb-hero__content {
+        min-height: calc(100svh - 27px);
+        padding: 118px 20px 118px;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-home .rb-header {
+        padding: 18px 0;
+    }
+
+    .page-home .rb-header__shell {
+        width: calc(100% - 28px);
+    }
+
+    .page-home .rb-header__brand,
+    .page-home .rb-header__brand-text,
+    .page-home .rb-header__logo-fallback {
+        font-size: 17px;
+        letter-spacing: 0.12em;
+    }
+
+    .page-home .rb-header__logo {
+        height: 42px;
+    }
+
+    .page-home .rb-hero {
+        padding-top: 84px;
+    }
+
+    .page-home .rb-hero__content {
+        min-height: calc(100svh - 19px);
+        padding: 104px 16px 112px;
+    }
+
+    .page-home .rb-hero__eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.14em;
+    }
+
+    .page-home .rb-hero__title {
+        font-size: clamp(46px, 12vw, 64px);
+    }
+
+    .page-home .rb-hero__text {
+        font-size: 18px;
+        line-height: 1.55;
+    }
+
+    .page-home .rb-hero__button {
+        min-width: 260px;
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+.rb-editorial-section {
+    padding: 110px 24px;
+}
+
+.rb-editorial-section--cream {
+    background: #f3eee6;
+    color: #1d1a17;
+}
+
+.rb-editorial-section--dark {
+    background: #171412;
+    color: #f5efe5;
+}
+
+.rb-editorial-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.rb-editorial-shell--narrow {
+    max-width: 960px;
+}
+
+.rb-editorial-heading {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.rb-editorial-kicker {
+    margin: 0 0 14px;
+    color: #b89052;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.rb-editorial-title,
+.rb-editorial-subtitle {
+    margin: 0;
+    font-family: var(--rb-font-display);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.rb-editorial-title {
+    font-size: clamp(36px, 5vw, 58px);
+    color: #201a16;
+}
+
+.rb-editorial-title--light {
+    color: #f7f1e8;
+}
+
+.rb-editorial-subtitle {
+    font-size: clamp(28px, 4vw, 42px);
+    color: #201a16;
+}
+
+.rb-editorial-separator {
+    width: 54px;
+    height: 2px;
+    margin: 22px auto 0;
+    background: #b89052;
+}
+
+.rb-editorial-separator--left {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.rb-editorial-separator--short {
+    width: 32px;
+    margin-top: 16px;
+}
+
+.rb-editorial-copy {
+    margin: 24px 0 0;
+    color: rgba(32, 26, 22, 0.7);
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.rb-editorial-copy--wide {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rb-editorial-copy--light {
+    color: rgba(247, 241, 232, 0.68);
+}
+
+.rb-editorial-note {
+    margin: 16px 0 0;
+    color: rgba(184, 144, 82, 0.8);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+.rb-editorial-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 72px;
+}
+
+.rb-editorial-value {
+    text-align: center;
+}
+
+.rb-editorial-value__line {
+    width: 1px;
+    height: 32px;
+    margin: 0 auto 12px;
+    background: rgba(184, 144, 82, 0.4);
+}
+
+.rb-editorial-value p {
+    margin: 0;
+    color: rgba(32, 26, 22, 0.72);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.rb-editorial-banner {
+    overflow: hidden;
+    margin-bottom: 80px;
+}
+
+.rb-editorial-banner img {
+    width: 100%;
+    height: clamp(280px, 42vw, 520px);
+    object-fit: cover;
+    display: block;
+}
+
+.rb-editorial-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.rb-editorial-split__media {
+    overflow: hidden;
+}
+
+.rb-editorial-split__media img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.7s ease;
+}
+
+.rb-editorial-split:hover .rb-editorial-split__media img {
+    transform: scale(1.05);
+}
+
+.rb-editorial-room-grid,
+.rb-editorial-experience-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.rb-editorial-room-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rb-editorial-room-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+}
+
+.rb-editorial-room-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.rb-editorial-room-card:hover img {
+    transform: scale(1.08);
+}
+
+.rb-editorial-room-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 10, 9, 0.28);
+    transition: background-color 0.4s ease;
+}
+
+.rb-editorial-room-card:hover .rb-editorial-room-card__overlay {
+    background: rgba(11, 10, 9, 0.48);
+}
+
+.rb-editorial-room-card__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px;
+}
+
+.rb-editorial-room-card__body .rb-editorial-kicker {
+    margin-bottom: 14px;
+}
+
+.rb-editorial-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 24px;
+    border: 1px solid rgba(184, 144, 82, 0.75);
+    background: transparent;
+    color: #f7f1e8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+.rb-editorial-button:hover {
+    background: #b89052;
+    color: #16120f;
+    transform: translateY(-2px);
+}
+
+.rb-editorial-button--filled {
+    width: 100%;
+    min-height: 48px;
+    background: #b89052;
+    color: #16120f;
+}
+
+.rb-editorial-button--filled:hover {
+    background: #c69d5d;
+    color: #16120f;
+}
+
+.rb-editorial-experience-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rb-editorial-experience-card {
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.rb-editorial-experience-card__image {
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.rb-editorial-experience-card__image img {
+    width: 100%;
+    height: 224px;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.rb-editorial-experience-card:hover .rb-editorial-experience-card__image img {
+    transform: scale(1.1);
+}
+
+.rb-editorial-experience-card h3 {
+    margin: 0;
+    color: #201a16;
+    font-family: var(--rb-font-display);
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.rb-editorial-experience-card p {
+    margin: 16px 0 0;
+    color: rgba(32, 26, 22, 0.68);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.rb-editorial-masonry {
+    columns: 2;
+    column-gap: 16px;
+}
+
+.rb-editorial-masonry__item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.rb-editorial-masonry__item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+}
+
+.rb-editorial-masonry__item img.is-tall {
+    height: 420px;
+}
+
+.rb-editorial-masonry__item:hover img {
+    transform: scale(1.05);
+}
+
+.rb-editorial-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
+}
+
+.rb-editorial-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.rb-editorial-form__field label {
+    display: block;
+    margin-bottom: 10px;
+    color: rgba(32, 26, 22, 0.6);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.rb-editorial-form__field input,
+.rb-editorial-form__field textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgba(32, 26, 22, 0.18);
+    background: transparent;
+    padding: 14px 0;
+    color: #201a16;
+    font-size: 17px;
+    line-height: 1.6;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.rb-editorial-form__field input:focus,
+.rb-editorial-form__field textarea:focus {
+    border-color: #b89052;
+}
+
+.rb-editorial-form__field textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+.rb-editorial-contact__links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    min-height: 100%;
+}
+
+.rb-editorial-contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+}
+
+.rb-editorial-contact-link__icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #b89052;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #b89052;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.rb-editorial-contact-link:hover .rb-editorial-contact-link__icon {
+    background: #b89052;
+    color: #1d1a17;
+}
+
+.rb-editorial-contact-link small {
+    display: block;
+    margin-bottom: 4px;
+    color: #b89052;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.rb-editorial-contact-link strong {
+    color: #201a16;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.rb-editorial-empty {
+    margin: 0;
+    text-align: center;
+    color: rgba(247, 241, 232, 0.68);
+}
+
+.rb-floating-contact {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 45;
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #b89052;
+    color: #16120f;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.rb-floating-contact:hover {
+    color: #16120f;
+    transform: scale(1.08);
+}
+
+.footer,
+.footer .footer_top,
+.footer .copy-right_text {
+    background: #171412;
+}
+
+.footer .footer_top {
+    padding: 80px 0 36px;
+}
+
+.footer .footer_widget,
+.footer .footer_widget p,
+.footer .footer_widget a,
+.footer .copy_right {
+    color: rgba(247, 241, 232, 0.62);
+}
+
+.footer .footer_title {
+    color: #b89052;
+    font-family: var(--rb-font-display);
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.footer .footer_widget ul li {
+    margin-bottom: 10px;
+}
+
+.footer .footer_widget .newsletter_text {
+    max-width: 340px;
+    color: rgba(247, 241, 232, 0.5);
+    line-height: 1.8;
+}
+
+.footer .copy-right_text {
+    padding-bottom: 24px;
+}
+
+@media (max-width: 991px) {
+    .rb-editorial-section {
+        padding: 88px 20px;
+    }
+
+    .rb-editorial-split,
+    .rb-editorial-contact__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-editorial-room-grid,
+    .rb-editorial-experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rb-editorial-masonry {
+        columns: 2;
+    }
+}
+
+@media (max-width: 576px) {
+    .rb-editorial-section {
+        padding: 72px 14px;
+    }
+
+    .rb-editorial-values {
+        gap: 24px;
+        margin-bottom: 56px;
+    }
+
+    .rb-editorial-banner {
+        margin-bottom: 56px;
+    }
+
+    .rb-editorial-split {
+        gap: 34px;
+    }
+
+    .rb-editorial-split__media img {
+        height: 380px;
+    }
+
+    .rb-editorial-room-grid,
+    .rb-editorial-experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-editorial-masonry {
+        columns: 1;
+    }
+
+    .rb-editorial-contact-link strong {
+        font-size: 16px;
+    }
+
+    .rb-floating-contact {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+    }
+}

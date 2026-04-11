@@ -30,7 +30,7 @@
         @if($heading || $eyebrow)
             <div class="rb-rooms-gallery__heading rb-reveal">
                 @if($eyebrow)
-                    <span class="rb-rooms-gallery__eyebrow">{{ $eyebrow }}</span>
+                    <span class="rb-ui-badge">{{ $eyebrow }}</span>
                 @endif
 
                 @if($heading)
@@ -59,7 +59,8 @@
                             <div class="rb-room-gallery-card__media">
                                 <img src="{{ $image }}" alt="{{ $title }}" class="rb-room-gallery-card__image">
 
-                                <div class="rb-room-gallery-card__overlay">
+                                <div class="rb-room-gallery-card__overlay rb-room-gallery-card__overlay--panel">
+                                    <span class="rb-ui-badge rb-ui-badge--outline">{{ __('Stay') }}</span>
                                     <span class="rb-room-gallery-card__title">{{ $title }}</span>
                                 </div>
                             </div>

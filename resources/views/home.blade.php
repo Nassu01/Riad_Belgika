@@ -2,42 +2,139 @@
 
 @php
     $locale = app()->getLocale();
+    $t = function ($value) use ($locale) {
+        if (is_array($value)) {
+            return $value[$locale] ?? $value['fr'] ?? $value['en'] ?? reset($value);
+        }
+
+        return $value;
+    };
 
     $labels = match ($locale) {
         'en' => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Home',
             'description' => 'Discover rooms, experiences, and authentic hospitality at Riad Belgika.',
-            'rooms_eyebrow' => 'Our Rooms',
-            'rooms_heading' => 'Stay With Us',
+            'about_label' => 'About',
+            'about_title' => 'A discreet retreat between Marrakech and the Atlas horizon',
+            'about_values' => ['Calm', 'Light', 'Heritage'],
+            'about_host_title' => 'A house shaped by personal hospitality',
+            'rooms_label' => 'Rooms',
+            'rooms_title' => 'Rooms & Suites',
+            'rooms_text' => 'Each room is imagined as a quiet refuge, balancing natural textures, generous light, and understated luxury.',
+            'rooms_cta' => 'Inquire',
+            'rooms_config' => 'Intimate comfort, handcrafted details, and direct booking support.',
             'rooms_empty' => 'No rooms are available at the moment.',
-            'experiences_eyebrow' => 'Curated Moments',
-            'experiences_heading' => 'Experiences',
+            'experiences_label' => 'Experiences',
+            'experiences_title' => 'Curated Experiences',
             'experiences_empty' => 'No experiences are available right now.',
-            'experiences_intro' => 'Intimate experiences shaped by Marrakech, crafted with the same sense of calm, hospitality, and refinement as the riad itself.',
+            'gallery_label' => 'Gallery',
+            'gallery_title' => 'A visual journey through the riad',
+            'contact_label' => 'Contact',
+            'contact_title' => 'Plan your stay',
+            'contact_name' => 'Your name',
+            'contact_email' => 'Email',
+            'contact_dates' => 'Dates or phone',
+            'contact_message' => 'Message',
+            'contact_send' => 'Send inquiry',
+            'contact_whatsapp' => 'WhatsApp',
+            'contact_email_label' => 'Email',
+            'contact_success' => 'Your message was sent successfully.',
         ],
         'ar' => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | الرئيسية',
             'description' => 'اكتشف الغرف والتجارب وكرم الضيافة الأصيل في رياض بلجيكا.',
-            'rooms_eyebrow' => 'غرفنا',
-            'rooms_heading' => 'أقم معنا',
+            'about_label' => 'من نحن',
+            'about_title' => 'ملاذ هادئ بين مراكش وأفق الأطلس',
+            'about_values' => ['الهدوء', 'الضوء', 'الأصالة'],
+            'about_host_title' => 'بيت تصوغه الضيافة الشخصية',
+            'rooms_label' => 'الغرف',
+            'rooms_title' => 'الغرف والأجنحة',
+            'rooms_text' => 'كل غرفة صُممت كملاذ هادئ يوازن بين الخامات الطبيعية والضوء والرفاهية الهادئة.',
+            'rooms_cta' => 'استفسر',
+            'rooms_config' => 'راحة حميمة وتفاصيل مصنوعة بعناية ودعم مباشر للحجز.',
             'rooms_empty' => 'لا توجد غرف متاحة حالياً.',
-            'experiences_eyebrow' => 'لحظات مختارة',
-            'experiences_heading' => 'التجارب',
+            'experiences_label' => 'التجارب',
+            'experiences_title' => 'تجارب مختارة',
             'experiences_empty' => 'لا توجد تجارب متاحة حالياً.',
-            'experiences_intro' => 'تجارب حميمة تستلهم روح مراكش، بصيغت بالهدوء والضيافة والرقي نفسه الذي يميز الرياض.',
+            'gallery_label' => 'المعرض',
+            'gallery_title' => 'رحلة بصرية داخل الرياض',
+            'contact_label' => 'اتصل بنا',
+            'contact_title' => 'خطط لإقامتك',
+            'contact_name' => 'الاسم',
+            'contact_email' => 'البريد الإلكتروني',
+            'contact_dates' => 'التواريخ أو الهاتف',
+            'contact_message' => 'الرسالة',
+            'contact_send' => 'إرسال الطلب',
+            'contact_whatsapp' => 'واتساب',
+            'contact_email_label' => 'البريد الإلكتروني',
+            'contact_success' => 'تم إرسال رسالتك بنجاح.',
         ],
         default => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Accueil',
             'description' => 'Découvrez les chambres, les expériences et l’hospitalité authentique du Riad Belgika.',
-            'rooms_eyebrow' => 'Nos chambres',
-            'rooms_heading' => 'Séjournez chez nous',
+            'about_label' => 'À propos',
+            'about_title' => 'Une retraite discrète entre Marrakech et l’horizon de l’Atlas',
+            'about_values' => ['Calme', 'Lumière', 'Héritage'],
+            'about_host_title' => 'Une maison portée par une hospitalité personnelle',
+            'rooms_label' => 'Chambres',
+            'rooms_title' => 'Chambres & Suites',
+            'rooms_text' => 'Chaque chambre est pensée comme un refuge paisible, entre matières naturelles, lumière généreuse et luxe discret.',
+            'rooms_cta' => 'Demander',
+            'rooms_config' => 'Confort intimiste, détails artisanaux et accompagnement direct à la réservation.',
             'rooms_empty' => 'Aucune chambre n’est disponible pour le moment.',
-            'experiences_eyebrow' => 'Moments choisis',
-            'experiences_heading' => 'Expériences',
+            'experiences_label' => 'Expériences',
+            'experiences_title' => 'Expériences choisies',
             'experiences_empty' => 'Aucune expérience n’est disponible pour le moment.',
-            'experiences_intro' => 'Des expériences intimes inspirées par Marrakech, pensées avec le même sens du calme, de l’hospitalité et du raffinement que le riad lui-même.',
+            'gallery_label' => 'Galerie',
+            'gallery_title' => 'Un voyage visuel à travers le riad',
+            'contact_label' => 'Contact',
+            'contact_title' => 'Préparez votre séjour',
+            'contact_name' => 'Votre nom',
+            'contact_email' => 'Email',
+            'contact_dates' => 'Dates ou téléphone',
+            'contact_message' => 'Message',
+            'contact_send' => 'Envoyer la demande',
+            'contact_whatsapp' => 'WhatsApp',
+            'contact_email_label' => 'Email',
+            'contact_success' => 'Votre message a été envoyé avec succès.',
         ],
     };
+
+    $storyTitle = $storyPage ? trim((string) ($t($storyPage->title) ?? '')) : $labels['about_title'];
+    $storyBody = $storyPage ? trim((string) ($t($storyPage->content) ?? '')) : '';
+    $storyParagraphs = collect(preg_split('/\r\n|\r|\n/', $storyBody))->map(fn ($p) => trim((string) $p))->filter()->values();
+    if ($storyParagraphs->isEmpty() && $storyBody !== '') {
+        $storyParagraphs = collect([$storyBody]);
+    }
+    $storyIntro = $storyParagraphs->first() ?: $labels['description'];
+
+    $hostTitle = $hostStoryPage ? trim((string) ($t($hostStoryPage->title) ?? '')) : $labels['about_host_title'];
+    $hostBody = $hostStoryPage ? trim((string) ($t($hostStoryPage->content) ?? '')) : '';
+    $hostParagraphs = collect(preg_split('/\r\n|\r|\n/', $hostBody))->map(fn ($p) => trim((string) $p))->filter()->values();
+    if ($hostParagraphs->isEmpty() && $hostBody !== '') {
+        $hostParagraphs = collect([$hostBody]);
+    }
+
+    $experienceImages = [
+        asset('template/img/video/video.png'),
+        asset('template/img/about/about_1.png'),
+        asset('template/img/about/2.png'),
+        asset('template/img/banner/about_banner.png'),
+    ];
+
+    $galleryImages = [
+        ['src' => !empty($settings?->hero_image) ? asset($settings->hero_image) : asset('template/img/banner/banner2.png'), 'alt' => 'Hero', 'tall' => true],
+        ['src' => asset('template/img/offers/1.png'), 'alt' => 'Room'],
+        ['src' => asset('template/img/video/video.png'), 'alt' => 'Experience'],
+        ['src' => asset('template/img/about/about_1.png'), 'alt' => 'Atlas', 'tall' => true],
+        ['src' => asset('template/img/offers/2.png'), 'alt' => 'Pool'],
+        ['src' => asset('template/img/offers/3.png'), 'alt' => 'Suite'],
+        ['src' => asset('template/img/about/2.png'), 'alt' => 'Host'],
+        ['src' => asset('template/img/banner/about_banner.png'), 'alt' => 'Terrace'],
+    ];
+
+    $phone = $settings?->contact_phone ?: '+212 675 932 779';
+    $email = $settings?->contact_email ?: 'Ourikabelgika@gmail.com';
 @endphp
 
 @section('title', $labels['title'])
@@ -45,40 +142,203 @@
 @section('body_class', 'page-home')
 
 @section('content')
-    <x-hero :settings="$settings" />
+    <div class="rb-editorial-home">
+        <x-hero :settings="$settings" />
 
-    @if($storyPage)
-        <div id="about">
-            @include('partials.about-story-section', [
-                'page' => $storyPage,
-                'image' => asset('template/img/about/about_1.png'),
-                'variant' => 'riad',
-            ])
-        </div>
-    @endif
+        <section id="about" class="rb-editorial-section rb-editorial-section--cream rb-editorial-about">
+            <div class="rb-editorial-shell">
+                <div class="rb-editorial-heading rb-reveal">
+                    <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
+                    <h2 class="rb-editorial-title">{{ $storyTitle ?: $labels['about_title'] }}</h2>
+                    <div class="rb-editorial-separator"></div>
+                    <p class="rb-editorial-copy rb-editorial-copy--wide">{{ $storyIntro }}</p>
+                </div>
 
-    @if($hostStoryPage)
-        @include('partials.about-story-section', [
-            'page' => $hostStoryPage,
-            'image' => asset('template/img/about/2.png'),
-            'variant' => 'host',
-        ])
-    @endif
+                <div class="rb-editorial-values rb-reveal">
+                    @foreach($labels['about_values'] as $value)
+                        <div class="rb-editorial-value">
+                            <div class="rb-editorial-value__line"></div>
+                            <p>{{ $value }}</p>
+                        </div>
+                    @endforeach
+                </div>
 
-    <x-rooms-showcase
-        :rooms="$rooms"
-        :heading="$labels['rooms_heading']"
-        :eyebrow="$labels['rooms_eyebrow']"
-        :empty="$labels['rooms_empty']"
-    />
+                <div class="rb-editorial-banner rb-reveal">
+                    <img src="{{ asset('template/img/about/about_1.png') }}" alt="{{ $storyTitle ?: $labels['about_title'] }}">
+                </div>
 
-    <x-experiences-showcase
-        :experiences="$experiences"
-        :heading="$labels['experiences_heading']"
-        :eyebrow="$labels['experiences_eyebrow']"
-        :empty="$labels['experiences_empty']"
-        :intro="$labels['experiences_intro']"
-    />
-    <x-reservation-section :settings="$settings" embedded />
-    <x-contact-section :settings="$settings" section-id="contact" />
+                @if($hostStoryPage || $hostParagraphs->isNotEmpty())
+                    <div class="rb-editorial-split rb-reveal">
+                        <div class="rb-editorial-split__media">
+                            <img src="{{ asset('template/img/about/2.png') }}" alt="{{ $hostTitle }}">
+                        </div>
+                        <div class="rb-editorial-split__content">
+                            <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
+                            <h3 class="rb-editorial-subtitle">{{ $hostTitle ?: $labels['about_host_title'] }}</h3>
+                            <div class="rb-editorial-separator rb-editorial-separator--left"></div>
+                            @foreach($hostParagraphs->take(2) as $paragraph)
+                                <p class="rb-editorial-copy">{{ $paragraph }}</p>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </section>
+
+        <section id="rooms" class="rb-editorial-section rb-editorial-section--dark rb-editorial-rooms">
+            <div class="rb-editorial-shell">
+                <div class="rb-editorial-heading rb-reveal">
+                    <p class="rb-editorial-kicker">{{ $labels['rooms_label'] }}</p>
+                    <h2 class="rb-editorial-title rb-editorial-title--light">{{ $labels['rooms_title'] }}</h2>
+                    <div class="rb-editorial-separator"></div>
+                    <p class="rb-editorial-copy rb-editorial-copy--wide rb-editorial-copy--light">{{ $labels['rooms_text'] }}</p>
+                    <p class="rb-editorial-note">{{ $labels['rooms_config'] }}</p>
+                </div>
+
+                @if(collect($rooms)->isEmpty())
+                    <p class="rb-editorial-empty">{{ $labels['rooms_empty'] }}</p>
+                @else
+                    <div class="rb-editorial-room-grid">
+                        @foreach(collect($rooms)->take(4) as $room)
+                            @php
+                                $roomTitle = trim((string) ($t($room->title) ?? 'Room'));
+                                $roomImage = !empty($room->featured_image) ? asset($room->featured_image) : asset('template/img/offers/' . (($loop->iteration % 3) + 1) . '.png');
+                            @endphp
+                            <article class="rb-editorial-room-card rb-reveal">
+                                <img src="{{ $roomImage }}" alt="{{ $roomTitle }}">
+                                <div class="rb-editorial-room-card__overlay"></div>
+                                <div class="rb-editorial-room-card__body">
+                                    <p class="rb-editorial-kicker">{{ $roomTitle }}</p>
+                                    <a href="{{ route('rooms.show', $room->slug) }}" class="rb-editorial-button">
+                                        {{ $labels['rooms_cta'] }}
+                                    </a>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+
+        <section id="experiences" class="rb-editorial-section rb-editorial-section--cream rb-editorial-experiences">
+            <div class="rb-editorial-shell">
+                <div class="rb-editorial-heading rb-reveal">
+                    <p class="rb-editorial-kicker">{{ $labels['experiences_label'] }}</p>
+                    <h2 class="rb-editorial-title">{{ $labels['experiences_title'] }}</h2>
+                    <div class="rb-editorial-separator"></div>
+                </div>
+
+                @if(collect($experiences)->isEmpty())
+                    <p class="rb-editorial-empty">{{ $labels['experiences_empty'] }}</p>
+                @else
+                    <div class="rb-editorial-experience-grid">
+                        @foreach(collect($experiences)->take(6) as $experience)
+                            @php
+                                $experienceTitle = trim((string) ($t($experience->title) ?? 'Experience'));
+                                $experienceDesc = trim((string) ($t($experience->short_description) ?? $t($experience->description) ?? ''));
+                                $experienceImage = $experienceImages[$loop->index % count($experienceImages)];
+                            @endphp
+                            <article class="rb-editorial-experience-card rb-reveal">
+                                <div class="rb-editorial-experience-card__image">
+                                    <img src="{{ $experienceImage }}" alt="{{ $experienceTitle }}">
+                                </div>
+                                <h3>{{ $experienceTitle }}</h3>
+                                <div class="rb-editorial-separator rb-editorial-separator--left rb-editorial-separator--short"></div>
+                                <p>{{ \Illuminate\Support\Str::limit($experienceDesc, 110) }}</p>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+
+        <section id="gallery" class="rb-editorial-section rb-editorial-section--dark rb-editorial-gallery">
+            <div class="rb-editorial-shell">
+                <div class="rb-editorial-heading rb-reveal">
+                    <p class="rb-editorial-kicker">{{ $labels['gallery_label'] }}</p>
+                    <h2 class="rb-editorial-title rb-editorial-title--light">{{ $labels['gallery_title'] }}</h2>
+                    <div class="rb-editorial-separator"></div>
+                </div>
+
+                <div class="rb-editorial-masonry">
+                    @foreach($galleryImages as $image)
+                        <div class="rb-editorial-masonry__item rb-reveal">
+                            <img
+                                src="{{ $image['src'] }}"
+                                alt="{{ $image['alt'] }}"
+                                class="{{ !empty($image['tall']) ? 'is-tall' : '' }}"
+                            >
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="rb-editorial-section rb-editorial-section--cream rb-editorial-contact">
+            <div class="rb-editorial-shell rb-editorial-shell--narrow">
+                <div class="rb-editorial-heading rb-reveal">
+                    <p class="rb-editorial-kicker">{{ $labels['contact_label'] }}</p>
+                    <h2 class="rb-editorial-title">{{ $labels['contact_title'] }}</h2>
+                    <div class="rb-editorial-separator"></div>
+                </div>
+
+                <div class="rb-editorial-contact__grid rb-reveal">
+                    <form action="{{ route('contact.store') }}" method="POST" class="rb-editorial-form">
+                        @csrf
+                        <input type="hidden" name="subject" value="{{ $labels['contact_title'] }}">
+
+                        <div class="rb-editorial-form__field">
+                            <label for="home_name">{{ $labels['contact_name'] }}</label>
+                            <input id="home_name" name="name" type="text" value="{{ old('name') }}" required>
+                        </div>
+
+                        <div class="rb-editorial-form__field">
+                            <label for="home_email">{{ $labels['contact_email'] }}</label>
+                            <input id="home_email" name="email" type="email" value="{{ old('email') }}" required>
+                        </div>
+
+                        <div class="rb-editorial-form__field">
+                            <label for="home_phone">{{ $labels['contact_dates'] }}</label>
+                            <input id="home_phone" name="phone" type="text" value="{{ old('phone') }}">
+                        </div>
+
+                        <div class="rb-editorial-form__field">
+                            <label for="home_message">{{ $labels['contact_message'] }}</label>
+                            <textarea id="home_message" name="message" rows="4">{{ old('message') }}</textarea>
+                        </div>
+
+                        <button type="submit" class="rb-editorial-button rb-editorial-button--filled">
+                            {{ session('success') ? '✓' : $labels['contact_send'] }}
+                        </button>
+                    </form>
+
+                    <div class="rb-editorial-contact__links">
+                        <a href="{{ route('reservation.whatsapp') }}" class="rb-editorial-contact-link">
+                            <span class="rb-editorial-contact-link__icon">
+                                <i class="fa fa-whatsapp"></i>
+                            </span>
+                            <span>
+                                <small>{{ $labels['contact_whatsapp'] }}</small>
+                                <strong>{{ $phone }}</strong>
+                            </span>
+                        </a>
+
+                        <a href="mailto:{{ $email }}" class="rb-editorial-contact-link">
+                            <span class="rb-editorial-contact-link__icon">
+                                <i class="fa fa-envelope-o"></i>
+                            </span>
+                            <span>
+                                <small>{{ $labels['contact_email_label'] }}</small>
+                                <strong>{{ $email }}</strong>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <a href="{{ route('reservation.whatsapp') }}" class="rb-floating-contact" aria-label="WhatsApp">
+            <i class="fa fa-whatsapp"></i>
+        </a>
+    </div>
 @endsection

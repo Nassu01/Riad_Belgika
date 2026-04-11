@@ -24,7 +24,7 @@
     <div class="rb-exp-showcase__container">
         <div class="rb-exp-showcase__header rb-reveal">
             @if($eyebrow)
-                <span class="rb-exp-showcase__subtitle">{{ $eyebrow }}</span>
+                <span class="rb-ui-badge">{{ $eyebrow }}</span>
             @endif
 
             @if($heading)
@@ -85,6 +85,7 @@
                             @endif
                         </div>
 
+                        <span class="rb-ui-badge rb-ui-badge--outline rb-exp-showcase__badge">{{ __('Experience') }}</span>
                         <h3 class="rb-exp-showcase__card-title">{{ $title }}</h3>
 
                         @if($summary !== '')

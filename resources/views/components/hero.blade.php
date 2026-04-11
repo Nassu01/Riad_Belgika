@@ -7,30 +7,20 @@
         : ($settings?->site_tagline ?? null);
 
     $heroTitle = strtoupper($siteName);
-    $heroSubtitle = match ($locale) {
-        'en' => 'Where Heritage Meets Tranquility',
-        'ar' => 'حيث يلتقي التراث بالسكينة',
-        default => 'Là où l’héritage rencontre la tranquillité',
-    };
     $heroText = $tagline ?: match ($locale) {
-        'en' => 'An exclusive sanctuary near Marrakech shaped by calm, light, and refined Moroccan hospitality.',
-        'ar' => 'ملاذ حصري قرب مراكش، تصوغه السكينة والضوء وكرم الضيافة المغربية الراقية.',
-        default => 'Un sanctuaire exclusif près de Marrakech, façonné par le calme, la lumière et l’hospitalité marocaine raffinée.',
+        'en' => 'Welcome to RIAD BELGIKA — where time slows, luxury whispers, and serenity envelopes you in the heart of the Atlas Mountains.',
+        'ar' => 'مرحبا بكم في رياض بلجيكا، حيث يبطؤ الزمن وتهمس الفخامة وتغلفكم السكينة في قلب جبال الأطلس.',
+        default => 'Bienvenue à RIAD BELGIKA — où le temps ralentit, le luxe murmure et la sérénité vous enveloppe au coeur des montagnes de l’Atlas.',
     };
-    $reserveLabel = match ($locale) {
-        'en' => 'Reserve Your Stay',
-        'ar' => 'احجز إقامتك',
-        default => 'Réservez votre séjour',
-    };
-    $exploreLabel = match ($locale) {
-        'en' => 'Discover the Rooms',
-        'ar' => 'اكتشف الغرف',
-        default => 'Découvrir les chambres',
+    $discoverLabel = match ($locale) {
+        'en' => 'DISCOVER THE RIAD',
+        'ar' => 'اكتشف الرياض',
+        default => 'DÉCOUVRIR LE RIAD',
     };
     $eyebrow = match ($locale) {
-        'en' => 'Luxury Stay in Marrakech',
-        'ar' => 'إقامة فاخرة في مراكش',
-        default => 'Séjour d’exception à Marrakech',
+        'en' => 'OURIKA VALLEY · 20 MINUTES FROM MARRAKECH',
+        'ar' => 'وادي أوريكا · 20 دقيقة من مراكش',
+        default => 'VALLÉE DE L’OURIKA · 20 MINUTES DE MARRAKECH',
     };
     $backgroundImage = !empty($settings?->hero_image)
         ? asset($settings->hero_image)
@@ -52,22 +42,20 @@
 
             <div class="rb-hero__divider"></div>
 
-            <h2 class="rb-hero__subtitle">{{ $heroSubtitle }}</h2>
-
             <p class="rb-hero__text">
                 {{ $heroText }}
             </p>
 
             <div class="rb-hero__actions">
-                <a href="{{ route('reservation.index') }}" class="rb-hero__button">
-                    {{ $reserveLabel }}
-                </a>
-
-                <a href="{{ route('rooms.index') }}" class="rb-hero__button rb-hero__button--ghost">
-                    {{ $exploreLabel }}
+                <a href="#about" class="rb-hero__button rb-hero__button--outline">
+                    {{ $discoverLabel }}
                 </a>
             </div>
         </div>
+    </div>
 
+    <div class="rb-hero__scroll" aria-hidden="true">
+        <div class="rb-hero__scroll-line"></div>
+        <div class="rb-hero__scroll-dot"></div>
     </div>
 </section>
