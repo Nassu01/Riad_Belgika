@@ -224,7 +224,7 @@
 
         <section id="about" class="rb-editorial-section rb-editorial-section--cream rb-editorial-about">
             <div class="rb-editorial-shell">
-                <div class="rb-editorial-heading rb-editorial-heading--story rb-reveal">
+                <div id="about-us" class="rb-editorial-heading rb-editorial-heading--story rb-reveal">
                     <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
                     <h2 class="rb-editorial-title">{{ $storyTitle ?: $labels['about_title'] }}</h2>
                     <div class="rb-editorial-separator"></div>
@@ -245,7 +245,7 @@
                 </div>
 
                 @if($hostStoryPage || $hostParagraphs->isNotEmpty())
-                    <div class="rb-editorial-split rb-editorial-split--host rb-reveal">
+                    <div id="about-host" class="rb-editorial-split rb-editorial-split--host rb-reveal">
                         <div class="rb-editorial-split__media">
                             <img src="{{ asset('img/habiba.jpg') }}" alt="{{ $hostTitle }}">
                         </div>

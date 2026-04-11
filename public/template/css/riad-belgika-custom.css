@@ -1,9 +1,9 @@
 :root {
     color-scheme: light;
     --rb-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    --rb-font-body: 'Raleway', sans-serif;
-    --rb-font-ui: 'Raleway', 'Segoe UI', Tahoma, Arial, sans-serif;
-    --rb-font-arabic: 'Noto Naskh Arabic', 'Amiri', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --rb-font-body: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --rb-font-ui: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --rb-font-arabic: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
     --rb-page-bg: #ffffff;
     --rb-page-text: #1f1912;
     --rb-page-muted: #5f564b;
@@ -16,10 +16,14 @@
     --rb-header-scrolled-theme: rgba(6, 12, 22, 0.88);
     --rb-header-link-theme: #ffffff;
     --rb-header-link-hover-theme: #f5e0b4;
-    --rb-title-display: clamp(44px, 6vw, 84px);
-    --rb-title-section: clamp(34px, 4vw, 52px);
-    --rb-title-card: clamp(24px, 2.2vw, 30px);
-    --rb-title-subsection: clamp(22px, 2vw, 32px);
+    --rb-text-body: clamp(16px, 1rem, 18px);
+    --rb-text-small: 14px;
+    --rb-text-button: 12px;
+    --rb-text-nav: 12px;
+    --rb-title-display: clamp(36px, 5vw, 60px);
+    --rb-title-section: clamp(30px, 4vw, 36px);
+    --rb-title-card: clamp(24px, 3vw, 30px);
+    --rb-title-subsection: clamp(24px, 3vw, 30px);
 }
 
 :root[data-theme='dark'] {
@@ -45,6 +49,9 @@ body {
     background: var(--rb-page-bg);
     color: var(--rb-page-text);
     font-family: var(--rb-font-body);
+    font-size: var(--rb-text-body);
+    font-weight: 300;
+    line-height: 1.75;
     transition: background-color 0.35s ease, color 0.35s ease;
 }
 
@@ -88,6 +95,8 @@ h6,
 .section_title h3,
 .Query_text h3 {
     font-family: var(--rb-font-display);
+    font-weight: 300;
+    letter-spacing: 0;
 }
 
 .rb-header__nav a,
@@ -126,6 +135,40 @@ html[dir='rtl'] .rb-header__locale,
 html[dir='rtl'] .rb-header__locale a {
     font-family: var(--rb-font-arabic);
     letter-spacing: normal;
+}
+
+html[dir='rtl'] body,
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] p,
+html[dir='rtl'] span,
+html[dir='rtl'] a,
+html[dir='rtl'] button,
+html[dir='rtl'] input,
+html[dir='rtl'] textarea {
+    font-family: var(--rb-font-arabic);
+}
+
+h1 {
+    font-size: var(--rb-title-display);
+}
+
+h2 {
+    font-size: var(--rb-title-section);
+}
+
+h3 {
+    font-size: var(--rb-title-card);
+}
+
+p,
+li,
+input,
+textarea {
+    font-size: var(--rb-text-body);
+    font-weight: 300;
 }
 
 html {
@@ -388,7 +431,7 @@ body:not(.page-home) main {
 .rb-header__shell {
     width: min(1240px, calc(100% - 32px));
     margin: 0 auto;
-    padding: 0 18px;
+    padding: 0 18px 0 34px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -401,11 +444,12 @@ body:not(.page-home) main {
     align-items: center;
     justify-content: center;
     text-decoration: none;
+    padding-left: 10px;
 }
 
 .rb-header__logo {
-    width: 58px;
-    height: 58px;
+    width: 78px;
+    height: 78px;
     object-fit: contain;
     filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.26));
 }
@@ -536,6 +580,7 @@ body:not(.page-home) main {
     display: flex;
     align-items: center;
     gap: 14px;
+    padding-right: 16px;
 }
 
 .rb-header__socials {
@@ -3642,6 +3687,113 @@ body:not(.page-home) main {
 }
 
 .rb-header__nav-link {
+    font-family: var(--rb-font-ui);
+    font-size: var(--rb-text-nav);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.rb-header__locale,
+.rb-header__locale a,
+.rb-header__mobile-link,
+.rb-header__mobile-parent {
+    font-family: var(--rb-font-ui);
+    font-size: var(--rb-text-nav);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.rb-hero__title {
+    font-size: var(--rb-title-display);
+    font-weight: 300;
+    line-height: 1.08;
+}
+
+.rb-hero__text {
+    font-family: var(--rb-font-display);
+    font-size: clamp(14px, 1vw, 16px);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.rb-hero__eyebrow,
+.rb-editorial-kicker,
+.rb-editorial-note,
+.rb-editorial-form__field label,
+.rb-editorial-contact-link small {
+    font-family: var(--rb-font-ui);
+    font-size: var(--rb-text-small);
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.rb-hero__button,
+.rb-editorial-button,
+.rb-reservation__submit,
+.rb-reservation__action {
+    font-family: var(--rb-font-ui);
+    font-size: var(--rb-text-button);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.rb-editorial-title,
+.rb-editorial-subtitle,
+.rb-reservation__title,
+.rb-about-split__title,
+.rb-story-block__title,
+.rb-contact-section__title {
+    font-weight: 300;
+}
+
+.footer .footer_title {
+    font-weight: 300;
+}
+
+.footer .footer_widget .newsletter_text,
+.footer .footer_widget,
+.footer .footer_widget p,
+.footer .footer_widget a,
+.footer .copy_right {
+    font-family: var(--rb-font-ui);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.rb-editorial-form__field input,
+.rb-editorial-form__field textarea {
+    font-size: 16px;
+}
+
+.rb-editorial-experience-card h3,
+.rb-room-card__title,
+.rb-exp-card__title,
+.rb-contact-card h3 {
+    font-weight: 300;
+}
+
+html[dir='rtl'] .rb-header__nav-link,
+html[dir='rtl'] .rb-header__locale,
+html[dir='rtl'] .rb-header__locale a,
+html[dir='rtl'] .rb-header__mobile-link,
+html[dir='rtl'] .rb-header__mobile-parent,
+html[dir='rtl'] .rb-hero__eyebrow,
+html[dir='rtl'] .rb-editorial-kicker,
+html[dir='rtl'] .rb-editorial-note,
+html[dir='rtl'] .rb-editorial-form__field label,
+html[dir='rtl'] .rb-editorial-contact-link small,
+html[dir='rtl'] .rb-hero__button,
+html[dir='rtl'] .rb-editorial-button {
+    letter-spacing: normal;
+}
+
+.rb-header__nav-link {
     min-height: 40px;
     padding: 0 14px !important;
     border: 1px solid transparent;
@@ -3952,7 +4104,7 @@ body:not(.page-home) main {
 .page-home .rb-header__logo {
     display: inline-block;
     width: auto;
-    height: 48px;
+    height: 64px;
     object-fit: contain;
     filter: none;
 }
@@ -4247,6 +4399,8 @@ body:not(.page-home) main {
 
     .page-home .rb-header__shell {
         width: calc(100% - 28px);
+        padding-left: 16px;
+        padding-right: 12px;
     }
 
     .page-home .rb-header__brand,
