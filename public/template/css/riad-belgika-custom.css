@@ -4769,14 +4769,18 @@ body:not(.page-home) main {
 
 .rb-editorial-masonry__item img {
     width: 100%;
-    height: 200px;
+    height: 190px;
     object-fit: cover;
     display: block;
     transition: transform 0.7s ease;
 }
 
 .rb-editorial-masonry__item img.is-tall {
-    height: 360px;
+    height: 340px;
+}
+
+.rb-editorial-masonry__item img.is-g21 {
+    height: 300px;
 }
 
 .rb-editorial-masonry__item:hover img {
@@ -4960,6 +4964,25 @@ body:not(.page-home) main {
     display: block;
 }
 
+.rb-footer__brand {
+    text-align: center;
+}
+
+.rb-footer__brand .rb-footer__logo {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rb-footer__brand .footer_title,
+.rb-footer__brand .newsletter_text {
+    text-align: center;
+}
+
+.rb-footer__brand .newsletter_text {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .footer .footer_widget ul li {
     margin-bottom: 10px;
 }
@@ -5020,11 +5043,15 @@ body:not(.page-home) main {
     }
 
     .rb-editorial-masonry__item img {
-        height: 180px;
+        height: 170px;
     }
 
     .rb-editorial-masonry__item img.is-tall {
-        height: 280px;
+        height: 260px;
+    }
+
+    .rb-editorial-masonry__item img.is-g21 {
+        height: 220px;
     }
 }
 
@@ -5125,7 +5152,11 @@ body:not(.page-home) main {
 
     .rb-editorial-masonry__item img,
     .rb-editorial-masonry__item img.is-tall {
-        height: 190px;
+        height: 180px;
+    }
+
+    .rb-editorial-masonry__item img.is-g21 {
+        height: 180px;
     }
 
     .rb-editorial-contact-link strong {

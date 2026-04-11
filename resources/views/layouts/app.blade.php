@@ -3,7 +3,11 @@
     $pageTitle = trim($__env->yieldContent('title', $settings?->site_name ?? 'Riad Belgika'));
     $metaDescription = trim($__env->yieldContent('meta_description', 'Riad Belgika'));
     $bodyClass = trim($__env->yieldContent('body_class', ''));
-    $resolveAssetUrl = function (?string $path): ?string {
+    $resolveAssetUrl = function (?string $path, ?string $fallback = null): ?string {
+        if (blank($path)) {
+            $path = $fallback;
+        }
+
         if (blank($path)) {
             return null;
         }
@@ -13,9 +17,28 @@
         }
 
         $normalizedPath = ltrim($path, '/');
+        $candidatePaths = [$normalizedPath];
 
-        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($normalizedPath)) {
-            return \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPath);
+        if (pathinfo($normalizedPath, PATHINFO_EXTENSION) === '') {
+            foreach (['.png', '.jpg', '.jpeg', '.webp', '.svg'] as $extension) {
+                $candidatePaths[] = $normalizedPath . $extension;
+            }
+        }
+
+        foreach ($candidatePaths as $candidatePath) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($candidatePath)) {
+                return \Illuminate\Support\Facades\Storage::disk('public')->url($candidatePath);
+            }
+
+            if (file_exists(public_path($candidatePath))) {
+                return asset($candidatePath);
+            }
+        }
+
+        $fallbackPath = ltrim((string) $fallback, '/');
+
+        if ($fallbackPath !== '' && $normalizedPath !== $fallbackPath && file_exists(public_path($fallbackPath))) {
+            return asset($fallbackPath);
         }
 
         return asset($normalizedPath);
@@ -52,7 +75,7 @@
     <link
         rel="shortcut icon"
         type="image/x-icon"
-        href="{{ $resolveAssetUrl($settings?->favicon) ?? asset('template/img/favicon.png') }}"
+        href="{{ asset('img/Logo.png') }}"
     >
 
     <link rel="stylesheet" href="{{ asset('template/css/bootstrap.min.css') }}">

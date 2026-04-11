@@ -178,8 +178,7 @@
         ['src' => asset('img/g11.png'), 'alt' => 'Gallery 11'],
         ['src' => asset('img/g12.png'), 'alt' => 'Gallery 12'],
         ['src' => asset('img/g13.png'), 'alt' => 'Gallery 13'],
-        ['src' => asset('img/g21.png'), 'alt' => 'Gallery 21', 'tall' => true],
-        ['src' => asset('img/g22.png'), 'alt' => 'Gallery 22', 'tall' => true],
+        ['src' => asset('img/g21.png'), 'alt' => 'Gallery 21', 'tall' => true, 'class' => 'is-g21'],
         ['src' => asset('img/g23.png'), 'alt' => 'Gallery 23', 'tall' => true],
         ['src' => asset('img/g24.png'), 'alt' => 'Gallery 24', 'tall' => true],
         ['src' => asset('img/g25.jpg'), 'alt' => 'Gallery 25', 'tall' => true],
@@ -324,7 +323,7 @@
                             <img
                                 src="{{ $image['src'] }}"
                                 alt="{{ $image['alt'] }}"
-                                class="{{ !empty($image['tall']) ? 'is-tall' : '' }}"
+                                class="{{ trim((!empty($image['tall']) ? 'is-tall ' : '') . ($image['class'] ?? '')) }}"
                             >
                         </div>
                     @endforeach

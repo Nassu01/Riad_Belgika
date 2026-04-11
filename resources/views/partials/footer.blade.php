@@ -56,7 +56,7 @@
     $contactEmail = 'Ourikabelgika@gmail.com';
     $footerText = $resolveText($settings?->footer_text) ?: ('© ' . date('Y') . ' ' . $siteName . ' - ' . $labels['all_rights']);
     $footerLinks = collect($settings?->footer_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
-    $footerLogo = $settings?->footer_logo ?? ($settings?->logo ?? $defaultLogo);
+    $footerLogo = $defaultLogo;
     $resolveAssetUrl = function (?string $path) use ($defaultLogo): ?string {
         if (blank($path)) {
             $path = $defaultLogo;
@@ -91,7 +91,7 @@
 
         return asset($normalizedPath);
     };
-    $footerLogoUrl = $resolveAssetUrl($footerLogo);
+    $footerLogoUrl = asset($footerLogo);
 @endphp
 
 <footer class="footer">
@@ -139,7 +139,7 @@
                 </div>
 
                 <div class="col-xl-4 col-md-6 col-lg-4">
-                    <div class="footer_widget">
+                    <div class="footer_widget rb-footer__brand">
                         @if(!empty($footerLogoUrl))
                             <img src="{{ $footerLogoUrl }}" alt="{{ $siteName }}" class="rb-footer__logo">
                         @endif

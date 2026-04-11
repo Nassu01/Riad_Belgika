@@ -26,9 +26,11 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        $resolveAssetUrl = function (?string $path): ?string {
+        $defaultLogo = 'img/Logo.png';
+
+        $resolveAssetUrl = function (?string $path, ?string $fallback = null) use ($defaultLogo): ?string {
             if (blank($path)) {
-                return null;
+                $path = $fallback ?: $defaultLogo;
             }
 
             if (filter_var($path, FILTER_VALIDATE_URL)) {
@@ -36,9 +38,28 @@ class AdminPanelProvider extends PanelProvider
             }
 
             $normalizedPath = ltrim($path, '/');
+            $candidatePaths = [$normalizedPath];
 
-            if (Storage::disk('public')->exists($normalizedPath)) {
-                return Storage::disk('public')->url($normalizedPath);
+            if (pathinfo($normalizedPath, PATHINFO_EXTENSION) === '') {
+                foreach (['.png', '.jpg', '.jpeg', '.webp', '.svg'] as $extension) {
+                    $candidatePaths[] = $normalizedPath . $extension;
+                }
+            }
+
+            foreach ($candidatePaths as $candidatePath) {
+                if (Storage::disk('public')->exists($candidatePath)) {
+                    return Storage::disk('public')->url($candidatePath);
+                }
+
+                if (file_exists(public_path($candidatePath))) {
+                    return asset($candidatePath);
+                }
+            }
+
+            $fallbackPath = ltrim($fallback ?: $defaultLogo, '/');
+
+            if ($normalizedPath !== $fallbackPath && file_exists(public_path($fallbackPath))) {
+                return asset($fallbackPath);
             }
 
             return asset($normalizedPath);
@@ -50,9 +71,9 @@ class AdminPanelProvider extends PanelProvider
 
         $brandName = $settings?->site_name ?: 'Riad Belgika';
 
-        $brandLogo = $resolveAssetUrl($settings?->logo);
+        $brandLogo = asset($defaultLogo);
 
-        $favicon = $resolveAssetUrl($settings?->favicon) ?: asset('template/img/favicon.png');
+        $favicon = asset('img/Logo.png');
 
         return $panel
             ->default()

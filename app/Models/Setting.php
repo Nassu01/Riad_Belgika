@@ -27,6 +27,7 @@ class Setting extends Model
         'footer_text',
         'default_meta_title',
         'default_meta_description',
+        'hero_image',
     ];
 
     protected function casts(): array

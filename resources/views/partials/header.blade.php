@@ -61,7 +61,6 @@
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $defaultLogo = 'img/Logo.png';
-    $logo = $settings?->logo ?? $defaultLogo;
     $navbarLinks = collect($settings?->navbar_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
     $currentRoute = request()->route()?->getName();
     $homeAnchor = fn ($anchor) => route('home') . '#' . $anchor;
@@ -99,7 +98,7 @@
 
         return asset($normalizedPath);
     };
-    $logoUrl = $resolveAssetUrl($logo);
+    $logoUrl = asset($defaultLogo);
     $isActiveLink = function (string $url) use ($currentRoute) {
         if ($url === '/' || $url === route('home')) {
             return $currentRoute === 'home';
