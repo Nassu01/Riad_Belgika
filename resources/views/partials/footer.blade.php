@@ -53,7 +53,7 @@
     $siteName = $settings?->site_name ?? 'Riad Belgika';
     $footerText = $resolveText($settings?->footer_text) ?: ('© ' . date('Y') . ' ' . $siteName . ' - ' . $labels['all_rights']);
     $footerLinks = collect($settings?->footer_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
-    $footerLogo = $settings?->footer_logo ?? null;
+    $footerLogo = $settings?->footer_logo ?? ($settings?->logo ?? 'img/LOGO TRANSPARENT BELGIKA.png');
     $resolveAssetUrl = function (?string $path): ?string {
         if (blank($path)) {
             return null;
@@ -125,7 +125,7 @@
                 <div class="col-xl-4 col-md-6 col-lg-4">
                     <div class="footer_widget">
                         @if(!empty($footerLogoUrl))
-                            <img src="{{ $footerLogoUrl }}" alt="{{ $siteName }}" style="max-width: 180px; margin-bottom: 18px;">
+                            <img src="{{ $footerLogoUrl }}" alt="{{ $siteName }}" class="rb-footer__logo">
                         @endif
                         <h3 class="footer_title">{{ $siteName }}</h3>
                         <p class="newsletter_text">{{ $resolveText($settings?->site_tagline) }}</p>

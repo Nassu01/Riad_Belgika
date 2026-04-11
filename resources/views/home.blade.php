@@ -14,10 +14,12 @@
         'en' => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Home',
             'description' => 'Discover rooms, experiences, and authentic hospitality at Riad Belgika.',
-            'about_label' => 'About',
-            'about_title' => 'A discreet retreat between Marrakech and the Atlas horizon',
-            'about_values' => ['Calm', 'Light', 'Heritage'],
-            'about_host_title' => 'A house shaped by personal hospitality',
+            'about_label' => 'Our Story',
+            'about_title' => 'A Dream Realized',
+            'about_intro' => "Nestled in the Ourika Valley, RIAD BELGIKA is the realization of Madame Habiba's dream. After years in Belgium, she returned to Morocco to create a sanctuary of intimate luxury, sharing her love for her country with travelers from around the world.",
+            'about_values' => ['Discreet Luxury', 'Intimacy', 'Tranquility'],
+            'about_host_title' => 'Madame Habiba',
+            'about_host_intro' => 'Madame Habiba embodies elegance, passion, and refinement. Her international journey and deep connection to Moroccan culture are reflected in every detail of the riad, offering visitors a truly unique and authentic experience.',
             'rooms_label' => 'Rooms',
             'rooms_title' => 'Rooms & Suites',
             'rooms_text' => 'Each room is imagined as a quiet refuge, balancing natural textures, generous light, and understated luxury.',
@@ -43,10 +45,12 @@
         'ar' => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | الرئيسية',
             'description' => 'اكتشف الغرف والتجارب وكرم الضيافة الأصيل في رياض بلجيكا.',
-            'about_label' => 'من نحن',
-            'about_title' => 'ملاذ هادئ بين مراكش وأفق الأطلس',
-            'about_values' => ['الهدوء', 'الضوء', 'الأصالة'],
-            'about_host_title' => 'بيت تصوغه الضيافة الشخصية',
+            'about_label' => 'قصتنا',
+            'about_title' => 'حلم تحقق',
+            'about_intro' => 'في قلب وادي أوريكا، يجسد RIAD BELGIKA حلم السيدة حبيبة. بعد سنوات في بلجيكا، عادت إلى المغرب لتصنع ملاذا من الرفاهية الحميمة، وتشارك حبها لبلدها مع مسافرين من مختلف أنحاء العالم.',
+            'about_values' => ['رفاهية هادئة', 'حميمية', 'سكينة'],
+            'about_host_title' => 'مدام حبيبة',
+            'about_host_intro' => 'تجسد مدام حبيبة الأناقة والشغف والرقي. رحلتها الدولية وارتباطها العميق بالثقافة المغربية ينعكسان في كل تفصيل من تفاصيل الرياض، ليمنحا الزوار تجربة فريدة وأصيلة بحق.',
             'rooms_label' => 'الغرف',
             'rooms_title' => 'الغرف والأجنحة',
             'rooms_text' => 'كل غرفة صُممت كملاذ هادئ يوازن بين الخامات الطبيعية والضوء والرفاهية الهادئة.',
@@ -72,10 +76,12 @@
         default => [
             'title' => ($settings?->site_name ?? 'Riad Belgika') . ' | Accueil',
             'description' => 'Découvrez les chambres, les expériences et l’hospitalité authentique du Riad Belgika.',
-            'about_label' => 'À propos',
-            'about_title' => 'Une retraite discrète entre Marrakech et l’horizon de l’Atlas',
-            'about_values' => ['Calme', 'Lumière', 'Héritage'],
-            'about_host_title' => 'Une maison portée par une hospitalité personnelle',
+            'about_label' => 'Notre histoire',
+            'about_title' => 'Un reve realise',
+            'about_intro' => 'Niche dans la vallee de l’Ourika, RIAD BELGIKA est la concretisation du reve de Madame Habiba. Apres des annees en Belgique, elle est revenue au Maroc pour creer un havre de luxe intime et partager son amour du pays avec des voyageurs venus du monde entier.',
+            'about_values' => ['Luxe discret', 'Intimite', 'Tranquillite'],
+            'about_host_title' => 'Madame Habiba',
+            'about_host_intro' => 'Madame Habiba incarne l’elegance, la passion et le raffinement. Son parcours international et son lien profond avec la culture marocaine se refletent dans chaque detail du riad, offrant aux visiteurs une experience veritablement unique et authentique.',
             'rooms_label' => 'Chambres',
             'rooms_title' => 'Chambres & Suites',
             'rooms_text' => 'Chaque chambre est pensée comme un refuge paisible, entre matières naturelles, lumière généreuse et luxe discret.',
@@ -106,13 +112,16 @@
     if ($storyParagraphs->isEmpty() && $storyBody !== '') {
         $storyParagraphs = collect([$storyBody]);
     }
-    $storyIntro = $storyParagraphs->first() ?: $labels['description'];
+    $storyIntro = $storyParagraphs->first() ?: $labels['about_intro'];
 
     $hostTitle = $hostStoryPage ? trim((string) ($t($hostStoryPage->title) ?? '')) : $labels['about_host_title'];
     $hostBody = $hostStoryPage ? trim((string) ($t($hostStoryPage->content) ?? '')) : '';
     $hostParagraphs = collect(preg_split('/\r\n|\r|\n/', $hostBody))->map(fn ($p) => trim((string) $p))->filter()->values();
     if ($hostParagraphs->isEmpty() && $hostBody !== '') {
         $hostParagraphs = collect([$hostBody]);
+    }
+    if ($hostParagraphs->isEmpty()) {
+        $hostParagraphs = collect([$labels['about_host_intro']]);
     }
 
     $experienceImages = [
@@ -147,14 +156,14 @@
 
         <section id="about" class="rb-editorial-section rb-editorial-section--cream rb-editorial-about">
             <div class="rb-editorial-shell">
-                <div class="rb-editorial-heading rb-reveal">
+                <div class="rb-editorial-heading rb-editorial-heading--story rb-reveal">
                     <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
                     <h2 class="rb-editorial-title">{{ $storyTitle ?: $labels['about_title'] }}</h2>
                     <div class="rb-editorial-separator"></div>
-                    <p class="rb-editorial-copy rb-editorial-copy--wide">{{ $storyIntro }}</p>
+                    <p class="rb-editorial-copy rb-editorial-copy--story rb-editorial-copy--wide">{{ $storyIntro }}</p>
                 </div>
 
-                <div class="rb-editorial-values rb-reveal">
+                <div class="rb-editorial-values rb-editorial-values--story rb-reveal">
                     @foreach($labels['about_values'] as $value)
                         <div class="rb-editorial-value">
                             <div class="rb-editorial-value__line"></div>
@@ -168,15 +177,15 @@
                 </div>
 
                 @if($hostStoryPage || $hostParagraphs->isNotEmpty())
-                    <div class="rb-editorial-split rb-reveal">
+                    <div class="rb-editorial-split rb-editorial-split--host rb-reveal">
                         <div class="rb-editorial-split__media">
                             <img src="{{ asset('template/img/about/2.png') }}" alt="{{ $hostTitle }}">
                         </div>
-                        <div class="rb-editorial-split__content">
+                        <div class="rb-editorial-split__content rb-editorial-split__content--host">
                             <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
                             <h3 class="rb-editorial-subtitle">{{ $hostTitle ?: $labels['about_host_title'] }}</h3>
                             <div class="rb-editorial-separator rb-editorial-separator--left"></div>
-                            @foreach($hostParagraphs->take(2) as $paragraph)
+                            @foreach($hostParagraphs->take(1) as $paragraph)
                                 <p class="rb-editorial-copy">{{ $paragraph }}</p>
                             @endforeach
                         </div>

@@ -201,7 +201,13 @@
 <div class="rb-header__mobile-panel" data-rb-mobile-panel>
     <div class="rb-header__mobile-dialog" role="dialog" aria-modal="true" aria-label="{{ $labels['menu'] }}">
         <div class="rb-header__mobile-top">
-            <a href="{{ route('home') }}" class="rb-header__mobile-brand">{{ $siteName }}</a>
+            <a href="{{ route('home') }}" class="rb-header__mobile-brand" aria-label="{{ $siteName }}">
+                @if(!empty($logoUrl))
+                    <img src="{{ $logoUrl }}" alt="{{ $siteName }}" class="rb-header__mobile-logo">
+                @else
+                    <span>{{ $siteName }}</span>
+                @endif
+            </a>
             <button type="button" class="rb-header__mobile-close" data-rb-mobile-close aria-label="{{ $labels['close'] }}">
                 <i class="fa fa-times"></i>
             </button>
