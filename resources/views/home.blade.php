@@ -20,22 +20,33 @@
             'about_values' => ['Discreet Luxury', 'Intimacy', 'Tranquility'],
             'about_host_title' => 'Madame Habiba',
             'about_host_intro' => 'Madame Habiba embodies elegance, passion, and refinement. Her international journey and deep connection to Moroccan culture are reflected in every detail of the riad, offering visitors a truly unique and authentic experience.',
-            'rooms_label' => 'Rooms',
+            'rooms_label' => 'Accommodation',
             'rooms_title' => 'Rooms & Suites',
-            'rooms_text' => 'Each room is imagined as a quiet refuge, balancing natural textures, generous light, and understated luxury.',
+            'rooms_text' => "Each room is a sanctuary, offering a perfect escape from the city's bustle. Immerse yourself in the Atlas Mountains' calm and experience the serenity of nature in exclusive comfort, just 20 minutes from Marrakech.",
             'rooms_cta' => 'Inquire',
-            'rooms_config' => 'Intimate comfort, handcrafted details, and direct booking support.',
+            'rooms_config' => '4 Ground Floor Rooms · 4 Upstairs Suites',
             'rooms_empty' => 'No rooms are available at the moment.',
             'experiences_label' => 'Experiences',
-            'experiences_title' => 'Curated Experiences',
+            'experiences_title' => 'Curated Moments',
             'experiences_empty' => 'No experiences are available right now.',
+            'experiences_items' => [
+                ['title' => 'Spa & Wellness', 'text' => 'Indulge in absolute serenity in our luxurious wellness space.'],
+                ['title' => 'Concierge', 'text' => 'Every need anticipated, every wish fulfilled with discretion.'],
+                ['title' => 'Atlas Hiking', 'text' => "Discover the Atlas Mountains' hidden gems in complete privacy."],
+                ['title' => 'Paragliding', 'text' => 'Soar above the Atlas and create unforgettable memories.'],
+                ['title' => 'Camel Rides', 'text' => 'Traverse ancient landscapes in timeless tradition.'],
+                ['title' => 'Private Evenings', 'text' => 'Exclusive moments under the stars, wrapped in elegance.'],
+            ],
             'gallery_label' => 'Gallery',
             'gallery_title' => 'A visual journey through the riad',
             'contact_label' => 'Contact',
             'contact_title' => 'Plan your stay',
             'contact_name' => 'Your name',
             'contact_email' => 'Email',
-            'contact_dates' => 'Dates or phone',
+            'contact_dates' => 'Desired dates',
+            'contact_phone_field' => 'Phone',
+            'contact_booking' => 'Booking',
+            'contact_airbnb' => 'Airbnb',
             'contact_message' => 'Message',
             'contact_send' => 'Send inquiry',
             'contact_whatsapp' => 'WhatsApp',
@@ -51,22 +62,33 @@
             'about_values' => ['رفاهية هادئة', 'حميمية', 'سكينة'],
             'about_host_title' => 'مدام حبيبة',
             'about_host_intro' => 'تجسد مدام حبيبة الأناقة والشغف والرقي. رحلتها الدولية وارتباطها العميق بالثقافة المغربية ينعكسان في كل تفصيل من تفاصيل الرياض، ليمنحا الزوار تجربة فريدة وأصيلة بحق.',
-            'rooms_label' => 'الغرف',
+            'rooms_label' => 'الإقامة',
             'rooms_title' => 'الغرف والأجنحة',
-            'rooms_text' => 'كل غرفة صُممت كملاذ هادئ يوازن بين الخامات الطبيعية والضوء والرفاهية الهادئة.',
+            'rooms_text' => 'كل غرفة هي ملاذ هادئ يمنحك هروبا مثاليا من صخب المدينة. استمتع بسكينة جبال الأطلس وهدوء الطبيعة في راحة حصرية، على بعد 20 دقيقة فقط من مراكش.',
             'rooms_cta' => 'استفسر',
-            'rooms_config' => 'راحة حميمة وتفاصيل مصنوعة بعناية ودعم مباشر للحجز.',
+            'rooms_config' => '4 غرف في الطابق الارضي · 4 أجنحة في الطابق العلوي',
             'rooms_empty' => 'لا توجد غرف متاحة حالياً.',
             'experiences_label' => 'التجارب',
-            'experiences_title' => 'تجارب مختارة',
+            'experiences_title' => 'لحظات مختارة',
             'experiences_empty' => 'لا توجد تجارب متاحة حالياً.',
+            'experiences_items' => [
+                ['title' => 'السبا والعافية', 'text' => 'استمتع بالسكينة المطلقة في فضاء العافية الفاخر لدينا.'],
+                ['title' => 'الكونسيرج', 'text' => 'كل احتياج متوقع، وكل رغبة ملباة بكل خصوصية.'],
+                ['title' => 'المشي في الأطلس', 'text' => 'اكتشف كنوز جبال الأطلس المخفية في خصوصية تامة.'],
+                ['title' => 'الطيران الشراعي', 'text' => 'حلّق فوق الأطلس واصنع ذكريات لا تنسى.'],
+                ['title' => 'جولات الجمال', 'text' => 'اعبر المناظر العتيقة في تجربة خالدة.'],
+                ['title' => 'أمسيات خاصة', 'text' => 'لحظات حصرية تحت النجوم، تكسوها الأناقة.'],
+            ],
             'gallery_label' => 'المعرض',
             'gallery_title' => 'رحلة بصرية داخل الرياض',
             'contact_label' => 'اتصل بنا',
             'contact_title' => 'خطط لإقامتك',
             'contact_name' => 'الاسم',
             'contact_email' => 'البريد الإلكتروني',
-            'contact_dates' => 'التواريخ أو الهاتف',
+            'contact_dates' => 'التواريخ المطلوبة',
+            'contact_phone_field' => 'الهاتف',
+            'contact_booking' => 'Booking',
+            'contact_airbnb' => 'Airbnb',
             'contact_message' => 'الرسالة',
             'contact_send' => 'إرسال الطلب',
             'contact_whatsapp' => 'واتساب',
@@ -82,22 +104,33 @@
             'about_values' => ['Luxe discret', 'Intimite', 'Tranquillite'],
             'about_host_title' => 'Madame Habiba',
             'about_host_intro' => 'Madame Habiba incarne l’elegance, la passion et le raffinement. Son parcours international et son lien profond avec la culture marocaine se refletent dans chaque detail du riad, offrant aux visiteurs une experience veritablement unique et authentique.',
-            'rooms_label' => 'Chambres',
+            'rooms_label' => 'Hébergement',
             'rooms_title' => 'Chambres & Suites',
-            'rooms_text' => 'Chaque chambre est pensée comme un refuge paisible, entre matières naturelles, lumière généreuse et luxe discret.',
+            'rooms_text' => 'Chaque chambre est un sanctuaire, une parenthese parfaite loin de l’agitation de la ville. Retrouvez le calme des montagnes de l’Atlas et la serenite de la nature dans un confort exclusif, a seulement 20 minutes de Marrakech.',
             'rooms_cta' => 'Demander',
-            'rooms_config' => 'Confort intimiste, détails artisanaux et accompagnement direct à la réservation.',
+            'rooms_config' => '4 chambres au rez-de-chaussee · 4 suites a l’etage',
             'rooms_empty' => 'Aucune chambre n’est disponible pour le moment.',
             'experiences_label' => 'Expériences',
-            'experiences_title' => 'Expériences choisies',
+            'experiences_title' => 'Moments choisis',
             'experiences_empty' => 'Aucune expérience n’est disponible pour le moment.',
+            'experiences_items' => [
+                ['title' => 'Spa & Bien-etre', 'text' => 'Offrez-vous une serenite absolue dans notre espace bien-etre luxueux.'],
+                ['title' => 'Conciergerie', 'text' => 'Chaque besoin anticipe, chaque souhait exauce avec discretion.'],
+                ['title' => 'Randonnee Atlas', 'text' => 'Decouvrez les tresors caches de l’Atlas en toute intimite.'],
+                ['title' => 'Parapente', 'text' => 'Survolez l’Atlas et creez des souvenirs inoubliables.'],
+                ['title' => 'Balades a dos de chameau', 'text' => 'Traversez des paysages anciens dans une tradition intemporelle.'],
+                ['title' => 'Soirees privees', 'text' => 'Des instants exclusifs sous les etoiles, empreints d’elegance.'],
+            ],
             'gallery_label' => 'Galerie',
             'gallery_title' => 'Un voyage visuel à travers le riad',
             'contact_label' => 'Contact',
             'contact_title' => 'Préparez votre séjour',
             'contact_name' => 'Votre nom',
             'contact_email' => 'Email',
-            'contact_dates' => 'Dates ou téléphone',
+            'contact_dates' => 'Dates souhaitees',
+            'contact_phone_field' => 'Telephone',
+            'contact_booking' => 'Booking',
+            'contact_airbnb' => 'Airbnb',
             'contact_message' => 'Message',
             'contact_send' => 'Envoyer la demande',
             'contact_whatsapp' => 'WhatsApp',
@@ -141,6 +174,29 @@
         ['src' => asset('template/img/about/2.png'), 'alt' => 'Host'],
         ['src' => asset('template/img/banner/about_banner.png'), 'alt' => 'Terrace'],
     ];
+
+    $roomCollection = collect($rooms)->values();
+    $roomImageOrder = [1, 2, 3, 4, 5, 2, 7, 4];
+    $roomShowcaseItems = collect($roomImageOrder)->values()->map(function (int $imageNumber, int $index) use ($roomCollection, $t) {
+        $room = $roomCollection->get($index) ?? ($roomCollection->isNotEmpty() ? $roomCollection->get($index % $roomCollection->count()) : null);
+        $roomTitle = $room
+            ? trim((string) ($t($room->title) ?? ('Room ' . $imageNumber)))
+            : 'Room ' . $imageNumber;
+
+        return [
+            'title' => $roomTitle,
+            'image' => asset("img/room{$imageNumber}.png"),
+        ];
+    });
+
+    $experienceShowcaseItems = collect([
+        ['image' => asset('img/e1.png')] + $labels['experiences_items'][0],
+        ['image' => asset('img/e2.png')] + $labels['experiences_items'][1],
+        ['image' => asset('img/e3.jpg')] + $labels['experiences_items'][2],
+        ['image' => asset('img/e4.jpg')] + $labels['experiences_items'][3],
+        ['image' => asset('img/e5.jpg')] + $labels['experiences_items'][4],
+        ['image' => asset('img/e6.jpg')] + $labels['experiences_items'][5],
+    ]);
 
     $phone = $settings?->contact_phone ?: '+212 675 932 779';
     $email = $settings?->contact_email ?: 'Ourikabelgika@gmail.com';
@@ -204,28 +260,17 @@
                     <p class="rb-editorial-note">{{ $labels['rooms_config'] }}</p>
                 </div>
 
-                @if(collect($rooms)->isEmpty())
-                    <p class="rb-editorial-empty">{{ $labels['rooms_empty'] }}</p>
-                @else
-                    <div class="rb-editorial-room-grid">
-                        @foreach(collect($rooms)->take(4) as $room)
-                            @php
-                                $roomTitle = trim((string) ($t($room->title) ?? 'Room'));
-                                $roomImage = !empty($room->featured_image) ? asset($room->featured_image) : asset('template/img/offers/' . (($loop->iteration % 3) + 1) . '.png');
-                            @endphp
-                            <article class="rb-editorial-room-card rb-reveal">
-                                <img src="{{ $roomImage }}" alt="{{ $roomTitle }}">
-                                <div class="rb-editorial-room-card__overlay"></div>
-                                <div class="rb-editorial-room-card__body">
-                                    <p class="rb-editorial-kicker">{{ $roomTitle }}</p>
-                                    <a href="{{ route('rooms.show', $room->slug) }}" class="rb-editorial-button">
-                                        {{ $labels['rooms_cta'] }}
-                                    </a>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                @endif
+                <div class="rb-editorial-room-grid">
+                    @foreach($roomShowcaseItems as $roomItem)
+                        <article class="rb-editorial-room-card rb-reveal">
+                            <img src="{{ $roomItem['image'] }}" alt="{{ $roomItem['title'] }}">
+                            <div class="rb-editorial-room-card__overlay"></div>
+                            <div class="rb-editorial-room-card__body">
+                                <p class="rb-editorial-kicker">{{ $roomItem['title'] }}</p>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </section>
 
@@ -237,27 +282,18 @@
                     <div class="rb-editorial-separator"></div>
                 </div>
 
-                @if(collect($experiences)->isEmpty())
-                    <p class="rb-editorial-empty">{{ $labels['experiences_empty'] }}</p>
-                @else
-                    <div class="rb-editorial-experience-grid">
-                        @foreach(collect($experiences)->take(6) as $experience)
-                            @php
-                                $experienceTitle = trim((string) ($t($experience->title) ?? 'Experience'));
-                                $experienceDesc = trim((string) ($t($experience->short_description) ?? $t($experience->description) ?? ''));
-                                $experienceImage = $experienceImages[$loop->index % count($experienceImages)];
-                            @endphp
-                            <article class="rb-editorial-experience-card rb-reveal">
-                                <div class="rb-editorial-experience-card__image">
-                                    <img src="{{ $experienceImage }}" alt="{{ $experienceTitle }}">
-                                </div>
-                                <h3>{{ $experienceTitle }}</h3>
-                                <div class="rb-editorial-separator rb-editorial-separator--left rb-editorial-separator--short"></div>
-                                <p>{{ \Illuminate\Support\Str::limit($experienceDesc, 110) }}</p>
-                            </article>
-                        @endforeach
-                    </div>
-                @endif
+                <div class="rb-editorial-experience-grid">
+                    @foreach($experienceShowcaseItems as $experienceItem)
+                        <article class="rb-editorial-experience-card rb-reveal">
+                            <div class="rb-editorial-experience-card__image">
+                                <img src="{{ $experienceItem['image'] }}" alt="{{ $experienceItem['title'] }}">
+                            </div>
+                            <h3>{{ $experienceItem['title'] }}</h3>
+                            <div class="rb-editorial-separator rb-editorial-separator--left rb-editorial-separator--short"></div>
+                            <p>{{ $experienceItem['text'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </section>
 
@@ -307,7 +343,12 @@
                         </div>
 
                         <div class="rb-editorial-form__field">
-                            <label for="home_phone">{{ $labels['contact_dates'] }}</label>
+                            <label for="home_date">{{ $labels['contact_dates'] }}</label>
+                            <input id="home_date" name="preferred_date" type="date" value="{{ old('preferred_date') }}">
+                        </div>
+
+                        <div class="rb-editorial-form__field">
+                            <label for="home_phone">{{ $labels['contact_phone_field'] }}</label>
                             <input id="home_phone" name="phone" type="text" value="{{ old('phone') }}">
                         </div>
 
@@ -322,6 +363,26 @@
                     </form>
 
                     <div class="rb-editorial-contact__links">
+                        <a href="{{ route('reservation.booking') }}" class="rb-editorial-contact-link">
+                            <span class="rb-editorial-contact-link__icon">
+                                <i class="fa fa-calendar"></i>
+                            </span>
+                            <span>
+                                <small>{{ $labels['contact_booking'] }}</small>
+                                <strong>Booking.com</strong>
+                            </span>
+                        </a>
+
+                        <a href="{{ route('reservation.airbnb') }}" class="rb-editorial-contact-link">
+                            <span class="rb-editorial-contact-link__icon">
+                                <i class="fa fa-home"></i>
+                            </span>
+                            <span>
+                                <small>{{ $labels['contact_airbnb'] }}</small>
+                                <strong>Airbnb</strong>
+                            </span>
+                        </a>
+
                         <a href="{{ route('reservation.whatsapp') }}" class="rb-editorial-contact-link">
                             <span class="rb-editorial-contact-link__icon">
                                 <i class="fa fa-whatsapp"></i>

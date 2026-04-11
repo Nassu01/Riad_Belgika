@@ -60,13 +60,14 @@
     ];
 
     $siteName = $settings?->site_name ?? 'Riad Belgika';
-    $logo = $settings?->logo ?? 'img/LOGO TRANSPARENT BELGIKA.png';
+    $defaultLogo = 'img/Logo.png';
+    $logo = $settings?->logo ?? $defaultLogo;
     $navbarLinks = collect($settings?->navbar_links)->filter(fn ($link) => filled($link['label'] ?? null) && filled($link['url'] ?? null))->values();
     $currentRoute = request()->route()?->getName();
     $homeAnchor = fn ($anchor) => route('home') . '#' . $anchor;
-    $resolveAssetUrl = function (?string $path): ?string {
+    $resolveAssetUrl = function (?string $path) use ($defaultLogo): ?string {
         if (blank($path)) {
-            return null;
+            $path = $defaultLogo;
         }
 
         if (filter_var($path, FILTER_VALIDATE_URL)) {
@@ -74,9 +75,26 @@
         }
 
         $normalizedPath = ltrim($path, '/');
+        $candidatePaths = [$normalizedPath];
 
-        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($normalizedPath)) {
-            return \Illuminate\Support\Facades\Storage::disk('public')->url($normalizedPath);
+        if (pathinfo($normalizedPath, PATHINFO_EXTENSION) === '') {
+            foreach (['.png', '.jpg', '.jpeg', '.webp', '.svg'] as $extension) {
+                $candidatePaths[] = $normalizedPath . $extension;
+            }
+        }
+
+        foreach ($candidatePaths as $candidatePath) {
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($candidatePath)) {
+                return \Illuminate\Support\Facades\Storage::disk('public')->url($candidatePath);
+            }
+
+            if (file_exists(public_path($candidatePath))) {
+                return asset($candidatePath);
+            }
+        }
+
+        if ($normalizedPath !== $defaultLogo && file_exists(public_path($defaultLogo))) {
+            return asset($defaultLogo);
         }
 
         return asset($normalizedPath);

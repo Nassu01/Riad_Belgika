@@ -21,12 +21,18 @@ class ContactController extends Controller
 
     public function store(StoreContactMessageRequest $request): RedirectResponse
     {
+        $message = $request->string('message')->toString();
+
+        if ($request->filled('preferred_date')) {
+            $message = 'Preferred date: ' . $request->string('preferred_date')->toString() . PHP_EOL . PHP_EOL . $message;
+        }
+
         ContactMessage::create([
             'name' => $request->string('name')->toString(),
             'email' => $request->string('email')->toString(),
             'phone' => $request->filled('phone') ? $request->string('phone')->toString() : null,
             'subject' => $request->filled('subject') ? $request->string('subject')->toString() : null,
-            'message' => $request->string('message')->toString(),
+            'message' => $message,
             'locale' => app()->getLocale(),
             'status' => 'new',
         ]);

@@ -8,6 +8,9 @@ use Illuminate\Http\RedirectResponse;
 
 class ReservationController extends Controller
 {
+    private const DEFAULT_AIRBNB_URL = 'https://www.airbnb.fr/rooms/1384726154797296204?check_in=2026-05-06&check_out=2026-05-14&search_mode=regular_search&category_tag=Tag%3A8678&photo_id=2116809655&source_impression_id=p3_1775882285_P30qogGkiNxfyzKE&previous_page_section_name=1000&federated_search_id=215f6479-1f57-40d6-9869-0b194a820ea0';
+    private const DEFAULT_BOOKING_URL = 'https://www.booking.com/hotel/ma/riad-belgika.fr.html?aid=311984&label=riad-belgika-kWJRmGpxDTgnVPQzvlallgS747720102154%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2429439072186%3Alp1009979%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YXdX6HrtnYy-Ml68sH-ljtU&sid=d409a54cce7a0b77e8fcc42cc232bf12&dest_id=900052601&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1775882143&srpvid=ce3f20509d6101da&type=total&ucfs=1&';
+
     public function index(): View
     {
         $settings = Setting::first();
@@ -20,19 +23,17 @@ class ReservationController extends Controller
     public function airbnb(): RedirectResponse
     {
         $settings = Setting::first();
+        $airbnbUrl = $settings?->airbnb_url ?: self::DEFAULT_AIRBNB_URL;
 
-        abort_if(blank($settings?->airbnb_url), 404);
-
-        return redirect()->away($settings->airbnb_url);
+        return redirect()->away($airbnbUrl);
     }
 
     public function booking(): RedirectResponse
     {
         $settings = Setting::first();
+        $bookingUrl = $settings?->booking_url ?: self::DEFAULT_BOOKING_URL;
 
-        abort_if(blank($settings?->booking_url), 404);
-
-        return redirect()->away($settings->booking_url);
+        return redirect()->away($bookingUrl);
     }
 
     public function whatsapp(): RedirectResponse
