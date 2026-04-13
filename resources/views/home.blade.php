@@ -250,6 +250,12 @@
 
     $storyImage = !empty($storyPage?->hero_image) ? asset($storyPage->hero_image) : asset('img/atlas.jpg');
     $hostImage = !empty($hostStoryPage?->hero_image) ? asset($hostStoryPage->hero_image) : asset('img/habiba.jpg');
+    $aboutStoryImages = [
+        asset('img/g5.png'),
+        asset('img/g8.png'),
+        asset('img/g6.png'),
+        asset('img/g7.png'),
+    ];
 
     $phone = '+212 675 932 779';
     $email = 'Ourikabelgika@gmail.com';
@@ -265,24 +271,35 @@
 
         <section id="about" class="rb-editorial-section rb-editorial-section--cream rb-editorial-about">
             <div class="rb-editorial-shell">
-                <div id="about-us" class="rb-editorial-heading rb-editorial-heading--story rb-reveal">
-                    <p class="rb-editorial-kicker">{{ $labels['about_label'] }}</p>
-                    <h2 class="rb-editorial-title">{{ $storyTitle ?: $labels['about_title'] }}</h2>
-                    <div class="rb-editorial-separator"></div>
-                    <p class="rb-editorial-copy rb-editorial-copy--story rb-editorial-copy--wide">{{ $storyIntro }}</p>
-                </div>
+                <div id="about-us" class="rb-about-overlap rb-reveal">
+                    <div class="rb-about-overlap__column rb-about-overlap__column--left" aria-hidden="true">
+                        <figure class="rb-about-overlap__card rb-about-overlap__card--left-top">
+                            <img src="{{ $aboutStoryImages[0] }}" alt="{{ $storyTitle ?: $labels['about_title'] }} image 1">
+                        </figure>
+                        <figure class="rb-about-overlap__card rb-about-overlap__card--left-bottom">
+                            <img src="{{ $aboutStoryImages[1] }}" alt="{{ $storyTitle ?: $labels['about_title'] }} image 2">
+                        </figure>
+                    </div>
 
-                <div class="rb-editorial-values rb-editorial-values--story rb-reveal">
-                    @foreach($labels['about_values'] as $value)
-                        <div class="rb-editorial-value">
-                            <div class="rb-editorial-value__line"></div>
-                            <p>{{ $value }}</p>
+                    <div class="rb-about-overlap__content">
+                        <p class="rb-about-overlap__kicker">{{ $labels['about_label'] }}</p>
+                        <h2 class="rb-about-overlap__title">{{ $storyTitle ?: $labels['about_title'] }}</h2>
+                        <div class="rb-about-overlap__separator"></div>
+                        <div class="rb-about-overlap__copy">
+                            @foreach($storyParagraphs as $paragraph)
+                                <p>{{ $paragraph }}</p>
+                            @endforeach
                         </div>
-                    @endforeach
-                </div>
+                    </div>
 
-                <div class="rb-editorial-banner rb-reveal">
-                    <img src="{{ $storyImage }}" alt="{{ $storyTitle ?: $labels['about_title'] }}">
+                    <div class="rb-about-overlap__column rb-about-overlap__column--right" aria-hidden="true">
+                        <figure class="rb-about-overlap__card rb-about-overlap__card--right-top">
+                            <img src="{{ $aboutStoryImages[2] }}" alt="{{ $storyTitle ?: $labels['about_title'] }} image 3">
+                        </figure>
+                        <figure class="rb-about-overlap__card rb-about-overlap__card--right-bottom">
+                            <img src="{{ $aboutStoryImages[3] }}" alt="{{ $storyTitle ?: $labels['about_title'] }} image 4">
+                        </figure>
+                    </div>
                 </div>
 
                 @if($hostStoryPage || $hostParagraphs->isNotEmpty())

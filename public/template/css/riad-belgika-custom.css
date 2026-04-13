@@ -4640,6 +4640,128 @@ html[dir='rtl'] .rb-editorial-button {
     object-position: center top;
 }
 
+.rb-about-overlap {
+    position: relative;
+    width: min(1600px, 100%);
+    min-height: 900px;
+    margin: 0 auto 88px;
+}
+
+.rb-about-overlap__column {
+    position: absolute;
+    top: 0;
+    width: 360px;
+    height: 100%;
+}
+
+.rb-about-overlap__column--left {
+    left: 0;
+}
+
+.rb-about-overlap__column--right {
+    right: 0;
+}
+
+.rb-about-overlap__card {
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    background: #ddd7cf;
+}
+
+.rb-about-overlap__card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rb-about-overlap__card--left-top {
+    top: 18px;
+    left: 0;
+    width: 300px;
+    height: 440px;
+    z-index: 3;
+}
+
+.rb-about-overlap__card--left-bottom {
+    top: 402px;
+    left: 32px;
+    width: 332px;
+    height: 448px;
+    z-index: 2;
+}
+
+.rb-about-overlap__card--right-top {
+    top: 18px;
+    right: 0;
+    width: 300px;
+    height: 448px;
+    z-index: 3;
+}
+
+.rb-about-overlap__card--right-bottom {
+    top: 402px;
+    right: 64px;
+    width: 300px;
+    height: 448px;
+    z-index: 2;
+}
+
+.rb-about-overlap__content {
+    position: relative;
+    z-index: 5;
+    width: min(720px, calc(100% - 760px));
+    margin: 0 auto;
+    padding-top: 138px;
+    text-align: center;
+}
+
+.rb-about-overlap__kicker {
+    margin: 0 0 42px;
+    color: #d89f8d;
+    font-family: var(--rb-font-display);
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.rb-about-overlap__title {
+    margin: 0 auto 28px;
+    max-width: 640px;
+    color: #232734;
+    font-size: clamp(30px, 3vw, 38px);
+    font-weight: 400;
+    line-height: 1.18;
+}
+
+.rb-about-overlap__separator {
+    width: 82px;
+    height: 1px;
+    margin: 0 auto 38px;
+    background: rgba(184, 144, 82, 0.9);
+}
+
+.rb-about-overlap__copy {
+    width: min(665px, 100%);
+    margin: 0 auto;
+    text-align: left;
+}
+
+.rb-about-overlap__copy p {
+    margin: 0 0 24px;
+    color: #232734;
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.rb-about-overlap__copy p:last-child {
+    margin-bottom: 0;
+}
+
 .rb-editorial-banner img {
     width: 100%;
     height: clamp(280px, 42vw, 520px);
@@ -5171,6 +5293,66 @@ html[dir='rtl'] .rb-editorial-button {
         padding: 88px 40px;
     }
 
+    .rb-about-overlap {
+        min-height: 760px;
+        margin-bottom: 72px;
+    }
+
+    .rb-about-overlap__column {
+        width: 270px;
+    }
+
+    .rb-about-overlap__card--left-top,
+    .rb-about-overlap__card--right-top {
+        width: 240px;
+        height: 360px;
+    }
+
+    .rb-about-overlap__card--left-bottom {
+        top: 330px;
+        left: 24px;
+        width: 270px;
+        height: 365px;
+    }
+
+    .rb-about-overlap__card--right-top {
+        height: 400px;
+    }
+
+    .rb-about-overlap__card--right-bottom {
+        top: 330px;
+        right: 48px;
+        width: 240px;
+        height: 365px;
+    }
+
+    .rb-about-overlap__content {
+        width: min(620px, calc(100% - 580px));
+        padding-top: 110px;
+    }
+
+    .rb-about-overlap__kicker {
+        margin-bottom: 32px;
+        font-size: 32px;
+    }
+
+    .rb-about-overlap__title {
+        font-size: 33px;
+        margin-bottom: 24px;
+    }
+
+    .rb-about-overlap__separator {
+        margin-bottom: 30px;
+    }
+
+    .rb-about-overlap__copy {
+        width: min(560px, 100%);
+    }
+
+    .rb-about-overlap__copy p {
+        font-size: 15px;
+    }
+
     .rb-editorial-split,
     .rb-editorial-contact__grid {
         grid-template-columns: 1fr;
@@ -5227,6 +5409,75 @@ html[dir='rtl'] .rb-editorial-button {
 @media (max-width: 576px) {
     .rb-editorial-section {
         padding: 72px 22px;
+    }
+
+    .rb-about-overlap {
+        min-height: auto;
+        margin-bottom: 56px;
+        padding: 12px 0 0;
+    }
+
+    .rb-about-overlap__column {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .rb-about-overlap__content {
+        width: 100%;
+        max-width: 700px;
+        padding-top: 0;
+        margin-bottom: 34px;
+    }
+
+    .rb-about-overlap__kicker {
+        margin-bottom: 24px;
+        font-size: 24px;
+    }
+
+    .rb-about-overlap__title {
+        margin-bottom: 22px;
+        font-size: 26px;
+    }
+
+    .rb-about-overlap__separator {
+        margin-bottom: 24px;
+    }
+
+    .rb-about-overlap__copy {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rb-about-overlap__copy p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .rb-about-overlap__card {
+        position: relative;
+        width: 100%;
+        max-width: 320px;
+        height: 420px;
+        margin-right: auto;
+        margin-left: auto;
+        top: auto;
+        left: auto;
+        right: auto;
+    }
+
+    .rb-about-overlap__card--left-bottom {
+        margin-top: -55px;
+        margin-left: 25px;
+    }
+
+    .rb-about-overlap__card--right-top {
+        margin-top: 25px;
+    }
+
+    .rb-about-overlap__card--right-bottom {
+        margin-top: -55px;
+        margin-left: -25px;
     }
 
     .rb-editorial-heading--story {
